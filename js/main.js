@@ -1,25 +1,39 @@
-/* Grass British Pub – small interactions: mobile nav, menu tabs, EN/PL toggle */
+/* Grass British Pub – interactions: sticky header, mobile nav, menu tabs, EN/PL toggle, reveal on scroll */
 (function () {
   'use strict';
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Sticky header: solid once the page is scrolled */
+  var header = document.getElementById('site-header');
+  function onScroll() {
+    if (!header) return;
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   /* Mobile navigation */
   var navToggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('main-nav');
+  function closeNav() {
+    if (!nav) return;
+    nav.classList.remove('open');
+    if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+    if (header) header.classList.remove('menu-open');
+  }
   if (navToggle && nav) {
     navToggle.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
       navToggle.setAttribute('aria-expanded', String(open));
+      if (header) header.classList.toggle('menu-open', open);
     });
     nav.addEventListener('click', function (e) {
-      if (e.target.closest('a')) {
-        nav.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      }
+      if (e.target.closest('a')) closeNav();
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('open')) {
-        nav.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
+        closeNav();
         navToggle.focus();
       }
     });
@@ -62,6 +76,22 @@
   var saved = 'en';
   try { saved = localStorage.getItem('grass-lang') || 'en'; } catch (e) {}
   if (saved === 'pl') setLang('pl');
+
+  /* Reveal on scroll */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.add('is-visible'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
 
   /* Footer year */
   var year = document.getElementById('year');

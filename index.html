@@ -3,33 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Grass British Pub · Gdańsk Old Town</title>
-  <meta name="description" content="Grass British Pub – a British sports pub on Szeroka Street in Gdańsk Old Town. Live football, Guinness, karaoke and a warm welcome.">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Grass British Pub · British Sports Pub in Gdańsk Old Town</title>
+  <meta name="description" content="Grass British Pub – a British sports pub on Szeroka Street in Gdańsk Old Town. Live football, Guinness on draught, karaoke and a warm welcome. Always happy hour.">
+  <meta name="theme-color" content="#0b1f14">
+  <link rel="canonical" href="https://www.grassgdansk.com/">
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="restaurant.restaurant">
+  <meta property="og:site_name" content="Grass British Pub">
+  <meta property="og:title" content="Grass British Pub · Gdańsk Old Town">
+  <meta property="og:description" content="Live football, Guinness on draught and karaoke on Szeroka Street in Gdańsk Old Town. Always happy hour.">
+  <meta property="og:image" content="https://www.grassgdansk.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Grass pub building on the corner of Szeroka Street, Gdańsk, with Scottish, Polish, Welsh and Irish flags">
+  <meta property="og:url" content="https://www.grassgdansk.com/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Grass British Pub · Gdańsk Old Town">
+  <meta name="twitter:description" content="Live football, Guinness on draught and karaoke on Szeroka Street in Gdańsk Old Town.">
+  <meta name="twitter:image" content="https://www.grassgdansk.com/assets/img/og-image.jpg">
+
+  <link rel="icon" href="assets/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="preload" href="assets/fonts/playfair-display-normal-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero-exterior.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="css/styles.css">
   <script>
     /* Apply saved language before paint to avoid flicker */
     try { if (localStorage.getItem('grass-lang') === 'pl') document.documentElement.lang = 'pl'; } catch (e) {}
+    document.documentElement.classList.add('js');
+  </script>
+
+  <!-- Structured data: schema.org BarOrPub (only verified public details) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarOrPub",
+    "name": "Grass British Pub",
+    "alternateName": "Grass British Sports Pub",
+    "slogan": "always happy hour",
+    "url": "https://www.grassgdansk.com/",
+    "image": "https://www.grassgdansk.com/assets/img/hero-exterior.webp",
+    "logo": "https://www.grassgdansk.com/assets/img/grass-logo.png",
+    "telephone": "+48 58 322 10 14",
+    "email": "piotrzagorski@grassgdansk.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ul. Szeroka 121/122",
+      "postalCode": "80-835",
+      "addressLocality": "Gdańsk",
+      "addressCountry": "PL"
+    },
+    "servesCuisine": ["British", "Pub food"],
+    "sameAs": [
+      "https://www.instagram.com/grass_gdansk/",
+      "https://www.facebook.com/GrassRestaurant"
+    ]
+  }
   </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ======= HEADER / NAV ======= -->
-  <header class="site-header" id="top">
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Grass British Pub – home">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2.5"/>
-          <circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/>
-          <path d="M32 14c-5 8-9 13-9 19a9 9 0 0 0 18 0c0-6-4-11-9-19z" fill="currentColor"/>
-          <path d="M32 24v22" stroke="#12301f" stroke-width="1.5"/>
-          <path d="M23 46h18" stroke="currentColor" stroke-width="2.5"/>
-        </svg>
-        <span class="brand-text">
-          <span class="brand-name">Grass</span>
-          <span class="brand-sub">British Pub · Gdańsk</span>
-        </span>
+        <img class="brand-logo" src="assets/img/grass-logo.png" width="652" height="310" alt="Grass – always happy hour">
+        <span class="brand-sub">British Pub · Gdańsk</span>
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Main">
@@ -38,9 +82,14 @@
           <li><a href="#drinks" data-en="Drinks &amp; Food" data-pl="Napoje i jedzenie">Drinks &amp; Food</a></li>
           <li><a href="#sports" data-en="Live Sports" data-pl="Sport na żywo">Live Sports</a></li>
           <li><a href="#events" data-en="Events" data-pl="Wydarzenia">Events</a></li>
+          <li><a href="#gallery" data-en="Gallery" data-pl="Galeria">Gallery</a></li>
+          <li><a href="#reviews" data-en="Reviews" data-pl="Opinie">Reviews</a></li>
           <li><a href="#visit" data-en="Visit" data-pl="Odwiedź nas">Visit</a></li>
-          <li><a href="#contact" data-en="Contact" data-pl="Kontakt">Contact</a></li>
         </ul>
+        <a class="btn btn-gold btn-sm nav-cta" href="tel:+48583221014">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>
+          <span data-en="Call to book" data-pl="Zadzwoń i zarezerwuj">Call to book</span>
+        </a>
       </nav>
 
       <div class="header-actions">
@@ -58,97 +107,89 @@
   <main id="main">
 
     <!-- ======= HERO ======= -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-pattern" aria-hidden="true"></div>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <picture class="hero-media">
+        <source media="(max-width: 700px)" srcset="assets/img/hero-exterior-1280.webp" type="image/webp">
+        <img src="assets/img/hero-exterior.webp" width="1600" height="1600" alt="The corner building of Grass British Pub on Szeroka Street at dusk, with Scottish, Polish, Welsh and Irish flags" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow" data-en="Szeroka Street · Gdańsk Old Town" data-pl="ul. Szeroka · Gdańsk, Stare Miasto">Szeroka Street · Gdańsk Old Town</p>
+          <p class="eyebrow hero-eyebrow"><span class="rule" aria-hidden="true"></span><span data-en="Szeroka Street · Gdańsk Old Town" data-pl="ul. Szeroka · Gdańsk, Stare Miasto">Szeroka Street · Gdańsk Old Town</span></p>
           <h1 id="hero-title">
             <span class="hero-kicker" data-en="A weekend in Gdańsk…" data-pl="Weekend w Gdańsku…">A weekend in Gdańsk…</span>
             <span class="hero-main">Grass</span>
-            <span class="hero-kicker" data-en="…means a weekend at Grass." data-pl="…to weekend w Grass.">…means a weekend at Grass.</span>
+            <span class="hero-kicker hero-kicker-2" data-en="…means a weekend at Grass." data-pl="…to weekend w Grass.">…means a weekend at Grass.</span>
           </h1>
-          <p class="hero-lead" data-en="Live football on the big screens, a proper pint of Guinness, karaoke nights and a team that treats you like a regular. Win or lose, at Grass it's always a good night."
-             data-pl="Piłka nożna na żywo na dużych ekranach, porządny kufel Guinnessa, wieczory karaoke i ekipa, która traktuje Cię jak stałego bywalca. Wygrana czy przegrana – w Grass zawsze jest dobra noc.">
-            Live football on the big screens, a proper pint of Guinness, karaoke nights and a team that treats you like a regular. Win or lose, at Grass it's always a good night.
+          <p class="hero-lead" data-en="Live football on the big screens, Guinness poured to perfection, karaoke nights and a team that treats you like a regular. Win or lose — at Grass it's always happy hour."
+             data-pl="Piłka nożna na żywo na dużych ekranach, Guinness nalany perfekcyjnie, wieczory karaoke i ekipa, która traktuje Cię jak stałego bywalca. Wygrana czy przegrana — w Grass zawsze jest happy hour.">
+            Live football on the big screens, Guinness poured to perfection, karaoke nights and a team that treats you like a regular. Win or lose — at Grass it's always happy hour.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-gold" href="#drinks" data-en="See drinks &amp; food" data-pl="Zobacz menu">See drinks &amp; food</a>
-            <a class="btn btn-ghost" href="#visit" data-en="Find us" data-pl="Jak do nas trafić">Find us</a>
+            <a class="btn btn-gold" href="tel:+48583221014">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>
+              <span data-en="Call to book" data-pl="Zadzwoń i zarezerwuj">Call to book</span>
+            </a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Grass+British+Pub+Gda%C5%84sk" target="_blank" rel="noopener">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              <span data-en="Get directions" data-pl="Wyznacz trasę">Get directions</span>
+            </a>
           </div>
-        </div>
-
-        <!-- Decorative pint-glass illustration (inline SVG, original) -->
-        <div class="hero-art" aria-hidden="true">
-          <svg viewBox="0 0 320 400" class="pint">
-            <defs>
-              <linearGradient id="beer" x1="0" x2="1">
-                <stop offset="0" stop-color="#2b1a0e"/>
-                <stop offset=".45" stop-color="#4a2a12"/>
-                <stop offset="1" stop-color="#1d110a"/>
-              </linearGradient>
-              <linearGradient id="glass" x1="0" x2="1">
-                <stop offset="0" stop-color="#ffffff" stop-opacity=".35"/>
-                <stop offset=".25" stop-color="#ffffff" stop-opacity=".05"/>
-                <stop offset=".8" stop-color="#ffffff" stop-opacity=".02"/>
-                <stop offset="1" stop-color="#ffffff" stop-opacity=".3"/>
-              </linearGradient>
-              <radialGradient id="glow" cx=".5" cy=".5" r=".5">
-                <stop offset="0" stop-color="#c9a24d" stop-opacity=".35"/>
-                <stop offset="1" stop-color="#c9a24d" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <circle cx="160" cy="210" r="160" fill="url(#glow)"/>
-            <path d="M78 60 L242 60 L222 370 Q221 382 208 382 L112 382 Q99 382 98 370 Z" fill="url(#beer)"/>
-            <path d="M72 40 Q78 18 108 22 Q120 4 150 14 Q176 0 196 16 Q226 10 236 30 Q256 36 248 60 Q246 70 232 70 L88 70 Q70 66 72 40 Z" fill="#f4ecd8"/>
-            <path d="M78 60 L242 60 L222 370 Q221 382 208 382 L112 382 Q99 382 98 370 Z" fill="url(#glass)" stroke="#f4ecd8" stroke-opacity=".5" stroke-width="2"/>
-            <path d="M96 90 L112 350" stroke="#ffffff" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"/>
-            <g fill="#c9a24d" font-family="Georgia, serif" text-anchor="middle">
-              <text x="160" y="215" font-size="44" font-style="italic">Grass</text>
-              <text x="160" y="240" font-size="11" letter-spacing="4">BRITISH PUB</text>
-            </g>
-          </svg>
+          <p class="hero-open">
+            <span class="open-dot" aria-hidden="true"></span>
+            <span data-en="Open today" data-pl="Dziś otwarte">Open today</span>
+            <span class="ph">[hours — to confirm]</span>
+          </p>
         </div>
       </div>
 
+      <a class="scroll-cue" href="#about" aria-label="Scroll to about section">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ======= HIGHLIGHT STRIP ======= -->
+    <div class="strip" aria-label="Highlights">
       <div class="container">
-        <ul class="hero-badges">
-          <li><span aria-hidden="true">⚽</span><span data-en="Live football" data-pl="Piłka na żywo">Live football</span></li>
-          <li><span aria-hidden="true">🍺</span><span data-en="Guinness on draught" data-pl="Guinness z beczki">Guinness on draught</span></li>
-          <li><span aria-hidden="true">🎤</span><span data-en="Karaoke nights" data-pl="Wieczory karaoke">Karaoke nights</span></li>
-          <li><span aria-hidden="true">📺</span><span data-en="Big screens" data-pl="Duże ekrany">Big screens</span></li>
+        <ul class="strip-list">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.2l3 2.2-1.1 3.5h-3.8L9 9.4z" fill="currentColor"/><path d="M12 2.5v4.7M4.2 9.8l4.8-.4M19.8 9.8l-4.8-.4M7.2 20.2l2.9-7.3M16.8 20.2l-2.9-7.3" stroke="currentColor" stroke-width="1.4"/></svg><span data-en="Live football" data-pl="Piłka na żywo">Live football</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l-1 18H7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.6 8h10.8" stroke="currentColor" stroke-width="1.6"/><path d="M5 3.5c1-2 3-1.5 4-1 1-1.5 3-1.3 4-.3 1.2-1 3.2-.6 3.8.6 1.6-.3 2.8 1 2.2 2.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span data-en="Guinness on draught" data-pl="Guinness z beczki">Guinness on draught</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-en="Karaoke nights" data-pl="Wieczory karaoke">Karaoke nights</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 20.5h8M12 17v3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-en="Big screens" data-pl="Duże ekrany">Big screens</span></li>
         </ul>
       </div>
-    </section>
+    </div>
 
     <!-- ======= ABOUT ======= -->
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="container split">
-        <div class="split-media">
-          <div class="tile-grid" aria-hidden="true">
-            <div class="tile tile-a"><span>🍻</span></div>
-            <div class="tile tile-b"><span>⚽</span></div>
-            <div class="tile tile-c"><span>🎶</span></div>
-            <div class="tile tile-d">
-              <svg viewBox="0 0 64 64"><path d="M32 10c-6 9-11 15-11 22a11 11 0 0 0 22 0c0-7-5-13-11-22z" fill="#c9a24d"/><path d="M32 22v24" stroke="#12301f" stroke-width="1.5"/></svg>
-            </div>
+        <div class="split-media reveal">
+          <figure class="photo-frame">
+            <img src="assets/img/about-football-wall.webp" width="1376" height="744" loading="lazy" decoding="async" alt="A green wall inside Grass covered with football club crests, vintage signs, pennants and small retro TV sets">
+            <figcaption data-en="Our wall of football memorabilia" data-pl="Nasza ściana piłkarskich pamiątek">Our wall of football memorabilia</figcaption>
+          </figure>
+          <div class="rating-badge" aria-label="Tripadvisor rating 4.5 out of 5">
+            <span class="rating-num">4.5</span>
+            <span class="rating-stars" aria-hidden="true">★★★★★</span>
+            <span class="rating-src" data-en="on Tripadvisor" data-pl="w Tripadvisor">on Tripadvisor</span>
           </div>
         </div>
-        <div class="split-copy">
+        <div class="split-copy reveal">
           <p class="eyebrow" data-en="Welcome to Grass" data-pl="Witamy w Grass">Welcome to Grass</p>
           <h2 id="about-title" data-en="A little piece of Britain in the heart of Gdańsk" data-pl="Kawałek Wielkiej Brytanii w sercu Gdańska">A little piece of Britain in the heart of Gdańsk</h2>
-          <p data-en="Grass British Pub sits on Szeroka Street in Gdańsk's Old Town, where locals, students and weekend visitors pull up a stool together. It's a British sports pub at heart: warm wood, friendly faces behind the bar and a room that fills up fast on match day."
-             data-pl="Grass British Pub znajduje się przy ulicy Szerokiej na gdańskim Starym Mieście, gdzie miejscowi, studenci i weekendowi goście siadają przy jednym barze. To brytyjski pub sportowy z duszą: ciepłe drewno, przyjazne twarze za barem i sala, która w dniu meczu szybko się zapełnia.">
-            Grass British Pub sits on Szeroka Street in Gdańsk's Old Town, where locals, students and weekend visitors pull up a stool together. It's a British sports pub at heart: warm wood, friendly faces behind the bar and a room that fills up fast on match day.
+          <p data-en="Grass British Pub sits on Szeroka Street in Gdańsk's Old Town, where locals, students and weekend visitors pull up a stool together. It's a British sports pub at heart: walls lined with club crests and vintage signs, friendly faces behind the bar and a room that fills up fast on match day."
+             data-pl="Grass British Pub znajduje się przy ulicy Szerokiej na gdańskim Starym Mieście, gdzie miejscowi, studenci i weekendowi goście siadają przy jednym barze. To brytyjski pub sportowy z duszą: ściany pełne klubowych herbów i starych szyldów, przyjazne twarze za barem i sala, która w dniu meczu szybko się zapełnia.">
+            Grass British Pub sits on Szeroka Street in Gdańsk's Old Town, where locals, students and weekend visitors pull up a stool together. It's a British sports pub at heart: walls lined with club crests and vintage signs, friendly faces behind the bar and a room that fills up fast on match day.
           </p>
           <p data-en="Come to cheer on your team, sing along to English classics at karaoke, or simply share a pint and a plate of pub food with friends. Whatever brings you through the door, you'll be looked after."
-             data-pl="Przyjdź kibicować swojej drużynie, zaśpiewaj angielskie klasyki na karaoke albo po prostu wypij kufel i zjedz coś z przyjaciółmi. Cokolwiek Cię do nas sprowadza – zaopiekujemy się Tobą.">
+             data-pl="Przyjdź kibicować swojej drużynie, zaśpiewaj angielskie klasyki na karaoke albo po prostu wypij kufel i zjedz coś z przyjaciółmi. Cokolwiek Cię do nas sprowadza — zaopiekujemy się Tobą.">
             Come to cheer on your team, sing along to English classics at karaoke, or simply share a pint and a plate of pub food with friends. Whatever brings you through the door, you'll be looked after.
           </p>
           <ul class="feature-list">
             <li><strong data-en="Sports pub" data-pl="Pub sportowy">Sports pub</strong><span data-en="Dedicated space for sports fans with big screens" data-pl="Strefa dla kibiców z dużymi ekranami">Dedicated space for sports fans with big screens</span></li>
             <li><strong data-en="Bilingual team" data-pl="Dwujęzyczna obsługa">Bilingual team</strong><span data-en="Polish &amp; English spoken behind the bar" data-pl="Obsługa po polsku i angielsku">Polish &amp; English spoken behind the bar</span></li>
-            <li><strong data-en="Outdoor terrace" data-pl="Ogródek">Outdoor terrace</strong><span data-en="Front terrace for sunny afternoons" data-pl="Taras od frontu na słoneczne popołudnia">Front terrace for sunny afternoons</span></li>
+            <li><strong data-en="Outdoor terrace" data-pl="Ogródek">Outdoor terrace</strong><span data-en="Front terrace for sunny afternoons and match nights" data-pl="Taras od frontu na słoneczne popołudnia i meczowe wieczory">Front terrace for sunny afternoons and match nights</span></li>
           </ul>
         </div>
       </div>
@@ -157,7 +198,7 @@
     <!-- ======= DRINKS & FOOD ======= -->
     <section class="section menu-section" id="drinks" aria-labelledby="menu-title">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="eyebrow" data-en="From the bar &amp; kitchen" data-pl="Z baru i kuchni">From the bar &amp; kitchen</p>
           <h2 id="menu-title" data-en="Drinks &amp; Food" data-pl="Napoje i jedzenie">Drinks &amp; Food</h2>
           <p class="section-sub" data-en="A taste of what we pour and serve. Our full menu changes, so ask the bar team what's on today."
@@ -167,64 +208,74 @@
           <p class="placeholder-note"><span class="ph-tag">Example menu</span> <span data-en="Items and prices below are placeholders — replace with the real menu." data-pl="Pozycje i ceny poniżej to przykłady — zastąp je prawdziwym menu.">Items and prices below are placeholders — replace with the real menu.</span></p>
         </div>
 
-        <div class="menu-tabs" role="tablist" aria-label="Menu categories">
-          <button role="tab" id="tab-beer" aria-controls="panel-beer" aria-selected="true" data-en="Beer &amp; Cider" data-pl="Piwo i cydr">Beer &amp; Cider</button>
-          <button role="tab" id="tab-cocktails" aria-controls="panel-cocktails" aria-selected="false" tabindex="-1" data-en="Cocktails" data-pl="Koktajle">Cocktails</button>
-          <button role="tab" id="tab-spirits" aria-controls="panel-spirits" aria-selected="false" tabindex="-1" data-en="Spirits &amp; Wine" data-pl="Alkohole i wino">Spirits &amp; Wine</button>
-          <button role="tab" id="tab-food" aria-controls="panel-food" aria-selected="false" tabindex="-1" data-en="Pub Food" data-pl="Jedzenie">Pub Food</button>
-        </div>
+        <div class="menu-layout">
+          <figure class="menu-photo reveal">
+            <img src="assets/img/pints-brass-table.webp" width="1000" height="660" loading="lazy" decoding="async" alt="Two pints of Guinness with harp and Premier League designs in the foam, on a brass table engraved 'It's Guinness time'">
+            <figcaption data-en="It's Guinness time" data-pl="Czas na Guinnessa">It's Guinness time</figcaption>
+          </figure>
 
-        <div class="menu-panel" role="tabpanel" id="panel-beer" aria-labelledby="tab-beer">
-          <ul class="menu-list">
-            <li><div class="menu-item"><h3>Guinness Draught <span class="menu-note" data-en="on tap" data-pl="z beczki">on tap</span></h3><p data-en="The classic creamy stout, poured slowly and served with a perfect head." data-pl="Klasyczny, kremowy stout, nalewany powoli, z idealną pianką.">The classic creamy stout, poured slowly and served with a perfect head.</p></div><span class="price ph">[price]</span></li>
-            <li><div class="menu-item"><h3><span data-en="Draught lager" data-pl="Lager z beczki">Draught lager</span> <span class="ph-tag">placeholder</span></h3><p data-en="Crisp and cold — add the beers currently on tap." data-pl="Orzeźwiający i zimny — dodaj piwa aktualnie z beczki.">Crisp and cold — add the beers currently on tap.</p></div><span class="price ph">[price]</span></li>
-            <li><div class="menu-item"><h3><span data-en="Craft &amp; bottled beers" data-pl="Piwa kraftowe i butelkowe">Craft &amp; bottled beers</span> <span class="ph-tag">placeholder</span></h3><p data-en="A rotating selection from Poland and beyond." data-pl="Zmieniający się wybór z Polski i ze świata.">A rotating selection from Poland and beyond.</p></div><span class="price ph">[price]</span></li>
-            <li><div class="menu-item"><h3><span data-en="Cider" data-pl="Cydr">Cider</span> <span class="ph-tag">placeholder</span></h3><p data-en="British-style cider over ice." data-pl="Cydr w brytyjskim stylu z lodem.">British-style cider over ice.</p></div><span class="price ph">[price]</span></li>
-          </ul>
-        </div>
+          <div class="menu-body reveal">
+            <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+              <button role="tab" id="tab-beer" aria-controls="panel-beer" aria-selected="true" data-en="Beer &amp; Cider" data-pl="Piwo i cydr">Beer &amp; Cider</button>
+              <button role="tab" id="tab-cocktails" aria-controls="panel-cocktails" aria-selected="false" tabindex="-1" data-en="Cocktails" data-pl="Koktajle">Cocktails</button>
+              <button role="tab" id="tab-spirits" aria-controls="panel-spirits" aria-selected="false" tabindex="-1" data-en="Spirits &amp; Wine" data-pl="Alkohole i wino">Spirits &amp; Wine</button>
+              <button role="tab" id="tab-food" aria-controls="panel-food" aria-selected="false" tabindex="-1" data-en="Pub Food" data-pl="Jedzenie">Pub Food</button>
+            </div>
 
-        <div class="menu-panel" role="tabpanel" id="panel-cocktails" aria-labelledby="tab-cocktails" hidden>
-          <ul class="menu-list">
-            <li><div class="menu-item"><h3>Grassecco <span class="menu-note" data-en="house cocktail" data-pl="koktajl firmowy">house cocktail</span></h3><p data-en="Our signature serve — ask the bar for today's twist." data-pl="Nasz popisowy koktajl — zapytaj barmana o dzisiejszą wersję.">Our signature serve — ask the bar for today's twist.</p></div><span class="price ph">[price]</span></li>
-            <li><div class="menu-item"><h3>Mojito</h3><p data-en="White rum, fresh mint, lime and a splash of soda." data-pl="Biały rum, świeża mięta, limonka i odrobina sody.">White rum, fresh mint, lime and a splash of soda.</p></div><span class="price ph">[price]</span></li>
-            <li><div class="menu-item"><h3><span data-en="More cocktails" data-pl="Więcej koktajli">More cocktails</span> <span class="ph-tag">placeholder</span></h3><p data-en="Add the rest of the cocktail list here." data-pl="Dodaj tutaj resztę karty koktajli.">Add the rest of the cocktail list here.</p></div><span class="price ph">[price]</span></li>
-          </ul>
-        </div>
+            <div class="menu-panel" role="tabpanel" id="panel-beer" aria-labelledby="tab-beer">
+              <ul class="menu-list">
+                <li><div class="menu-item"><h3>Guinness Draught <span class="menu-note" data-en="on tap" data-pl="z beczki">on tap</span></h3><p data-en="The classic creamy stout, poured slowly and served with a perfect head." data-pl="Klasyczny, kremowy stout, nalewany powoli, z idealną pianką.">The classic creamy stout, poured slowly and served with a perfect head.</p></div><span class="price ph">[price]</span></li>
+                <li><div class="menu-item"><h3><span data-en="Draught lager" data-pl="Lager z beczki">Draught lager</span> <span class="ph-tag">placeholder</span></h3><p data-en="Crisp and cold — add the beers currently on tap." data-pl="Orzeźwiający i zimny — dodaj piwa aktualnie z beczki.">Crisp and cold — add the beers currently on tap.</p></div><span class="price ph">[price]</span></li>
+                <li><div class="menu-item"><h3><span data-en="Craft &amp; bottled beers" data-pl="Piwa kraftowe i butelkowe">Craft &amp; bottled beers</span> <span class="ph-tag">placeholder</span></h3><p data-en="A rotating selection from Poland and beyond." data-pl="Zmieniający się wybór z Polski i ze świata.">A rotating selection from Poland and beyond.</p></div><span class="price ph">[price]</span></li>
+                <li><div class="menu-item"><h3><span data-en="Cider" data-pl="Cydr">Cider</span> <span class="ph-tag">placeholder</span></h3><p data-en="British-style cider over ice." data-pl="Cydr w brytyjskim stylu z lodem.">British-style cider over ice.</p></div><span class="price ph">[price]</span></li>
+              </ul>
+            </div>
 
-        <div class="menu-panel" role="tabpanel" id="panel-spirits" aria-labelledby="tab-spirits" hidden>
-          <ul class="menu-list">
-            <li><div class="menu-item"><h3><span data-en="Whisky selection" data-pl="Wybór whisky">Whisky selection</span> <span class="ph-tag">placeholder</span></h3><p data-en="Scottish, Irish and more — list your bottles here." data-pl="Szkocka, irlandzka i inne — wypisz tu swoje butelki.">Scottish, Irish and more — list your bottles here.</p></div><span class="price ph">[price]</span></li>
-            <li><div class="menu-item"><h3><span data-en="Shots" data-pl="Shoty">Shots</span> <span class="ph-tag">placeholder</span></h3><p data-en="For the goal celebrations." data-pl="Na świętowanie goli.">For the goal celebrations.</p></div><span class="price ph">[price]</span></li>
-            <li><div class="menu-item"><h3><span data-en="Wine" data-pl="Wino">Wine</span> <span class="ph-tag">placeholder</span></h3><p data-en="Red, white and sparkling by the glass." data-pl="Czerwone, białe i musujące na kieliszki.">Red, white and sparkling by the glass.</p></div><span class="price ph">[price]</span></li>
-          </ul>
-        </div>
+            <div class="menu-panel" role="tabpanel" id="panel-cocktails" aria-labelledby="tab-cocktails" hidden>
+              <ul class="menu-list">
+                <li><div class="menu-item"><h3>Grassecco <span class="menu-note" data-en="house cocktail" data-pl="koktajl firmowy">house cocktail</span></h3><p data-en="Our signature serve — ask the bar for today's twist." data-pl="Nasz popisowy koktajl — zapytaj barmana o dzisiejszą wersję.">Our signature serve — ask the bar for today's twist.</p></div><span class="price ph">[price]</span></li>
+                <li><div class="menu-item"><h3>Mojito</h3><p data-en="White rum, fresh mint, lime and a splash of soda." data-pl="Biały rum, świeża mięta, limonka i odrobina sody.">White rum, fresh mint, lime and a splash of soda.</p></div><span class="price ph">[price]</span></li>
+                <li><div class="menu-item"><h3><span data-en="More cocktails" data-pl="Więcej koktajli">More cocktails</span> <span class="ph-tag">placeholder</span></h3><p data-en="Add the rest of the cocktail list here." data-pl="Dodaj tutaj resztę karty koktajli.">Add the rest of the cocktail list here.</p></div><span class="price ph">[price]</span></li>
+              </ul>
+            </div>
 
-        <div class="menu-panel" role="tabpanel" id="panel-food" aria-labelledby="tab-food" hidden>
-          <ul class="menu-list">
-            <li><div class="menu-item"><h3><span data-en="Burgers" data-pl="Burgery">Burgers</span></h3><p data-en="Juicy pub burgers with chips." data-pl="Soczyste burgery z frytkami.">Juicy pub burgers with chips.</p></div><span class="price ph">[price]</span></li>
-            <li><div class="menu-item"><h3><span data-en="Ribs" data-pl="Żeberka">Ribs</span></h3><p data-en="Slow-cooked and sticky — a lunchtime favourite." data-pl="Wolno pieczone, w lepkiej glazurze — ulubione na lunch.">Slow-cooked and sticky — a lunchtime favourite.</p></div><span class="price ph">[price]</span></li>
-            <li><div class="menu-item"><h3><span data-en="Soups" data-pl="Zupy">Soups</span></h3><p data-en="Warming soups, perfect on a Baltic winter's day." data-pl="Rozgrzewające zupy, idealne na bałtycką zimę.">Warming soups, perfect on a Baltic winter's day.</p></div><span class="price ph">[price]</span></li>
-            <li><div class="menu-item"><h3><span data-en="Pierogi" data-pl="Pierogi">Pierogi</span></h3><p data-en="A Polish classic on a British pub menu." data-pl="Polski klasyk w brytyjskim pubie.">A Polish classic on a British pub menu.</p></div><span class="price ph">[price]</span></li>
-          </ul>
+            <div class="menu-panel" role="tabpanel" id="panel-spirits" aria-labelledby="tab-spirits" hidden>
+              <ul class="menu-list">
+                <li><div class="menu-item"><h3><span data-en="Whisky selection" data-pl="Wybór whisky">Whisky selection</span> <span class="ph-tag">placeholder</span></h3><p data-en="Scottish, Irish and more — list your bottles here." data-pl="Szkocka, irlandzka i inne — wypisz tu swoje butelki.">Scottish, Irish and more — list your bottles here.</p></div><span class="price ph">[price]</span></li>
+                <li><div class="menu-item"><h3><span data-en="Shots" data-pl="Shoty">Shots</span> <span class="ph-tag">placeholder</span></h3><p data-en="For the goal celebrations." data-pl="Na świętowanie goli.">For the goal celebrations.</p></div><span class="price ph">[price]</span></li>
+                <li><div class="menu-item"><h3><span data-en="Wine" data-pl="Wino">Wine</span> <span class="ph-tag">placeholder</span></h3><p data-en="Red, white and sparkling by the glass." data-pl="Czerwone, białe i musujące na kieliszki.">Red, white and sparkling by the glass.</p></div><span class="price ph">[price]</span></li>
+              </ul>
+            </div>
+
+            <div class="menu-panel" role="tabpanel" id="panel-food" aria-labelledby="tab-food" hidden>
+              <ul class="menu-list">
+                <li><div class="menu-item"><h3><span data-en="Burgers" data-pl="Burgery">Burgers</span></h3><p data-en="Juicy pub burgers with chips." data-pl="Soczyste burgery z frytkami.">Juicy pub burgers with chips.</p></div><span class="price ph">[price]</span></li>
+                <li><div class="menu-item"><h3><span data-en="Ribs" data-pl="Żeberka">Ribs</span></h3><p data-en="Slow-cooked and sticky — a lunchtime favourite." data-pl="Wolno pieczone, w lepkiej glazurze — ulubione na lunch.">Slow-cooked and sticky — a lunchtime favourite.</p></div><span class="price ph">[price]</span></li>
+                <li><div class="menu-item"><h3><span data-en="Soups" data-pl="Zupy">Soups</span></h3><p data-en="Warming soups, perfect on a Baltic winter's day." data-pl="Rozgrzewające zupy, idealne na bałtycką zimę.">Warming soups, perfect on a Baltic winter's day.</p></div><span class="price ph">[price]</span></li>
+                <li><div class="menu-item"><h3><span data-en="Pierogi" data-pl="Pierogi">Pierogi</span></h3><p data-en="A Polish classic on a British pub menu." data-pl="Polski klasyk w brytyjskim pubie.">A Polish classic on a British pub menu.</p></div><span class="price ph">[price]</span></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ======= LIVE SPORTS / GRASS TV ======= -->
     <section class="section sports" id="sports" aria-labelledby="sports-title">
+      <div class="sports-bg" aria-hidden="true"></div>
       <div class="container split reverse">
-        <div class="split-copy">
-          <p class="eyebrow">⚽ Grass TV 📺</p>
+        <div class="split-copy reveal">
+          <p class="eyebrow">Grass TV</p>
           <h2 id="sports-title" data-en="Live sports, the way it should be watched" data-pl="Sport na żywo, tak jak powinno się go oglądać">Live sports, the way it should be watched</h2>
           <p data-en="Big screens, a loud crowd and a cold pint. We show English, Scottish and Irish football, the Champions League and much more. Don't see the game you want? Send us a message on our socials and we'll do our best to put it on."
              data-pl="Duże ekrany, głośny tłum i zimny kufel. Pokazujemy angielską, szkocką i irlandzką piłkę, Ligę Mistrzów i wiele więcej. Nie widzisz meczu, który chcesz obejrzeć? Napisz do nas w mediach społecznościowych, a postaramy się go włączyć.">
             Big screens, a loud crowd and a cold pint. We show English, Scottish and Irish football, the Champions League and much more. Don't see the game you want? Send us a message on our socials and we'll do our best to put it on.
           </p>
           <ul class="chip-list" aria-label="Sports shown">
-            <li data-en="Premier League" data-pl="Premier League">Premier League</li>
+            <li>Premier League</li>
             <li data-en="Scottish &amp; Irish football" data-pl="Piłka szkocka i irlandzka">Scottish &amp; Irish football</li>
             <li data-en="Champions League" data-pl="Liga Mistrzów">Champions League</li>
-            <li data-en="Rugby" data-pl="Rugby">Rugby</li>
+            <li>Rugby</li>
             <li class="ph" data-en="+ more" data-pl="+ więcej">+ more</li>
           </ul>
 
@@ -239,18 +290,10 @@
             <a class="btn btn-outline-light" href="https://www.instagram.com/grass_gdansk/" target="_blank" rel="noopener" data-en="Request a game on Instagram" data-pl="Zaproponuj mecz na Instagramie">Request a game on Instagram</a>
           </div>
         </div>
-        <div class="split-media">
-          <div class="screen" aria-hidden="true">
-            <div class="screen-inner">
-              <div class="pitch">
-                <div class="pitch-circle"></div>
-                <div class="pitch-line"></div>
-                <div class="pitch-box left"></div>
-                <div class="pitch-box right"></div>
-              </div>
-              <div class="scoreboard"><span>GRASS TV</span><span class="live-dot"></span><span>LIVE</span></div>
-            </div>
-          </div>
+        <div class="split-media reveal">
+          <figure class="photo-frame photo-portrait">
+            <img src="assets/img/match-day-crowd.webp" width="1152" height="2048" loading="lazy" decoding="async" alt="A packed crowd of football fans inside Grass watching a match, with plants, signs and memorabilia on the walls">
+          </figure>
         </div>
       </div>
     </section>
@@ -258,26 +301,26 @@
     <!-- ======= EVENTS ======= -->
     <section class="section events" id="events" aria-labelledby="events-title">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="eyebrow" data-en="What's on" data-pl="Co się dzieje">What's on</p>
           <h2 id="events-title" data-en="Events &amp; Nights" data-pl="Wydarzenia i wieczory">Events &amp; Nights</h2>
           <p class="placeholder-note"><span class="ph-tag">Placeholder</span> <span data-en="Days and times to be confirmed — follow our socials for the latest." data-pl="Dni i godziny do potwierdzenia — śledź nas w mediach społecznościowych.">Days and times to be confirmed — follow our socials for the latest.</span></p>
         </div>
         <div class="cards">
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">🎤</div>
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
             <h3 data-en="Karaoke Nights" data-pl="Wieczory karaoke">Karaoke Nights</h3>
             <p data-en="Grab the mic and sing along to your favourite English classics with a room full of new friends." data-pl="Chwyć mikrofon i śpiewaj ulubione angielskie klasyki w towarzystwie nowych znajomych.">Grab the mic and sing along to your favourite English classics with a room full of new friends.</p>
             <p class="card-meta ph">[Day &amp; time — to confirm]</p>
           </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">⚽</div>
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.2l3 2.2-1.1 3.5h-3.8L9 9.4z" fill="currentColor"/></svg></div>
             <h3 data-en="Match Days" data-pl="Dni meczowe">Match Days</h3>
             <p data-en="Derby day, cup finals or a midweek European night — celebrate the wins and the losses together." data-pl="Derby, finały pucharów czy środowa noc europejskich pucharów — świętujmy razem wygrane i przegrane.">Derby day, cup finals or a midweek European night — celebrate the wins and the losses together.</p>
             <p class="card-meta ph">[Fixture list — to confirm]</p>
           </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">🎉</div>
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10v3l-3 4v7l3 2v2H7v-2l3-2v-7L7 6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
             <h3 data-en="Private Parties &amp; Groups" data-pl="Imprezy prywatne i grupy">Private Parties &amp; Groups</h3>
             <p data-en="Planning a stag or hen do, birthday or work night out in Gdańsk? Get in touch and let's make it a Grass night." data-pl="Planujesz wieczór kawalerski lub panieński, urodziny albo wyjście firmowe w Gdańsku? Napisz do nas i zróbmy z tego wieczór w Grass.">Planning a stag or hen do, birthday or work night out in Gdańsk? Get in touch and let's make it a Grass night.</p>
             <p class="card-meta"><a href="#contact" data-en="Enquire →" data-pl="Zapytaj →">Enquire →</a></p>
@@ -286,34 +329,90 @@
       </div>
     </section>
 
-    <!-- ======= GALLERY (CSS/SVG tiles, no photos) ======= -->
+    <!-- ======= GALLERY ======= -->
     <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
       <div class="container">
-        <div class="section-head light">
+        <div class="section-head light reveal">
           <p class="eyebrow" data-en="This is where the magic happens" data-pl="Tu dzieje się magia">This is where the magic happens</p>
           <h2 id="gallery-title" data-en="Inside Grass" data-pl="W środku Grass">Inside Grass</h2>
-          <p class="placeholder-note"><span class="ph-tag">Placeholder</span> <span data-en="Decorative tiles — swap in your own photos of the pub." data-pl="Dekoracyjne kafelki — wstaw własne zdjęcia pubu.">Decorative tiles — swap in your own photos of the pub.</span></p>
+          <p class="section-sub" data-en="Photos from our own pub — the bar, the terrace and match-day crowds." data-pl="Zdjęcia z naszego pubu — bar, taras i tłumy w dni meczowe.">Photos from our own pub — the bar, the terrace and match-day crowds.</p>
         </div>
-        <div class="gallery-grid" aria-hidden="true">
-          <div class="g g1"><span>🍺</span></div>
-          <div class="g g2"><span>📺</span></div>
-          <div class="g g3"><span>🎤</span></div>
-          <div class="g g4"><span>🍀</span></div>
-          <div class="g g5"><span>🍔</span></div>
-          <div class="g g6"><span>🥂</span></div>
+        <div class="gallery-grid">
+          <figure class="g g-a reveal">
+            <img src="assets/img/terrace-evening.webp" width="765" height="766" loading="lazy" decoding="async" alt="Evening on the Grass terrace under lit parasols, with guests watching football on a screen">
+            <figcaption data-en="The terrace on match night" data-pl="Taras w meczowy wieczór">The terrace on match night</figcaption>
+          </figure>
+          <figure class="g g-b reveal">
+            <img src="assets/img/bar-guinness-taps.webp" width="1117" height="1600" loading="lazy" decoding="async" alt="The bar top with Guinness taps, a pint of Guinness with 'Keep calm it's coming home' foam art and a Guinness menu">
+            <figcaption data-en="At the bar" data-pl="Przy barze">At the bar</figcaption>
+          </figure>
+          <figure class="g g-c reveal">
+            <img src="assets/img/interior-photo-wall.webp" width="697" height="698" loading="lazy" decoding="async" alt="Wooden tables and benches beside a wall of football photographs and hanging plants inside Grass">
+            <figcaption data-en="Cosy corners" data-pl="Przytulne zakątki">Cosy corners</figcaption>
+          </figure>
+          <figure class="g g-d reveal">
+            <img src="assets/img/team-entrance.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="Three smiling staff members posing outside the Grass entrance under a neon Guinness sign">
+            <figcaption data-en="The Grass team" data-pl="Ekipa Grass">The Grass team</figcaption>
+          </figure>
+          <figure class="g g-e reveal">
+            <img src="assets/img/bar-overhead.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="Overhead view of the busy Grass bar with guests, hanging plants and sports screens">
+            <figcaption data-en="Busy nights at the bar" data-pl="Tłumne wieczory przy barze">Busy nights at the bar</figcaption>
+          </figure>
+          <figure class="g g-f reveal">
+            <img src="assets/img/bar-back-bar.webp" width="1000" height="1776" loading="lazy" decoding="async" alt="A bartender pulling a pint of Guinness behind the bar, with bottles, a 'Grass' back-bar sign and a TV showing football">
+            <figcaption data-en="Pouring the perfect pint" data-pl="Nalewamy idealny kufel">Pouring the perfect pint</figcaption>
+          </figure>
         </div>
+      </div>
+    </section>
+
+    <!-- ======= REVIEWS ======= -->
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-en="What guests say" data-pl="Co mówią goście">What guests say</p>
+          <h2 id="reviews-title" data-en="Loved by Locals &amp; Visitors" data-pl="Uwielbiany przez mieszkańców i gości">Loved by Locals &amp; Visitors</h2>
+        </div>
+
+        <div class="rating-summary reveal">
+          <div class="rating-big">4.5<span>/5</span></div>
+          <div class="rating-detail">
+            <span class="rating-stars" aria-hidden="true">★★★★★</span>
+            <span data-en="Tripadvisor · 479 reviews" data-pl="Tripadvisor · 479 opinii">Tripadvisor · 479 reviews</span>
+            <span class="rating-rank" data-en="Ranked #3 of 38 bars &amp; pubs in Gdańsk · Travellers' Choice 2026" data-pl="#3 z 38 barów i pubów w Gdańsku · Travellers' Choice 2026">Ranked #3 of 38 bars &amp; pubs in Gdańsk · Travellers' Choice 2026</span>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <figure class="review reveal">
+            <blockquote lang="en"><p>“Great atmosphere. Friendly staff! Go to bar for football and Guinness in Gdańsk!”</p></blockquote>
+            <figcaption><strong>Jonny H</strong> <span data-en="· Singapore · August 2026" data-pl="· Singapur · sierpień 2026">· Singapore · August 2026</span></figcaption>
+          </figure>
+          <figure class="review reveal">
+            <blockquote lang="en"><p>“Great bar with a cool atmosphere, good music, and a perfect place to watch a match while enjoying a pint of Guinness. Definitely worth a visit!”</p></blockquote>
+            <figcaption><strong>Ewa S</strong> <span data-en="· November 2026" data-pl="· listopad 2026">· November 2026</span></figcaption>
+          </figure>
+          <figure class="review reveal">
+            <blockquote lang="en"><p>“Super pub that shows English football! If you are a Guinness lover, come here, Pjotr, and everyone who works here will take good care of you.”</p></blockquote>
+            <figcaption><strong>Tore K</strong> <span data-en="· October 2026" data-pl="· październik 2026">· October 2026</span></figcaption>
+          </figure>
+        </div>
+        <p class="review-source reveal">
+          <span data-en="Quotes and rating from public Tripadvisor reviews." data-pl="Cytaty i ocena pochodzą z publicznych opinii w Tripadvisor.">Quotes and rating from public Tripadvisor reviews.</span>
+          <a href="https://www.tripadvisor.com/Restaurant_Review-g274725-d12335032-Reviews-Grass_British_Sports_Pub-Gdansk_Pomerania_Province_Northern_Poland.html" target="_blank" rel="noopener" data-en="Read all reviews on Tripadvisor →" data-pl="Przeczytaj wszystkie opinie w Tripadvisor →">Read all reviews on Tripadvisor →</a>
+        </p>
       </div>
     </section>
 
     <!-- ======= VISIT: HOURS + MAP ======= -->
     <section class="section visit" id="visit" aria-labelledby="visit-title">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="eyebrow" data-en="Plan your visit" data-pl="Zaplanuj wizytę">Plan your visit</p>
           <h2 id="visit-title" data-en="Find Us in the Old Town" data-pl="Znajdź nas na Starym Mieście">Find Us in the Old Town</h2>
         </div>
         <div class="visit-grid">
-          <div class="visit-info">
+          <div class="visit-info reveal">
             <div class="info-block">
               <h3 data-en="Address" data-pl="Adres">Address</h3>
               <address>
@@ -350,13 +449,14 @@
             </div>
           </div>
 
-          <div class="map-wrap">
+          <div class="map-wrap reveal">
             <iframe
               title="Map showing Grass British Pub in Gdańsk"
               src="https://www.google.com/maps?q=Grass+British+Pub+Gda%C5%84sk&amp;output=embed"
+              loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen></iframe>
-            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Grass+British+Pub+Gda%C5%84sk" target="_blank" rel="noopener" data-en="Open in Google Maps →" data-pl="Otwórz w Mapach Google →">Open in Google Maps →</a>
+            <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Grass+British+Pub+Gda%C5%84sk" target="_blank" rel="noopener" data-en="Get directions in Google Maps →" data-pl="Wyznacz trasę w Mapach Google →">Get directions in Google Maps →</a>
           </div>
         </div>
       </div>
@@ -365,7 +465,7 @@
     <!-- ======= CONTACT ======= -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="section-head light">
+        <div class="section-head light reveal">
           <p class="eyebrow" data-en="Say hello" data-pl="Napisz do nas">Say hello</p>
           <h2 id="contact-title" data-en="Contact Us" data-pl="Kontakt">Contact Us</h2>
           <p class="section-sub" data-en="Questions, table bookings, private parties or a request to show your game — we'd love to hear from you."
@@ -374,28 +474,28 @@
           </p>
         </div>
         <div class="contact-grid">
-          <a class="contact-card" href="tel:+48583221014">
-            <span class="contact-icon" aria-hidden="true">📞</span>
+          <a class="contact-card reveal" href="tel:+48583221014">
+            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg></span>
             <span class="contact-label" data-en="Phone" data-pl="Telefon">Phone</span>
             <span class="contact-value">+48 58 322 10 14</span>
           </a>
-          <a class="contact-card" href="mailto:piotrzagorski@grassgdansk.com">
-            <span class="contact-icon" aria-hidden="true">✉️</span>
+          <a class="contact-card reveal" href="mailto:piotrzagorski@grassgdansk.com">
+            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
             <span class="contact-label" data-en="Email" data-pl="E-mail">Email</span>
             <span class="contact-value">piotrzagorski@grassgdansk.com</span>
           </a>
-          <a class="contact-card" href="https://www.instagram.com/grass_gdansk/" target="_blank" rel="noopener">
-            <span class="contact-icon" aria-hidden="true">📸</span>
+          <a class="contact-card reveal" href="https://www.instagram.com/grass_gdansk/" target="_blank" rel="noopener">
+            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></span>
             <span class="contact-label">Instagram</span>
             <span class="contact-value">@grass_gdansk</span>
           </a>
-          <a class="contact-card" href="https://www.facebook.com/GrassRestaurant" target="_blank" rel="noopener">
-            <span class="contact-icon" aria-hidden="true">👍</span>
+          <a class="contact-card reveal" href="https://www.facebook.com/GrassRestaurant" target="_blank" rel="noopener">
+            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 8.5V7c0-.8.2-1.2 1.3-1.2H17V3h-2.6C11.6 3 10.5 4.4 10.5 6.8v1.7H8.5V11h2v10h3.5V11h2.6l.4-2.5z"/></svg></span>
             <span class="contact-label">Facebook</span>
             <span class="contact-value">/GrassRestaurant</span>
           </a>
         </div>
-        <p class="contact-address">📍 ul. Szeroka 121/122, <span data-en="Old Town" data-pl="Stare Miasto">Old Town</span>, Gdańsk</p>
+        <p class="contact-address">ul. Szeroka 121/122, <span data-en="Old Town" data-pl="Stare Miasto">Old Town</span>, Gdańsk</p>
       </div>
     </section>
   </main>
@@ -404,7 +504,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="brand-name">Grass</span>
+        <img src="assets/img/grass-logo.png" width="652" height="310" loading="lazy" alt="Grass – always happy hour">
         <span class="brand-sub">British Pub · Gdańsk</span>
       </div>
       <nav aria-label="Footer">
@@ -413,6 +513,8 @@
           <li><a href="#drinks" data-en="Drinks &amp; Food" data-pl="Napoje i jedzenie">Drinks &amp; Food</a></li>
           <li><a href="#sports" data-en="Live Sports" data-pl="Sport na żywo">Live Sports</a></li>
           <li><a href="#events" data-en="Events" data-pl="Wydarzenia">Events</a></li>
+          <li><a href="#gallery" data-en="Gallery" data-pl="Galeria">Gallery</a></li>
+          <li><a href="#reviews" data-en="Reviews" data-pl="Opinie">Reviews</a></li>
           <li><a href="#visit" data-en="Visit" data-pl="Odwiedź nas">Visit</a></li>
           <li><a href="#contact" data-en="Contact" data-pl="Kontakt">Contact</a></li>
         </ul>
@@ -422,6 +524,18 @@
       </p>
     </div>
   </footer>
+
+  <!-- ======= MOBILE STICKY ACTION BAR ======= -->
+  <div class="mobile-bar" aria-label="Quick actions">
+    <a class="mobile-bar-btn mobile-bar-call" href="tel:+48583221014">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>
+      <span data-en="Call" data-pl="Zadzwoń">Call</span>
+    </a>
+    <a class="mobile-bar-btn mobile-bar-dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Grass+British+Pub+Gda%C5%84sk" target="_blank" rel="noopener">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      <span data-en="Directions" data-pl="Trasa">Directions</span>
+    </a>
+  </div>
 
   <script src="js/main.js"></script>
 </body>
