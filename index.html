@@ -279,21 +279,53 @@
             <li class="ph" data-en="+ more" data-pl="+ więcej">+ more</li>
           </ul>
 
-          <div class="schedule-card">
-            <h3 data-en="Upcoming fixtures" data-pl="Nadchodzące mecze">Upcoming fixtures</h3>
-            <p class="placeholder-note"><span class="ph-tag">Placeholder</span> <span data-en="Add this week's games here." data-pl="Dodaj tutaj mecze w tym tygodniu.">Add this week's games here.</span></p>
-            <ul class="schedule">
-              <li><span class="sched-date">[Day, date]</span><span class="sched-match">[Team A vs Team B]</span><span class="sched-time">[Kick-off]</span></li>
-              <li><span class="sched-date">[Day, date]</span><span class="sched-match">[Team A vs Team B]</span><span class="sched-time">[Kick-off]</span></li>
-              <li><span class="sched-date">[Day, date]</span><span class="sched-match">[Team A vs Team B]</span><span class="sched-time">[Kick-off]</span></li>
-            </ul>
-            <a class="btn btn-outline-light" href="https://www.instagram.com/grass_gdansk/" target="_blank" rel="noopener" data-en="Request a game on Instagram" data-pl="Zaproponuj mecz na Instagramie">Request a game on Instagram</a>
-          </div>
+          <a class="btn btn-outline-light" href="https://www.instagram.com/grass_gdansk/" target="_blank" rel="noopener" data-en="Request a game on Instagram" data-pl="Zaproponuj mecz na Instagramie">Request a game on Instagram</a>
         </div>
         <div class="split-media reveal">
           <figure class="photo-frame photo-portrait">
             <img src="assets/img/match-day-crowd.webp" width="1152" height="2048" loading="lazy" decoding="async" alt="A packed crowd of football fans inside Grass watching a match, with plants, signs and memorabilia on the walls">
           </figure>
+        </div>
+      </div>
+
+      <!-- Live football schedule: baked data/fixtures.json + live TheSportsDB refresh (js/fixtures.js) -->
+      <div class="container fixtures reveal" id="fixtures">
+        <div class="fx" data-fx aria-labelledby="fx-title">
+          <div class="fx-top">
+            <div>
+              <p class="eyebrow" data-en="Football schedule" data-pl="Terminarz meczów">Football schedule</p>
+              <h3 id="fx-title" data-en="What's on the screens" data-pl="Co na ekranach">What's on the screens</h3>
+            </div>
+            <p class="fx-sub" data-en="Premier League, English clubs in the Champions League and England. Kick-off times are Gdańsk time (CET)." data-pl="Premier League, angielskie kluby w Lidze Mistrzów i reprezentacja Anglii. Godziny meczów w czasie gdańskim (CET).">Premier League, English clubs in the Champions League and England. Kick-off times are Gdańsk time (CET).</p>
+          </div>
+
+          <div class="fx-tabs" role="tablist" aria-label="Football competitions">
+            <button type="button" role="tab" id="fx-tab-pl" aria-selected="true" aria-controls="fx-panel" data-fx-tab="pl" data-en="Premier League" data-pl="Premier League">Premier League</button>
+            <button type="button" role="tab" id="fx-tab-ucl" aria-selected="false" aria-controls="fx-panel" tabindex="-1" data-fx-tab="ucl" data-en="Champions League" data-pl="Liga Mistrzów">Champions League</button>
+            <button type="button" role="tab" id="fx-tab-eng" aria-selected="false" aria-controls="fx-panel" tabindex="-1" data-fx-tab="eng" data-en="England" data-pl="Anglia">England</button>
+            <button type="button" role="tab" id="fx-tab-results" aria-selected="false" aria-controls="fx-panel" tabindex="-1" data-fx-tab="results" data-en="Recent results" data-pl="Ostatnie wyniki">Recent results</button>
+          </div>
+
+          <div class="fx-panel" id="fx-panel" role="tabpanel" aria-labelledby="fx-tab-pl" aria-live="polite" aria-busy="true">
+            <p class="fx-state"><span data-en="Fixtures loading…" data-pl="Ładowanie terminarza…">Fixtures loading…</span></p>
+            <noscript><p class="fx-state">Enable JavaScript to see the live schedule, or check the full fixtures on <a href="https://www.bbc.co.uk/sport/football/premier-league/scores-fixtures">BBC Sport</a>.</p></noscript>
+          </div>
+
+          <div class="fx-more" hidden>
+            <button type="button" class="btn btn-outline-light" data-fx-more data-en="Show more matches" data-pl="Pokaż więcej meczów">Show more matches</button>
+          </div>
+
+          <div class="fx-foot">
+            <p class="fx-updated" id="fx-updated"></p>
+            <p class="fx-links">
+              <span data-en="Full schedules:" data-pl="Pełne terminarze:">Full schedules:</span>
+              <a href="https://www.bbc.co.uk/sport/football/premier-league/scores-fixtures" target="_blank" rel="noopener">BBC Sport</a>
+              <a href="https://www.premierleague.com/en/matches" target="_blank" rel="noopener">Premier League</a>
+              <a href="https://www.bbc.co.uk/sport/football/champions-league/scores-fixtures" target="_blank" rel="noopener" data-en="Champions League" data-pl="Liga Mistrzów">Champions League</a>
+              <a href="https://www.englandfootball.com/articles/2026/Sep/11/when-are-england-men-playing-in-2026-27-season-20260911" target="_blank" rel="noopener" data-en="England fixtures" data-pl="Mecze Anglii">England fixtures</a>
+            </p>
+            <p class="fx-credit"><span data-en="Fixture data: " data-pl="Dane o meczach: ">Fixture data: </span><a href="https://www.thesportsdb.com" target="_blank" rel="noopener">TheSportsDB</a>. <span data-en="Times can change — ask us on Instagram about the game you want to watch." data-pl="Terminy mogą się zmienić — zapytaj nas na Instagramie o mecz, który chcesz obejrzeć.">Times can change — ask us on Instagram about the game you want to watch.</span></p>
+          </div>
         </div>
       </div>
     </section>
@@ -538,5 +570,6 @@
   </div>
 
   <script src="js/main.js"></script>
+  <script src="js/fixtures.js" defer></script>
 </body>
 </html>

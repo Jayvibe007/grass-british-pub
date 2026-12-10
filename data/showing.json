@@ -1,0 +1,6 @@
+{
+  "_comment": "Controls the 'Showing at Grass' tag. mode 'all' tags every listed match except the ids in 'exclude'. mode 'listed' tags only the ids in 'include'. Ids are the TheSportsDB event ids found in data/fixtures.json.",
+  "mode": "all",
+  "include": [],
+  "exclude": []
+}

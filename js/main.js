@@ -69,6 +69,7 @@
     translatable.forEach(function (el) { el.innerHTML = el.getAttribute('data-' + lang); });
     langButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     try { localStorage.setItem('grass-lang', lang); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('grass:lang', { detail: lang }));
   }
   langButtons.forEach(function (b) {
     b.addEventListener('click', function () { setLang(b.dataset.lang); });
