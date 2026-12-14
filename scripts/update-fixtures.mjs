@@ -18,8 +18,10 @@ const IDS = { pl: '4328', ucl: '4480', engTeam: '133914' };
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'fixtures.json');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+const failedRequests = [];
+
 async function api(path) {
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  for (let attempt = 1; attempt <= 5; attempt++) {
     try {
       const res = await fetch(`${API}/${path}`, { headers: { accept: 'application/json' } });
       if (res.ok) {
@@ -28,12 +30,13 @@ async function api(path) {
         return Object.values(data).find(Array.isArray) || [];
       }
       console.warn(`  ${path} -> HTTP ${res.status}`);
-      if (res.status === 429) await sleep(15000); // rate limited: back off
+      if (res.status === 429) await sleep(20000 * attempt); // rate limited: back off
     } catch (e) {
       console.warn(`  ${path} -> ${e.message}`);
     }
     await sleep(3000 * attempt);
   }
+  failedRequests.push(path);
   return [];
 }
 
@@ -136,9 +139,25 @@ async function main() {
     timezoneNote: 'ts values are UTC ISO timestamps; the website converts them to Europe/Warsaw',
     matches: list,
   };
+  // If some requests failed (e.g. rate limiting), don't silently drop matches that were in the previous file
+  // and haven't been played yet.
+  if (failedRequests.length) {
+    let previous = [];
+    try { previous = JSON.parse(await readFile(OUT, 'utf8')).matches || []; } catch (e) {}
+    const have = new Set(list.map((m) => `${m.comp}:${m.id}`));
+    const cutoff = Date.now() - 3 * 3600 * 1000;
+    const kept = previous.filter((m) => !have.has(`${m.comp}:${m.id}`) && Date.parse(m.ts) > cutoff && !FINISHED.has(m.status));
+    if (kept.length) {
+      console.warn(`Keeping ${kept.length} upcoming match(es) from the previous file because these requests failed: ${failedRequests.join(', ')}`);
+      list.push(...kept);
+      list.sort((a, b) => a.ts.localeCompare(b.ts) || a.id.localeCompare(b.id));
+      out.matches = list;
+    }
+  }
+
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(out, null, 1) + '\n');
-  console.log('Wrote', OUT);
+  console.log('Wrote', OUT, failedRequests.length ? `(${failedRequests.length} request(s) failed)` : '');
 }
 
 main().catch((e) => { console.error('FAILED:', e.message); process.exit(1); });
