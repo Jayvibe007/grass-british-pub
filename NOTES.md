@@ -183,3 +183,12 @@ or `"mode": "listed"` with an `"include"` list (ids are the `id` values in `data
 - The Champions League list only includes matches involving the English clubs found in the Premier League data. The league phase
   is on its winter break until 19–20 Jan 2027, so the next English matches shown are in January.
 - Not covered: FA Cup / League Cup, Scottish and Irish football (the pub shows these, but they aren't in this feed).
+
+---
+
+# Published on GitHub Pages (14 Dec 2026)
+
+- Canonical, `og:url`, `og:image`, `twitter:image` and the JSON-LD `url`, `image` and `logo` now point to
+  **https://jayvibe007.github.io/grass-british-pub/** instead of grassgdansk.com. The pub's own site
+  https://www.grassgdansk.com/ is still listed in JSON-LD `sameAs`.
+- If the site later moves to grassgdansk.com (custom domain), change these absolute URLs back.
