@@ -192,3 +192,55 @@ or `"mode": "listed"` with an `"include"` list (ids are the `id` values in `data
   **https://jayvibe007.github.io/grass-british-pub/** instead of grassgdansk.com. The pub's own site
   https://www.grassgdansk.com/ is still listed in JSON-LD `sameAs`.
 - If the site later moves to grassgdansk.com (custom domain), change these absolute URLs back.
+
+---
+
+# Match Day, seasonal themes, Chill Zone and highlights (15 Dec 2026)
+
+## Match Day at Grass (`#matchday`)
+- Placed straight after Live Sports / fixtures. Linked from the header nav ("Match Day" / "Dzień meczowy") and the footer.
+- Content comes from `data/matchday.json` (`js/matchday.js`). Each item has `type` (photo|video), `src`, `caption` {en, pl},
+  `date` (YYYY-MM-DD or null), optional `match`, and optional `poster` for videos. See README "How to add match-day photos".
+- Dated items are sorted newest first, and undated ones follow in file order. The heading reads "Latest from match day: <date>"
+  when the newest item has a date, otherwise "From our archive".
+- Seeded with 9 real photos from the pub's own site grassgdansk.com, copied into `assets/matchday/`: match-day-crowd,
+  fans-watching-match and guinness-lineup (the last two were unused photos from the same site, orig11 and orig07),
+  bar-overhead, bar-guinness-taps, terrace-evening, bar-back-bar, interior-photo-wall, team-entrance. All are ≤ 250 KB.
+  None of them has a known date, so all are marked "From our archive". Captions only describe what is visible.
+- Masonry layout with CSS columns (3 columns desktop, 2 on mobile). On mobile 6 items show at first, with "Show more".
+- Lightbox: click a tile to open it. Arrow keys, the arrow buttons, or swiping left/right change item. Esc, the × button,
+  clicking the backdrop or swiping down closes it. Videos are muted and play inline, with a poster and a play badge.
+  Images are lazy-loaded.
+- CTA row: "See tonight's vibe on Instagram" (instagram.com/grass_gdansk), Facebook (facebook.com/GrassRestaurant),
+  and "Tag us @grass_gdansk on match day".
+
+## Seasonal themes
+- `data/themes.json` + `js/themes.js`. Dates are evaluated in Europe/Warsaw. Preview with `?theme=<id>` (e.g. `?theme=xmas`),
+  `?theme=none` to disable.
+- winter (1 Dec–end of Feb): subtle snow canvas, 48 flakes on desktop and 26 on mobile, paused when the tab is hidden,
+  not rendered for prefers-reduced-motion.
+- christmas (1–26 Dec): light garland with holly under the header, and a banner "Merry Christmas from Grass!" /
+  "Wesołych Świąt od Grass!" mentioning Wigilia (24 Dec), Christmas Day (25 Dec) and Boxing Day (26 Dec), and pointing to
+  Instagram/Facebook for holiday hours.
+- newyear (27 Dec–1 Jan): gold stripe, "NYE at Grass · Sylwester" banner, "Ask us about our New Year's Eve plans." No event details.
+- Also configured: Burns Night (25 Jan), Valentine's (14 Feb), St Patrick's (15–17 Mar), Easter (computed, Good Friday to Easter Monday),
+  Halloween (31 Oct), Polish Independence Day (11 Nov).
+- The banner can be closed (remembered for the browser session). On desktop the hero gets extra bottom padding while a banner
+  is shown. On phones the banner sits under the header so it doesn't cover the hero buttons.
+
+## Chill Zone (`#chill`, "Strefa relaksu")
+- After Match Day, before Events. Linked from the footer.
+- Pub quiz: 10 random questions out of 15, answer options shuffled, score, best score saved locally, "Share my score"
+  (Web Share API, otherwise copies to the clipboard). Questions and answers were checked against Wikipedia:
+  11 players per side; Uruguay hosted and won the 1930 World Cup; Brazil has the most men's World Cup titles;
+  England won in 1966; Anfield is in Liverpool; Chelsea play at Stamford Bridge; hat-trick = three goals by one player in one match;
+  red card = sending off; 90 minutes; 3 points for a win; Guinness brewery at St James's Gate, Dublin, founded 1759 by Arthur Guinness;
+  Scotch whisky is made in Scotland; Manchester United are the Red Devils.
+- Penalty shootout: 5 kicks, pick left/centre/right, the keeper dives at random, goals and best score are shown. Uses emoji, no images.
+
+## Highlights links
+- On the Recent results tab (and finished matches on the England tab), every finished match has a "Watch highlights" /
+  "Zobacz skrót" link that opens in a new tab. It uses the event's TheSportsDB `strVideo` when that is a YouTube link
+  (stored as `video` in data/fixtures.json). Otherwise it uses a YouTube search:
+  `https://www.youtube.com/results?search_query=<Home>+v+<Away>+highlights+<competition>`.
+  Nothing is embedded or hosted. No live goal pop-ups.

@@ -43,6 +43,7 @@
       liveSrc: 'live from TheSportsDB',
       savedSrc: 'saved schedule (live feed unavailable)',
       stale: 'saved schedule — may be out of date',
+      highlights: 'Watch highlights',
       warsaw: 'Gdańsk time',
       vs: 'v',
       comps: { 'UEFA Champions League': 'Champions League', 'UEFA Nations League': 'Nations League', 'English Premier League': 'Premier League' }
@@ -62,6 +63,7 @@
       liveSrc: 'na żywo z TheSportsDB',
       savedSrc: 'zapisany terminarz (brak połączenia z danymi na żywo)',
       stale: 'zapisany terminarz — może być nieaktualny',
+      highlights: 'Zobacz skrót',
       warsaw: 'czas gdański',
       vs: '–',
       comps: { 'UEFA Champions League': 'Liga Mistrzów', 'UEFA Nations League': 'Liga Narodów UEFA', 'English Premier League': 'Premier League' }
@@ -94,6 +96,19 @@
   function num(v) { return v === null || v === undefined || v === '' ? null : Number(v); }
 
   /* Keep in sync with normalize() in scripts/update-fixtures.mjs */
+  function safeVideo(u) {
+    if (!u || typeof u !== 'string') return null;
+    u = u.trim();
+    if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u;
+    return /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(u) ? u.replace(/^http:/i, 'https:') : null;
+  }
+  function highlightsUrl(m) {
+    if (m.video) return m.video;
+    var comp = m.comp === 'pl' ? 'Premier League' : m.comp === 'ucl' ? 'Champions League' : (m.league || '');
+    var q = m.home + ' v ' + m.away + ' highlights ' + comp;
+    return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q).replace(/%20/g, '+');
+  }
+
   function normalize(e, comp) {
     function badge(u) { return u ? u.replace(/\/(tiny|small|medium)$/, '') + '/tiny' : null; }
     return {
@@ -104,7 +119,8 @@
       hs: num(e.intHomeScore), as: num(e.intAwayScore),
       status: e.strStatus || 'NS',
       postponed: String(e.strPostponed || '').toLowerCase() === 'yes',
-      venue: e.strVenue || null
+      venue: e.strVenue || null,
+      video: safeVideo(e.strVideo)
     };
   }
   function valid(m) { return m.ts && m.home && m.away && !isNaN(Date.parse(m.ts)); }
@@ -302,6 +318,16 @@
     if (m.postponed) meta.appendChild(el('span', 'fx-badge-tag is-warn', t('postponed')));
     else if (started || LIVE[m.status]) meta.appendChild(el('span', 'fx-badge-tag is-live', t('live')));
     if (!fin && isShowing(m)) meta.appendChild(el('span', 'fx-badge-tag', t('showing')));
+    if (fin) {
+      var hl = el('a', 'fx-highlights');
+      hl.href = highlightsUrl(m);
+      hl.target = '_blank';
+      hl.rel = 'noopener noreferrer';
+      hl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
+      hl.appendChild(el('span', null, t('highlights')));
+      hl.setAttribute('aria-label', t('highlights') + ': ' + m.home + ' ' + m.hs + '–' + m.as + ' ' + m.away);
+      meta.appendChild(hl);
+    }
     li.appendChild(meta);
     return li;
   }

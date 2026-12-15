@@ -43,6 +43,13 @@ async function api(path) {
 const FINISHED = new Set(['FT', 'AET', 'PEN', 'AWD', 'WO']);
 
 // Keep this in sync with normalize() in js/fixtures.js
+function safeVideo(u) {
+  if (!u || typeof u !== 'string') return null;
+  u = u.trim();
+  if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u;
+  return /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(u) ? u.replace(/^http:/i, 'https:') : null;
+}
+
 function normalize(e, comp) {
   const num = (v) => (v === null || v === undefined || v === '' ? null : Number(v));
   const badge = (u) => (u ? u.replace(/\/(tiny|small|medium)$/, '') + '/tiny' : null);
@@ -61,6 +68,7 @@ function normalize(e, comp) {
     status: e.strStatus || 'NS',
     postponed: String(e.strPostponed || '').toLowerCase() === 'yes',
     venue: e.strVenue || null,
+    video: safeVideo(e.strVideo),
   };
 }
 

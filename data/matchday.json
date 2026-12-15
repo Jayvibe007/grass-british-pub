@@ -1,0 +1,59 @@
+{
+  "_comment": "Match Day at Grass gallery. Add items at the top for newest. type: photo | video. src: path to the file (put files in assets/matchday/). poster: optional image shown before a video plays. caption: {en, pl}. date: YYYY-MM-DD or null (null = archive photo, shown as 'From our archive'). match: optional label such as \"Arsenal v Chelsea\" (string) or {en, pl}. Items with a date are sorted newest first; undated items follow in the order listed here. See README.md.",
+  "items": [
+    {
+      "type": "photo",
+      "src": "assets/matchday/match-day-crowd.webp",
+      "caption": { "en": "A full house watching the football", "pl": "Pełna sala podczas oglądania meczu" },
+      "date": null
+    },
+    {
+      "type": "photo",
+      "src": "assets/matchday/fans-watching-match.webp",
+      "caption": { "en": "Fans in club shirts following the game on the big screens", "pl": "Kibice w klubowych koszulkach śledzą mecz na dużych ekranach" },
+      "date": null
+    },
+    {
+      "type": "photo",
+      "src": "assets/matchday/bar-overhead.webp",
+      "caption": { "en": "The busy bar from above, with sports screens on the walls", "pl": "Zatłoczony bar z góry, na ścianach ekrany sportowe" },
+      "date": null
+    },
+    {
+      "type": "photo",
+      "src": "assets/matchday/bar-guinness-taps.webp",
+      "caption": { "en": "Guinness taps at the bar", "pl": "Kraniki z Guinnessem przy barze" },
+      "date": null
+    },
+    {
+      "type": "photo",
+      "src": "assets/matchday/terrace-evening.webp",
+      "caption": { "en": "The terrace in the evening, with football on the screen", "pl": "Taras wieczorem, na ekranie piłka nożna" },
+      "date": null
+    },
+    {
+      "type": "photo",
+      "src": "assets/matchday/bar-back-bar.webp",
+      "caption": { "en": "Pouring a pint of Guinness behind the bar", "pl": "Nalewanie kufla Guinnessa za barem" },
+      "date": null
+    },
+    {
+      "type": "photo",
+      "src": "assets/matchday/guinness-lineup.webp",
+      "caption": { "en": "A row of Guinness pints lined up on the bar", "pl": "Rząd kufli Guinnessa ustawionych na barze" },
+      "date": null
+    },
+    {
+      "type": "photo",
+      "src": "assets/matchday/interior-photo-wall.webp",
+      "caption": { "en": "Tables beside the wall of football photographs", "pl": "Stoliki przy ścianie ze zdjęciami piłkarskimi" },
+      "date": null
+    },
+    {
+      "type": "photo",
+      "src": "assets/matchday/team-entrance.webp",
+      "caption": { "en": "The team outside the entrance", "pl": "Załoga przed wejściem" },
+      "date": null
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "_comment": "Seasonal theming for the website. Dates are evaluated in Europe/Warsaw. Fixed dates use MM-DD (ranges may cross New Year, e.g. 12-27 to 01-01). 'easter': true uses the computed Easter Sunday (movable can be offset with easterFrom/easterTo in days, e.g. -2 = Good Friday, +1 = Easter Monday). Several themes can be active at once (e.g. winter + christmas). Preview any theme with ?theme=<id>, several with ?theme=winter,xmas, or turn themes off with ?theme=none. Set \"enabled\": false to switch everything off.",
+  "enabled": true,
+  "themes": [
+    { "id": "winter", "from": "12-01", "to": "02-28", "effects": ["snow"] },
+    {
+      "id": "christmas", "from": "12-01", "to": "12-26", "effects": ["garland"],
+      "banner": {
+        "title": { "en": "Merry Christmas from Grass!", "pl": "Wesołych Świąt od Grass!" },
+        "text": {
+          "en": "Wigilia is on 24 December, Christmas Day on 25 December and Boxing Day on 26 December. Check our Instagram and Facebook for our holiday opening hours.",
+          "pl": "Wigilia przypada 24 grudnia, pierwszy dzień Świąt 25 grudnia, a drugi dzień Świąt 26 grudnia. Godziny otwarcia w święta znajdziesz na naszym Instagramie i Facebooku."
+        }
+      }
+    },
+    {
+      "id": "newyear", "from": "12-27", "to": "01-01", "effects": ["fireworks"],
+      "banner": {
+        "title": { "en": "NYE at Grass · Sylwester", "pl": "Sylwester w Grass · NYE" },
+        "text": { "en": "Ask us about our New Year's Eve plans.", "pl": "Zapytaj nas o plany na Sylwestra." }
+      }
+    },
+    {
+      "id": "burns", "from": "01-25", "to": "01-25", "effects": ["tartan"],
+      "banner": {
+        "title": { "en": "Burns Night · 25 January", "pl": "Burns Night · 25 stycznia" },
+        "text": { "en": "Celebrating Scotland's national poet, Robert Burns.", "pl": "Świętujemy urodziny Roberta Burnsa, narodowego poety Szkocji." }
+      }
+    },
+    {
+      "id": "valentine", "from": "02-14", "to": "02-14", "effects": ["hearts"],
+      "banner": {
+        "title": { "en": "Happy Valentine's Day", "pl": "Szczęśliwych Walentynek" },
+        "text": { "en": "Raise a glass with someone you love.", "pl": "Wznieś toast z kimś, kogo kochasz." }
+      }
+    },
+    {
+      "id": "stpatricks", "from": "03-15", "to": "03-17", "effects": ["shamrocks"],
+      "banner": {
+        "title": { "en": "Happy St Patrick's Day", "pl": "Szczęśliwego Dnia Świętego Patryka" },
+        "text": { "en": "Guinness, good company and a bit of Irish spirit.", "pl": "Guinness, dobre towarzystwo i odrobina irlandzkiego klimatu." }
+      }
+    },
+    {
+      "id": "easter", "easter": true, "easterFrom": -2, "easterTo": 1, "effects": ["easter"],
+      "banner": {
+        "title": { "en": "Happy Easter · Wesołych Świąt Wielkanocnych", "pl": "Wesołych Świąt Wielkanocnych · Happy Easter" },
+        "text": { "en": "Check our Instagram and Facebook for our Easter opening hours.", "pl": "Godziny otwarcia w Wielkanoc znajdziesz na naszym Instagramie i Facebooku." }
+      }
+    },
+    {
+      "id": "halloween", "from": "10-31", "to": "10-31", "effects": ["halloween"],
+      "banner": {
+        "title": { "en": "Happy Halloween", "pl": "Wesołego Halloween" },
+        "text": { "en": "Spooky season at Grass.", "pl": "Straszny sezon w Grass." }
+      }
+    },
+    {
+      "id": "independence", "from": "11-11", "to": "11-11", "effects": ["flag"],
+      "banner": {
+        "title": { "en": "Polish Independence Day · 11 November", "pl": "Narodowe Święto Niepodległości · 11 listopada" },
+        "text": { "en": "Celebrating Poland's Independence Day.", "pl": "Świętujemy Narodowe Święto Niepodległości." }
+      }
+    }
+  ]
+}
