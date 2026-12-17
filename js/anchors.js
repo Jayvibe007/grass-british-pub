@@ -45,7 +45,14 @@
     var h = document.querySelector('.site-header');
     var hh = h ? h.getBoundingClientRect().height : 0;
     var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    return Math.max(hh + 8, pad);
+    var off = Math.max(hh + 8, pad);
+    // On phones the seasonal greeting banner is fixed just under the header and would cover the target.
+    var banner = document.querySelector('.season-banner');
+    if (banner) {
+      var b = banner.getBoundingClientRect();
+      if (b.height && b.top < window.innerHeight / 2) off = Math.max(off, b.bottom + 10);
+    }
+    return off;
   }
 
   function align(el) {
