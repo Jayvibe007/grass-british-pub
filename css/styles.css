@@ -1156,7 +1156,7 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   .owner-photo { max-width: 420px; width: 100%; margin-inline: auto; }
   .wifi-card { grid-template-columns: 1fr; justify-items: stretch; }
   .wifi-qr { justify-self: center; }
-  .main-nav.open { max-height: 900px; }
+  .main-nav.open { max-height: 1000px; }
 }
 @media (max-width: 700px) {
   .wifi-row { grid-template-columns: 1fr auto; }

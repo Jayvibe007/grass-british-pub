@@ -1,0 +1,41 @@
+{
+  "_comment": "Meet the team & leave a tip module (js/team.js + css/team.css). Anything here is PUBLIC.",
+  "_help": "Each staff member: name, role {en, pl}, photo (path or empty for an initials avatar), tipLink (https link to THEIR OWN Revolut.me / Stripe Payment Link / SumUp / PayPal.me page), suggestedAmounts (optional guidance text, e.g. ['10 zł','20 zł']). Set \"example\": true on any entry that is still a placeholder: its tip button is disabled and labelled 'Example link'. Links containing 'example' are always treated as examples. Set example to false (or remove it) once a real link is in place.",
+  "enabled": true,
+  "venueName": "Grass British Pub",
+  "eyebrow": { "en": "The people behind the bar", "pl": "Ludzie za barem" },
+  "title": { "en": "Meet the team & leave a tip", "pl": "Poznaj zespół i zostaw napiwek" },
+  "intro": {
+    "en": "Meet the people who pour your pint and look after your table. If you enjoyed the service, you can leave a tip for a team member directly.",
+    "pl": "Poznaj osoby, które nalewają Twoje piwo i dbają o Twój stolik. Jeśli podobała Ci się obsługa, możesz zostawić napiwek bezpośrednio dla członka zespołu."
+  },
+  "teamTipLink": "",
+  "teamTipExample": true,
+  "showTableCardQR": true,
+  "staff": [
+    {
+      "name": "Bartender (example)",
+      "role": { "en": "Bartender", "pl": "Barman" },
+      "photo": "",
+      "tipLink": "https://revolut.me/example",
+      "suggestedAmounts": ["10 zł", "20 zł"],
+      "example": true
+    },
+    {
+      "name": "Waiter (example)",
+      "role": { "en": "Waiter / waitress", "pl": "Kelner / kelnerka" },
+      "photo": "",
+      "tipLink": "https://paypal.me/example",
+      "suggestedAmounts": [],
+      "example": true
+    },
+    {
+      "name": "Barback (example)",
+      "role": { "en": "Barback", "pl": "Pomoc barmańska" },
+      "photo": "",
+      "tipLink": "",
+      "suggestedAmounts": [],
+      "example": true
+    }
+  ]
+}

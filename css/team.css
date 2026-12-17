@@ -1,0 +1,93 @@
+/* Meet the team & leave a tip – scoped module styles (prefix .gt-, section #team).
+ * Uses the host site's CSS variables when present and falls back to its own values,
+ * so it can be dropped into other sites. Copy this file together with js/team.js and data/team.json. */
+#team.gt-section {
+  --gt-bg: var(--green-900, #0b1f14);
+  --gt-card: rgba(7, 21, 13, .55);
+  --gt-ink: var(--cream, #f6f0e1);
+  --gt-muted: rgba(246, 240, 225, .72);
+  --gt-accent: var(--brass, #c9a24d);
+  --gt-accent-light: var(--brass-light, #e4c77f);
+  --gt-line: var(--line, rgba(201, 162, 77, .38));
+  --gt-serif: var(--serif, Georgia, serif);
+  --gt-sans: var(--sans, system-ui, sans-serif);
+  background: var(--gt-bg);
+  color: var(--gt-ink);
+}
+#team[hidden] { display: none; }
+#team .gt-anchor { display: block; height: 0; }
+#team .gt-head { text-align: center; max-width: 680px; margin: 0 auto 2.2rem; }
+#team .gt-eyebrow { margin: 0 0 .6rem; font: 600 .74rem/1.3 var(--gt-sans); letter-spacing: .22em; text-transform: uppercase; color: var(--gt-accent-light); }
+#team .gt-title { margin: 0 0 .9rem; font: 700 clamp(1.9rem, 5vw, 2.8rem)/1.15 var(--gt-serif); color: var(--gt-ink); }
+#team .gt-intro { margin: 0; font: 400 1rem/1.65 var(--gt-sans); color: var(--gt-muted); }
+
+#team .gt-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
+#team .gt-card {
+  display: grid; grid-template-columns: 96px 1fr; gap: 1.1rem; align-items: center;
+  padding: 1.1rem; border: 1px solid var(--gt-line); border-radius: var(--radius-lg, 14px);
+  background: linear-gradient(160deg, rgba(27, 67, 50, .55), var(--gt-card));
+  box-shadow: 0 24px 50px -34px rgba(0, 0, 0, .8);
+}
+#team .gt-photo { width: 96px; height: 96px; border-radius: 50%; overflow: hidden; border: 2px solid var(--gt-accent); background: var(--green-950, #07150d); display: grid; place-items: center; }
+#team .gt-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#team .gt-initials { font: 700 1.7rem/1 var(--gt-serif); color: var(--gt-accent-light); letter-spacing: .04em; }
+#team .gt-body { min-width: 0; }
+#team .gt-name { margin: 0 0 .2rem; font: 700 1.25rem/1.25 var(--gt-serif); color: var(--gt-ink); overflow-wrap: anywhere; }
+#team .gt-role { margin: 0 0 .5rem; font: 600 .74rem/1.3 var(--gt-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gt-accent-light); }
+#team .gt-amounts { margin: 0 0 .6rem; font: 400 .84rem/1.4 var(--gt-sans); color: var(--gt-muted); }
+#team .gt-tip { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; }
+#team .gt-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: .65rem 1.15rem; border-radius: 4px; border: 1px solid var(--gt-accent);
+  background: linear-gradient(135deg, var(--gt-accent-light), var(--gt-accent));
+  color: var(--green-950, #07150d); text-decoration: none; cursor: pointer;
+  font: 700 .76rem/1.2 var(--gt-sans); letter-spacing: .12em; text-transform: uppercase;
+  transition: filter .25s, transform .25s;
+}
+#team .gt-btn:hover { filter: brightness(1.07); }
+#team .gt-btn:focus-visible { outline: 3px solid var(--gt-accent-light); outline-offset: 3px; }
+#team .gt-btn-disabled { background: transparent; color: var(--gt-muted); border-style: dashed; cursor: not-allowed; opacity: .8; }
+#team .gt-btn-disabled:hover { filter: none; }
+#team .gt-example { display: inline-block; padding: .25rem .55rem; border: 1px dashed var(--gt-accent); border-radius: 3px; font: 600 .66rem/1.3 var(--gt-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--gt-accent-light); }
+
+#team .gt-team-tip { display: flex; justify-content: center; margin-top: 1.8rem; }
+#team .gt-team-tip .gt-tip { justify-content: center; }
+#team .gt-note { max-width: 680px; margin: 1.8rem auto 0; text-align: center; font: 400 .86rem/1.6 var(--gt-sans); color: var(--gt-muted); }
+
+#team .gt-qr:empty { display: none; }
+#team .gt-qr { display: flex; align-items: center; gap: 1.2rem; max-width: 560px; margin: 2rem auto 0; padding: 1rem 1.2rem; border: 1px solid var(--gt-line); border-radius: var(--radius-lg, 14px); }
+#team .gt-qr-box { flex: 0 0 auto; width: 120px; background: #fff; padding: 4px; border-radius: 6px; }
+#team .gt-qr-box svg { display: block; width: 100%; height: auto; }
+#team .gt-qr-title { margin: 0 0 .2rem; font: 600 .7rem/1.3 var(--gt-sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gt-accent-light); }
+#team .gt-qr-venue { margin: 0 0 .3rem; font: 700 1.15rem/1.2 var(--gt-serif); }
+#team .gt-qr-desc { margin: 0 0 .3rem; font: 400 .86rem/1.5 var(--gt-sans); color: var(--gt-muted); }
+#team .gt-qr-url { margin: 0 0 .6rem; font: 400 .74rem/1.4 var(--gt-sans); color: var(--gt-muted); overflow-wrap: anywhere; }
+#team .gt-print { min-height: 40px; padding: .5rem .9rem; border-radius: 4px; border: 1px solid var(--gt-accent); background: transparent; color: var(--gt-accent-light); cursor: pointer; font: 700 .7rem/1.2 var(--gt-sans); letter-spacing: .12em; text-transform: uppercase; }
+
+@media (min-width: 640px) {
+  #team .gt-grid { grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
+}
+@media (min-width: 1000px) {
+  #team .gt-grid { grid-template-columns: repeat(3, 1fr); }
+  #team .gt-card { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 1.8rem 1.3rem; }
+  #team .gt-photo { width: 132px; height: 132px; }
+  #team .gt-tip { justify-content: center; }
+}
+@media (max-width: 420px) {
+  #team .gt-qr { flex-direction: column; text-align: center; }
+}
+
+/* Print: only the table-card QR */
+@media print {
+  html.gt-printing body > *:not(main) { display: none !important; }
+  html.gt-printing main > *:not(#team) { display: none !important; }
+  html.gt-printing #team { background: #fff !important; color: #000 !important; padding: 0 !important; }
+  html.gt-printing #team .container > *:not(#team-root) { display: none !important; }
+  html.gt-printing #team-root > *:not(.gt-qr) { display: none !important; }
+  html.gt-printing #team .gt-qr { border: 2px solid #0b1f14; color: #000; flex-direction: column; text-align: center; max-width: 320px; margin: 2rem auto; }
+  html.gt-printing #team .gt-qr-box { width: 240px; }
+  html.gt-printing #team .gt-qr-venue, html.gt-printing #team .gt-qr-desc, html.gt-printing #team .gt-qr-url { color: #000; }
+  html.gt-printing #team .gt-qr-title { color: #3a2416; }
+  html.gt-printing #team .gt-print { display: none; }
+  html.gt-printing .season-snow, html.gt-printing .season-banner, html.gt-printing .mobile-bar { display: none !important; }
+}

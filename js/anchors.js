@@ -28,6 +28,7 @@
 
   function targetFor(id) {
     if (!id) return null;
+    if (id === 'tip' && document.getElementById('team')) return document.getElementById('team'); // #tip = team/tip module
     if (id === 'top') return document.getElementById('top') || document.body;
     var el = document.getElementById(id);
     if (TAB_FOR[id]) {
