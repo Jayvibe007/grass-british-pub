@@ -56,3 +56,50 @@ bilingual `banner` (`title` and `text`, each with `en` and `pl`).
 - Preview: add `?theme=<id>` to the URL, e.g. `?theme=xmas`, `?theme=newyear`, `?theme=stpatricks`,
   or several at once `?theme=winter,christmas`. `?theme=none` shows the site without themes.
 - Snow is not shown when the visitor's device asks for reduced motion. The banner can be closed for the session.
+
+## Guest Wi-Fi card
+
+The **Guest Wi-Fi** section (just before Visit) is controlled by `data/wifi.json`:
+
+```json
+{
+  "mode": "ask",
+  "ssid": "GRASS-GUEST",
+  "password": "ASK-THE-BAR",
+  "security": "WPA",
+  "hidden": false,
+  "placeholder": true
+}
+```
+
+- `"mode": "ask"` shows the network name and "Ask the bar for the Wi-Fi password." No password or QR code is shown.
+- `"mode": "show"` shows the password with a tap-to-copy button and a scan-to-join QR code
+  (`WIFI:T:WPA;S:...;P:...;;`), generated in the browser.
+- `security`: `"WPA"` for WPA/WPA2/WPA3, `"WEP"`, or `"nopass"` for an open network.
+- Set `"placeholder": false` once the real details are in, to hide the "Placeholder" note.
+- **Anything on a public website is public.** Anyone who opens the site (or reads this file on GitHub) can see the
+  password, so use a separate guest network, not the staff or office network.
+
+## Song of the night
+
+`data/extras.json` → `songRequests.url` sets where the "Request a song" button goes. While it is empty, the button
+opens the pub's Instagram profile.
+
+## About the owner
+
+The **About the Owner** section (after About) uses placeholders: `[Owner name]` and a placeholder story, in English
+and Polish (`data-en` / `data-pl` in `index.html`, section `id="owner"`). The photo is
+`assets/img/owner-placeholder.webp`, a CC0 stock photo captioned "Illustrative photo. Owner's own photo coming soon."
+Replace it with the owner's own photo (portrait orientation works best) and update the caption and alt text.
+
+## Local team: Lechia Gdańsk
+
+Lechia's upcoming matches come from the `lechia` list in `data/fixtures.json`, which the fixtures GitHub Action
+refreshes twice a day. The line "Grass shows Lechia games — to be confirmed by the owner" is a placeholder.
+
+## Chill Zone games and scores
+
+Table trivia (nickname, optional table number, points with speed and streak bonuses, Standard and Kids modes,
+leaderboard for this device), the penalty shootout and Keepy-uppy all save their scores only in the visitor's
+browser (localStorage). There is no server and nothing to maintain. "Predict the score" (under the fixtures) also
+saves only on the visitor's device.

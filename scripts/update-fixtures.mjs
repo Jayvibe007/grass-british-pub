@@ -7,6 +7,7 @@
  *   - Premier League: last played round + the next four rounds
  *   - Champions League: matches of English clubs, previous / current / next round
  *   - England national team: next match(es), last result and the rest of that round
+ *   - Lechia Gdańsk (local team section): next and last matches, stored separately as "lechia"
  * If nothing sensible comes back the existing file is left untouched and the script exits non-zero.
  */
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -14,7 +15,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const API = 'https://www.thesportsdb.com/api/v1/json/123';
-const IDS = { pl: '4328', ucl: '4480', engTeam: '133914' };
+const IDS = { pl: '4328', ucl: '4480', engTeam: '133914', lechia: '135299' };
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'fixtures.json');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -135,23 +136,61 @@ async function main() {
     add(await api(`eventsround.php?id=${lg}&r=${r}&s=${s}`), 'eng', isEng);
   }
 
+  // --- Lechia Gdańsk (kept apart from the English football lists) ---
+  console.log('Lechia Gdańsk…');
+  const lechia = new Map();
+  const isLechia = (m) => /lechia/i.test(m.home || '') || /lechia/i.test(m.away || '');
+  const lechiaFailedBefore = failedRequests.length;
+  const lNext = await api(`eventsnext.php?id=${IDS.lechia}`);
+  const lLast = await api(`eventslast.php?id=${IDS.lechia}`);
+  for (const e of [...lNext, ...lLast]) {
+    const m = normalize(e, 'lechia');
+    if (valid(m) && isLechia(m)) lechia.set(m.id, m);
+  }
+  // look at the following rounds of Lechia's league so the section can show a few upcoming matches
+  const lRef = lNext[0] || lLast[0];
+  if (lRef && lRef.idLeague) {
+    const lRound = Number(lRef.intRound) || 0;
+    const rounds = lNext[0] ? [lRound, lRound + 1, lRound + 2, lRound + 3] : [lRound, lRound + 1, lRound + 2];
+    for (const r of rounds) {
+      if (r < 1) continue;
+      for (const e of await api(`eventsround.php?id=${lRef.idLeague}&r=${r}&s=${lRef.strSeason}`)) {
+        const m = normalize(e, 'lechia');
+        if (valid(m) && isLechia(m)) lechia.set(m.id, m);
+      }
+    }
+  }
+  let lechiaList = [...lechia.values()].sort((a, b) => a.ts.localeCompare(b.ts) || a.id.localeCompare(b.id));
+
   const list = [...matches.values()].sort((a, b) => a.ts.localeCompare(b.ts) || a.id.localeCompare(b.id));
   const counts = { pl: 0, ucl: 0, eng: 0 };
   list.forEach((m) => counts[m.comp]++);
-  console.log('Collected', counts);
+  console.log('Collected', counts, 'lechia:', lechiaList.length);
   if (counts.pl < 10) throw new Error('Too few Premier League matches; keeping the existing data file');
+
+  let previousFile = {};
+  try { previousFile = JSON.parse(await readFile(OUT, 'utf8')); } catch (e) {}
+  // Lechia: if its requests failed, keep upcoming Lechia matches from the previous file
+  const prevLechia = Array.isArray(previousFile.lechia) ? previousFile.lechia : [];
+  if (!lechiaList.length || failedRequests.length > lechiaFailedBefore) {
+    const have = new Set(lechiaList.map((m) => m.id));
+    const cutoff = Date.now() - 3 * 3600 * 1000;
+    const kept = prevLechia.filter((m) => !have.has(m.id) && Date.parse(m.ts) > cutoff && !FINISHED.has(m.status));
+    if (kept.length) console.warn(`Keeping ${kept.length} upcoming Lechia match(es) from the previous file`);
+    lechiaList = [...lechiaList, ...kept].sort((a, b) => a.ts.localeCompare(b.ts) || a.id.localeCompare(b.id));
+  }
 
   const out = {
     generatedAt: new Date().toISOString(),
     source: 'TheSportsDB (https://www.thesportsdb.com)',
     timezoneNote: 'ts values are UTC ISO timestamps; the website converts them to Europe/Warsaw',
     matches: list,
+    lechia: lechiaList,
   };
   // If some requests failed (e.g. rate limiting), don't silently drop matches that were in the previous file
   // and haven't been played yet.
   if (failedRequests.length) {
-    let previous = [];
-    try { previous = JSON.parse(await readFile(OUT, 'utf8')).matches || []; } catch (e) {}
+    let previous = Array.isArray(previousFile.matches) ? previousFile.matches : [];
     const have = new Set(list.map((m) => `${m.comp}:${m.id}`));
     const cutoff = Date.now() - 3 * 3600 * 1000;
     const kept = previous.filter((m) => !have.has(`${m.comp}:${m.id}`) && Date.parse(m.ts) > cutoff && !FINISHED.has(m.status));

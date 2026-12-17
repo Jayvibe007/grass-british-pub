@@ -244,3 +244,28 @@ or `"mode": "listed"` with an `"include"` list (ids are the `id` values in `data
   (stored as `video` in data/fixtures.json). Otherwise it uses a YouTube search:
   `https://www.youtube.com/results?search_query=<Home>+v+<Away>+highlights+<competition>`.
   Nothing is embedded or hosted. No live goal pop-ups.
+
+## New guest features (17 Dec 2026)
+
+- **Guest Wi-Fi** (`#wifi`, `data/wifi.json`, `js/extras.js`, QR encoder `js/qr.js` loaded only when a QR is needed).
+  Default mode is `ask` with placeholders GRASS-GUEST / ASK-THE-BAR. The QR encoder was checked against the Python
+  `qrcode` library: 47 test codes at ECC levels L/M/Q/H, versions 1–10, all identical.
+- **Keepy-uppy** (`js/keepy.js`, loaded lazily when the Chill Zone approaches the viewport or its tab is tapped):
+  original canvas game, 45-second rounds, touch/mouse/keyboard, gold stars worth +5, high score in
+  `grass-keepy-best`.
+- **Table trivia** (`js/chill.js`): 40 questions (15 original + Premier League, England, World Cup, Lechia Gdańsk and
+  kids' questions). 100 points per correct answer + up to 50 speed bonus + 10 per streak step (max +50).
+  Leaderboard `grass-trivia-lb-v1` (top 50 kept, top 10 shown), personal best per nickname and mode
+  `grass-trivia-best-v1`, player name shared with Predict the score via `grass-player`.
+- **Lechia Gdańsk** (`#lechia`): facts checked on 17 Dec 2026 against Wikipedia (founded 7 August 1945, Polsat Plus
+  Arena Gdańsk, nickname Biało-Zieloni, I liga in 2026–27, Polish Cup 1983 and 2019). TheSportsDB team id 135299
+  (league 4661, Polish I liga). Links: https://lechia.pl/, facebook.com/LechiaGdansk, instagram.com/lechia_gdansk,
+  x.com/LechiaGdanskSA (all checked). No club crest is used; the badge is a generic green-and-white pennant.
+  TheSportsDB's "latest result" can lag: on 17 Dec it showed round 17 (5 Dec) although round 18 was played on 12 Dec.
+- **About the owner** (`#owner`): placeholders only. Photo: rawpixel "Free bartender pouring beer tap" (CC0),
+  saved locally as `assets/img/owner-placeholder.webp`.
+- **Predict the score** (`#predict`, under the fixtures) and **Song of the night** (`#song-request`, in Events).
+- Trivia facts checked on 17 Dec 2026: Spain won the 2026 World Cup (1–0 a.e.t. v Argentina; hosts USA, Canada and
+  Mexico; 48 teams); Arsenal won the Premier League in 2025–26; Manchester United has the most Premier League titles (13).
+- Navigation: the desktop header is already full, so Lechia Gdańsk and Guest Wi-Fi appear in the header only in the
+  mobile menu; the footer links to The Owner, Lechia Gdańsk and Guest Wi-Fi.

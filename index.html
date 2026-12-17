@@ -83,6 +83,8 @@
           <li><a href="#drinks" data-en="Drinks &amp; Food" data-pl="Napoje i jedzenie">Drinks &amp; Food</a></li>
           <li><a href="#sports" data-en="Live Sports" data-pl="Sport na żywo">Live Sports</a></li>
           <li><a href="#matchday" data-en="Match Day" data-pl="Dzień meczowy">Match Day</a></li>
+          <li class="nav-mobile-only"><a href="#lechia" data-en="Lechia Gdańsk" data-pl="Lechia Gdańsk">Lechia Gdańsk</a></li>
+          <li class="nav-mobile-only"><a href="#wifi" data-en="Guest Wi-Fi" data-pl="Wi-Fi dla gości">Guest Wi-Fi</a></li>
           <li><a href="#events" data-en="Events" data-pl="Wydarzenia">Events</a></li>
           <li><a href="#gallery" data-en="Gallery" data-pl="Galeria">Gallery</a></li>
           <li><a href="#reviews" data-en="Reviews" data-pl="Opinie">Reviews</a></li>
@@ -193,6 +195,26 @@
             <li><strong data-en="Bilingual team" data-pl="Dwujęzyczna obsługa">Bilingual team</strong><span data-en="Polish &amp; English spoken behind the bar" data-pl="Obsługa po polsku i angielsku">Polish &amp; English spoken behind the bar</span></li>
             <li><strong data-en="Outdoor terrace" data-pl="Ogródek">Outdoor terrace</strong><span data-en="Front terrace for sunny afternoons and match nights" data-pl="Taras od frontu na słoneczne popołudnia i meczowe wieczory">Front terrace for sunny afternoons and match nights</span></li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= ABOUT THE OWNER ======= -->
+    <section class="section owner" id="owner" aria-labelledby="owner-title">
+      <div class="container owner-grid">
+        <figure class="owner-photo reveal">
+          <img src="assets/img/owner-placeholder.webp" width="683" height="1024" loading="lazy" decoding="async" alt="A bartender pulling a pint of beer at the taps (illustrative stock photo)">
+          <figcaption data-en="Illustrative photo. Owner's own photo coming soon." data-pl="Zdjęcie ilustracyjne. Wkrótce zdjęcie właściciela.">Illustrative photo. Owner's own photo coming soon.</figcaption>
+        </figure>
+        <div class="owner-copy reveal">
+          <p class="eyebrow" data-en="Meet the host" data-pl="Poznaj gospodarza">Meet the host</p>
+          <h2 id="owner-title" data-en="About the Owner" data-pl="O właścicielu">About the Owner</h2>
+          <p class="owner-name ph" data-en="[Owner name]" data-pl="[Imię i nazwisko właściciela]">[Owner name]</p>
+          <p class="placeholder-note"><span class="ph-tag">Placeholder</span> <span data-en="Name, story and photo to be supplied by the owner." data-pl="Imię, historia i zdjęcie — do uzupełnienia przez właściciela.">Name, story and photo to be supplied by the owner.</span></p>
+          <blockquote class="owner-bio">
+            <p class="ph" data-en="[His story: how Grass started, what the pub means to him and what he loves about welcoming guests to Gdańsk.]" data-pl="[Jego historia: jak powstał Grass, czym jest dla niego ten pub i co lubi w goszczeniu gości w Gdańsku.]">[His story: how Grass started, what the pub means to him and what he loves about welcoming guests to Gdańsk.]</p>
+          </blockquote>
+          <p class="owner-sign ph" data-en="— [Owner name], Grass British Pub" data-pl="— [Imię i nazwisko właściciela], Grass British Pub">— [Owner name], Grass British Pub</p>
         </div>
       </div>
     </section>
@@ -330,7 +352,19 @@
           </div>
         </div>
       </div>
-    </section>
+      <!-- Predict the score (localStorage only) -->
+      <div class="container predict reveal" id="predict" hidden>
+        <div class="predict-card">
+          <div class="predict-head">
+            <p class="eyebrow" data-en="Match-day game" data-pl="Gra na dzień meczowy">Match-day game</p>
+            <h3 data-en="Predict the score" data-pl="Wytypuj wynik">Predict the score</h3>
+            <p class="predict-sub" data-en="Guess the score of the next match on the schedule. Predictions are saved on this device only — compare with your table when the final whistle blows."
+               data-pl="Wytypuj wynik najbliższego meczu z terminarza. Typy zapisują się tylko na tym urządzeniu — porównajcie je przy stoliku po ostatnim gwizdku.">Guess the score of the next match on the schedule. Predictions are saved on this device only — compare with your table when the final whistle blows.</p>
+          </div>
+          <div id="predict-body"></div>
+        </div>
+      </div>
+</section>
 
     <!-- ======= MATCH DAY AT GRASS ======= -->
     <section class="section matchday" id="matchday" aria-labelledby="matchday-title">
@@ -375,12 +409,13 @@
         <div class="section-head light reveal">
           <p class="eyebrow" data-en="While you wait for kick-off" data-pl="Zanim zacznie się mecz">While you wait for kick-off</p>
           <h2 id="chill-title" data-en="Chill Zone" data-pl="Strefa relaksu">Chill Zone</h2>
-          <p class="section-sub" data-en="Test your football and British pub knowledge, or play a quick game of penalty shootout." data-pl="Sprawdź swoją wiedzę o piłce nożnej i brytyjskich pubach albo zagraj w krótkie rzuty karne.">Test your football and British pub knowledge, or play a quick game of penalty shootout.</p>
+          <p class="section-sub" data-en="Table trivia with points, a penalty shootout and Keepy-uppy — quick games for the whole table, kids included." data-pl="Quiz przy stoliku na punkty, rzuty karne i żonglerka — krótkie gry dla całego stolika, także dla dzieci.">Table trivia with points, a penalty shootout and Keepy-uppy — quick games for the whole table, kids included.</p>
         </div>
 
         <div class="chill-tabs" role="tablist" aria-label="Chill Zone games">
           <button type="button" role="tab" id="chill-tab-quiz" aria-selected="true" aria-controls="chill-panel-quiz" data-chill-tab="quiz" data-en="Pub quiz" data-pl="Quiz pubowy">Pub quiz</button>
           <button type="button" role="tab" id="chill-tab-penalty" aria-selected="false" aria-controls="chill-panel-penalty" tabindex="-1" data-chill-tab="penalty" data-en="Penalty shootout" data-pl="Rzuty karne">Penalty shootout</button>
+          <button type="button" role="tab" id="chill-tab-keepy" aria-selected="false" aria-controls="chill-panel-keepy" tabindex="-1" data-chill-tab="keepy" data-en="Keepy-uppy" data-pl="Żonglerka">Keepy-uppy</button>
         </div>
 
         <div class="chill-panel reveal" id="chill-panel-quiz" role="tabpanel" aria-labelledby="chill-tab-quiz">
@@ -389,6 +424,51 @@
 
         <div class="chill-panel reveal" id="chill-panel-penalty" role="tabpanel" aria-labelledby="chill-tab-penalty" hidden>
           <div class="penalty" id="penalty"><noscript><p>Enable JavaScript to play the penalty shootout.</p></noscript></div>
+        </div>
+
+        <div class="chill-panel reveal" id="chill-panel-keepy" role="tabpanel" aria-labelledby="chill-tab-keepy" hidden>
+          <div class="keepy" id="keepy">
+            <div class="keepy-stage" id="keepy-stage">
+              <canvas id="keepy-canvas" width="420" height="600" aria-label="Keepy-uppy game" role="img"></canvas>
+            </div>
+            <p class="keepy-help" data-en="Tap or click the ball to keep it up. On a keyboard, use the arrow keys or space." data-pl="Dotknij lub kliknij piłkę, aby utrzymać ją w powietrzu. Na klawiaturze użyj strzałek lub spacji.">Tap or click the ball to keep it up. On a keyboard, use the arrow keys or space.</p>
+            <noscript><p>Enable JavaScript to play Keepy-uppy.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= LOCAL TEAM: LECHIA GDAŃSK ======= -->
+    <section class="section lechia" id="lechia" aria-labelledby="lechia-title">
+      <div class="container">
+        <div class="lechia-grid">
+          <div class="lechia-copy reveal">
+            <div class="lechia-badge" aria-hidden="true"><span>LG</span><small>1945</small></div>
+            <p class="eyebrow" data-en="Our local team" data-pl="Nasza lokalna drużyna">Our local team</p>
+            <h2 id="lechia-title" data-en="Lechia Gdańsk" data-pl="Lechia Gdańsk">Lechia Gdańsk</h2>
+            <p data-en="Lechia Gdańsk is the city's football club, founded on 7 August 1945 by people who had been expelled from Lwów. Known as the Biało-Zieloni (the White-and-Greens), Lechia plays its home matches at Polsat Plus Arena Gdańsk in the Letnica district and currently competes in the Betclic 1 Liga, Poland's second tier."
+               data-pl="Lechia Gdańsk to piłkarski klub miasta, założony 7 sierpnia 1945 roku przez przesiedleńców ze Lwowa. Biało-Zieloni rozgrywają mecze domowe na Polsat Plus Arena Gdańsk w dzielnicy Letnica i obecnie występują w Betclic 1 Lidze, na drugim szczeblu rozgrywek w Polsce.">
+              Lechia Gdańsk is the city's football club, founded on 7 August 1945 by people who had been expelled from Lwów. Known as the Biało-Zieloni (the White-and-Greens), Lechia plays its home matches at Polsat Plus Arena Gdańsk in the Letnica district and currently competes in the Betclic 1 Liga, Poland's second tier.
+            </p>
+            <ul class="lechia-facts">
+              <li><span data-en="Founded" data-pl="Założona">Founded</span><b>1945</b></li>
+              <li><span data-en="Stadium" data-pl="Stadion">Stadium</span><b>Polsat Plus Arena Gdańsk</b></li>
+              <li><span data-en="Nickname" data-pl="Przydomek">Nickname</span><b data-en="Biało-Zieloni" data-pl="Biało-Zieloni">Biało-Zieloni</b></li>
+              <li><span data-en="Polish Cup" data-pl="Puchar Polski">Polish Cup</span><b>1983, 2019</b></li>
+            </ul>
+            <p class="placeholder-note lechia-confirm"><span class="ph-tag" data-en="To confirm" data-pl="Do potwierdzenia">To confirm</span> <span data-en="Grass shows Lechia games — to be confirmed by the owner." data-pl="Grass pokazuje mecze Lechii — do potwierdzenia przez właściciela.">Grass shows Lechia games — to be confirmed by the owner.</span></p>
+            <div class="lechia-links">
+              <a class="btn btn-gold btn-sm" href="https://lechia.pl/" target="_blank" rel="noopener" data-en="Official website" data-pl="Oficjalna strona">Official website</a>
+              <a class="btn btn-outline-light btn-sm" href="https://www.facebook.com/LechiaGdansk" target="_blank" rel="noopener">Facebook</a>
+              <a class="btn btn-outline-light btn-sm" href="https://www.instagram.com/lechia_gdansk/" target="_blank" rel="noopener">Instagram</a>
+              <a class="btn btn-outline-light btn-sm" href="https://x.com/LechiaGdanskSA" target="_blank" rel="noopener">X</a>
+            </div>
+          </div>
+          <div class="lechia-fixtures reveal" id="lechia-fixtures" aria-live="polite">
+            <h3 data-en="Lechia fixtures" data-pl="Terminarz Lechii">Lechia fixtures</h3>
+            <div id="lechia-list"><p class="fx-state" data-en="Fixtures loading…" data-pl="Ładowanie terminarza…">Fixtures loading…</p></div>
+            <p class="lechia-credit"><span data-en="Fixture data: " data-pl="Dane o meczach: ">Fixture data: </span><a href="https://www.thesportsdb.com" target="_blank" rel="noopener">TheSportsDB</a>. <span data-en="Times are Gdańsk time and can change." data-pl="Godziny w czasie gdańskim, mogą się zmienić.">Times are Gdańsk time and can change.</span></p>
+          </div>
         </div>
       </div>
     </section>
@@ -420,6 +500,15 @@
             <p data-en="Planning a stag or hen do, birthday or work night out in Gdańsk? Get in touch and let's make it a Grass night." data-pl="Planujesz wieczór kawalerski lub panieński, urodziny albo wyjście firmowe w Gdańsku? Napisz do nas i zróbmy z tego wieczór w Grass.">Planning a stag or hen do, birthday or work night out in Gdańsk? Get in touch and let's make it a Grass night.</p>
             <p class="card-meta"><a href="#contact" data-en="Enquire →" data-pl="Zapytaj →">Enquire →</a></p>
           </article>
+        </div>
+
+        <div class="song-card reveal" id="song-request">
+          <div class="song-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></div>
+          <div class="song-copy">
+            <h3 data-en="Song of the night" data-pl="Piosenka wieczoru">Song of the night</h3>
+            <p data-en="Got a song you'd love to hear or sing at karaoke? Send us your request." data-pl="Masz piosenkę, którą chcesz usłyszeć albo zaśpiewać na karaoke? Wyślij nam swoją propozycję.">Got a song you'd love to hear or sing at karaoke? Send us your request.</p>
+          </div>
+          <a class="btn btn-outline-dark btn-sm" id="song-link" href="https://www.instagram.com/grass_gdansk/" target="_blank" rel="noopener" data-en="Request a song" data-pl="Zaproponuj piosenkę">Request a song</a>
         </div>
       </div>
     </section>
@@ -496,6 +585,37 @@
           <span data-en="Quotes and rating from public Tripadvisor reviews." data-pl="Cytaty i ocena pochodzą z publicznych opinii w Tripadvisor.">Quotes and rating from public Tripadvisor reviews.</span>
           <a href="https://www.tripadvisor.com/Restaurant_Review-g274725-d12335032-Reviews-Grass_British_Sports_Pub-Gdansk_Pomerania_Province_Northern_Poland.html" target="_blank" rel="noopener" data-en="Read all reviews on Tripadvisor →" data-pl="Przeczytaj wszystkie opinie w Tripadvisor →">Read all reviews on Tripadvisor →</a>
         </p>
+      </div>
+    </section>
+
+    <!-- ======= GUEST WI-FI ======= -->
+    <section class="section wifi" id="wifi" aria-labelledby="wifi-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-en="Stay connected" data-pl="Bądź w kontakcie">Stay connected</p>
+          <h2 id="wifi-title" data-en="Guest Wi-Fi" data-pl="Wi-Fi dla gości">Guest Wi-Fi</h2>
+        </div>
+        <div class="wifi-card reveal" id="wifi-card">
+          <div class="wifi-details">
+            <div class="wifi-row">
+              <span class="wifi-label" data-en="Network" data-pl="Sieć">Network</span>
+              <span class="wifi-value" id="wifi-ssid">GRASS-GUEST</span>
+              <button type="button" class="copy-btn" data-copy="ssid" data-en="Copy" data-pl="Kopiuj">Copy</button>
+            </div>
+            <div class="wifi-row" id="wifi-pass-row">
+              <span class="wifi-label" data-en="Password" data-pl="Hasło">Password</span>
+              <span class="wifi-value" id="wifi-pass">••••••••</span>
+              <button type="button" class="copy-btn" data-copy="password" data-en="Copy" data-pl="Kopiuj">Copy</button>
+            </div>
+            <p class="wifi-ask" id="wifi-ask" data-en="Ask the bar for the Wi-Fi password." data-pl="Zapytaj obsługę baru o hasło do Wi-Fi.">Ask the bar for the Wi-Fi password.</p>
+            <p class="placeholder-note" id="wifi-placeholder" hidden><span class="ph-tag">Placeholder</span> <span data-en="Network name and password to be set by the owner in data/wifi.json." data-pl="Nazwę sieci i hasło ustawi właściciel w pliku data/wifi.json.">Network name and password to be set by the owner in data/wifi.json.</span></p>
+            <p class="wifi-status" id="wifi-status" role="status" aria-live="polite"></p>
+          </div>
+          <figure class="wifi-qr" id="wifi-qr" hidden>
+            <div id="wifi-qr-box"></div>
+            <figcaption data-en="Scan to join" data-pl="Zeskanuj, aby się połączyć">Scan to join</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -605,13 +725,16 @@
       <nav aria-label="Footer">
         <ul class="footer-links">
           <li><a href="#about" data-en="About" data-pl="O nas">About</a></li>
+          <li><a href="#owner" data-en="The Owner" data-pl="Właściciel">The Owner</a></li>
           <li><a href="#drinks" data-en="Drinks &amp; Food" data-pl="Napoje i jedzenie">Drinks &amp; Food</a></li>
           <li><a href="#sports" data-en="Live Sports" data-pl="Sport na żywo">Live Sports</a></li>
           <li><a href="#matchday" data-en="Match Day" data-pl="Dzień meczowy">Match Day</a></li>
           <li><a href="#chill" data-en="Chill Zone" data-pl="Strefa relaksu">Chill Zone</a></li>
+          <li><a href="#lechia" data-en="Lechia Gdańsk" data-pl="Lechia Gdańsk">Lechia Gdańsk</a></li>
           <li><a href="#events" data-en="Events" data-pl="Wydarzenia">Events</a></li>
           <li><a href="#gallery" data-en="Gallery" data-pl="Galeria">Gallery</a></li>
           <li><a href="#reviews" data-en="Reviews" data-pl="Opinie">Reviews</a></li>
+          <li><a href="#wifi" data-en="Guest Wi-Fi" data-pl="Wi-Fi dla gości">Guest Wi-Fi</a></li>
           <li><a href="#visit" data-en="Visit" data-pl="Odwiedź nas">Visit</a></li>
           <li><a href="#contact" data-en="Contact" data-pl="Kontakt">Contact</a></li>
         </ul>
@@ -651,5 +774,6 @@
   <script src="js/fixtures.js" defer></script>
   <script src="js/matchday.js" defer></script>
   <script src="js/chill.js" defer></script>
+  <script src="js/extras.js" defer></script>
 </body>
 </html>

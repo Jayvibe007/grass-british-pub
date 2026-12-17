@@ -1,0 +1,10 @@
+{
+  "_comment": "Guest Wi-Fi card on the website. Anything published here is PUBLIC. Edit the values, commit and push.",
+  "_help": "mode 'show' = show the password and a scan-to-join QR code. mode 'ask' = show only the network name and 'Ask the bar for the password'. security: 'WPA' (WPA/WPA2/WPA3), 'WEP', or 'nopass' for an open network.",
+  "mode": "ask",
+  "ssid": "GRASS-GUEST",
+  "password": "ASK-THE-BAR",
+  "security": "WPA",
+  "hidden": false,
+  "placeholder": true
+}

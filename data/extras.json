@@ -1,0 +1,8 @@
+{
+  "_comment": "Small guest extras. Anything here is public.",
+  "songRequests": {
+    "_help": "Where guests send a song request (karaoke or background music). Leave the url empty to send people to the Instagram profile.",
+    "url": "",
+    "placeholder": true
+  }
+}
