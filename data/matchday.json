@@ -4,54 +4,72 @@
     {
       "type": "photo",
       "src": "assets/matchday/match-day-crowd.webp",
+      "width": 1152,
+      "height": 2048,
       "caption": { "en": "A full house watching the football", "pl": "Pełna sala podczas oglądania meczu" },
       "date": null
     },
     {
       "type": "photo",
       "src": "assets/matchday/fans-watching-match.webp",
+      "width": 1000,
+      "height": 1776,
       "caption": { "en": "Fans in club shirts following the game on the big screens", "pl": "Kibice w klubowych koszulkach śledzą mecz na dużych ekranach" },
       "date": null
     },
     {
       "type": "photo",
       "src": "assets/matchday/bar-overhead.webp",
+      "width": 1200,
+      "height": 1600,
       "caption": { "en": "The busy bar from above, with sports screens on the walls", "pl": "Zatłoczony bar z góry, na ścianach ekrany sportowe" },
       "date": null
     },
     {
       "type": "photo",
       "src": "assets/matchday/bar-guinness-taps.webp",
+      "width": 1117,
+      "height": 1600,
       "caption": { "en": "Guinness taps at the bar", "pl": "Kraniki z Guinnessem przy barze" },
       "date": null
     },
     {
       "type": "photo",
       "src": "assets/matchday/terrace-evening.webp",
+      "width": 765,
+      "height": 766,
       "caption": { "en": "The terrace in the evening, with football on the screen", "pl": "Taras wieczorem, na ekranie piłka nożna" },
       "date": null
     },
     {
       "type": "photo",
       "src": "assets/matchday/bar-back-bar.webp",
+      "width": 1000,
+      "height": 1776,
       "caption": { "en": "Pouring a pint of Guinness behind the bar", "pl": "Nalewanie kufla Guinnessa za barem" },
       "date": null
     },
     {
       "type": "photo",
       "src": "assets/matchday/guinness-lineup.webp",
+      "width": 1000,
+      "height": 1334,
       "caption": { "en": "A row of Guinness pints lined up on the bar", "pl": "Rząd kufli Guinnessa ustawionych na barze" },
       "date": null
     },
     {
       "type": "photo",
       "src": "assets/matchday/interior-photo-wall.webp",
+      "width": 697,
+      "height": 698,
       "caption": { "en": "Tables beside the wall of football photographs", "pl": "Stoliki przy ścianie ze zdjęciami piłkarskimi" },
       "date": null
     },
     {
       "type": "photo",
       "src": "assets/matchday/team-entrance.webp",
+      "width": 1200,
+      "height": 1600,
       "caption": { "en": "The team outside the entrance", "pl": "Załoga przed wejściem" },
       "date": null
     }

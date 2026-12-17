@@ -27,7 +27,7 @@
   function loadQR() {
     if (window.GrassQR) return Promise.resolve();
     if (!qrLoaded) qrLoaded = new Promise(function (res, rej) {
-      var s = document.createElement('script'); s.src = 'js/qr.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s);
+      var s = document.createElement('script'); s.src = 'js/qr.js?v=20261217f'; s.onload = res; s.onerror = rej; document.head.appendChild(s);
     });
     return qrLoaded;
   }
@@ -38,14 +38,41 @@
     if (sec !== 'WEP') sec = 'WPA';
     return 'WIFI:T:' + sec + ';S:' + wifiEscape(c.ssid) + ';P:' + wifiEscape(c.password) + ';' + (c.hidden ? 'H:true;' : '') + ';';
   }
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) return navigator.clipboard.writeText(text);
+  function legacyCopy(text) {
     return new Promise(function (res, rej) {
-      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
-      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta); ok ? res() : rej(new Error('copy failed'));
+      var active = document.activeElement;
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.contentEditable = 'true'; // iOS Safari only selects editable fields
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;';
+      document.body.appendChild(ta);
+      var ok = false;
+      try {
+        if (/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+          var range = document.createRange();
+          range.selectNodeContents(ta);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          ta.setSelectionRange(0, text.length);
+        } else {
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+        }
+        ok = document.execCommand('copy');
+      } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      try { if (active && active.focus) active.focus({ preventScroll: true }); } catch (e) {}
+      ok ? res() : rej(new Error('copy failed'));
     });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      // Safari/iOS can reject writeText (NotAllowedError); fall back to the legacy method.
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
   }
   function renderWifi() {
     var card = document.getElementById('wifi-card');
@@ -313,7 +340,7 @@
   function loadKeepy() {
     if (keepyLoaded) return;
     keepyLoaded = true;
-    var s = document.createElement('script'); s.src = 'js/keepy.js'; s.defer = true; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = 'js/keepy.js?v=20261217f'; s.defer = true; document.head.appendChild(s);
   }
   (function () {
     var sec = document.getElementById('chill');
