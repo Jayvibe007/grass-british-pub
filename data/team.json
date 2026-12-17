@@ -1,41 +1,46 @@
 {
-  "_comment": "Meet the team & leave a tip module (js/team.js + css/team.css). Anything here is PUBLIC.",
-  "_help": "Each staff member: name, role {en, pl}, photo (path or empty for an initials avatar), tipLink (https link to THEIR OWN Revolut.me / Stripe Payment Link / SumUp / PayPal.me page), suggestedAmounts (optional guidance text, e.g. ['10 zł','20 zł']). Set \"example\": true on any entry that is still a placeholder: its tip button is disabled and labelled 'Example link'. Links containing 'example' are always treated as examples. Set example to false (or remove it) once a real link is in place.",
+  "_comment": "Tip the team on shift – anonymous shift-station tipping module (js/team.js + css/team.css). Anything here is PUBLIC.",
+  "_help": "Each slot: id, label {en, pl}, sublabel {en, pl}, icon ('pint' | 'tray' | 'team' | 'star'), tipLink (https link to the payment page the venue chooses for that station, e.g. Revolut.me / Stripe Payment Link / SumUp / PayPal.me), suggestedAmounts (optional guidance text), example (true = placeholder, button disabled), active (false = hidden). A link containing 'example' is always treated as a placeholder. No staff names needed; set active to false to hide a station.",
   "enabled": true,
   "venueName": "Grass British Pub",
-  "eyebrow": { "en": "The people behind the bar", "pl": "Ludzie za barem" },
-  "title": { "en": "Meet the team & leave a tip", "pl": "Poznaj zespół i zostaw napiwek" },
+  "eyebrow": { "en": "On shift tonight", "pl": "Na zmianie dziś" },
+  "title": { "en": "Tip the team on shift", "pl": "Napiwek dla zmiany" },
   "intro": {
-    "en": "Meet the people who pour your pint and look after your table. If you enjoyed the service, you can leave a tip for a team member directly.",
-    "pl": "Poznaj osoby, które nalewają Twoje piwo i dbają o Twój stolik. Jeśli podobała Ci się obsługa, możesz zostawić napiwek bezpośrednio dla członka zespołu."
+    "en": "Enjoyed your visit? Leave a tip for whoever is looking after you tonight — no names needed.",
+    "pl": "Podobała Ci się wizyta? Zostaw napiwek dla osób, które dziś Cię obsługują — bez podawania nazwisk."
   },
-  "teamTipLink": "",
-  "teamTipExample": true,
   "showTableCardQR": true,
-  "staff": [
+  "qrTarget": "#tip",
+  "slots": [
     {
-      "name": "Bartender (example)",
-      "role": { "en": "Bartender", "pl": "Barman" },
-      "photo": "",
+      "id": "bar",
+      "icon": "pint",
+      "label": { "en": "Main Bar", "pl": "Bar główny" },
+      "sublabel": { "en": "Whoever's pouring tonight", "pl": "Osoba za barem dziś" },
       "tipLink": "https://revolut.me/example",
       "suggestedAmounts": ["10 zł", "20 zł"],
-      "example": true
+      "example": true,
+      "active": true
     },
     {
-      "name": "Waiter (example)",
-      "role": { "en": "Waiter / waitress", "pl": "Kelner / kelnerka" },
-      "photo": "",
+      "id": "floor",
+      "icon": "tray",
+      "label": { "en": "Floor & Tables", "pl": "Sala i stoliki" },
+      "sublabel": { "en": "Table service on shift", "pl": "Obsługa sali na zmianie" },
       "tipLink": "https://paypal.me/example",
       "suggestedAmounts": [],
-      "example": true
+      "example": true,
+      "active": true
     },
     {
-      "name": "Barback (example)",
-      "role": { "en": "Barback", "pl": "Pomoc barmańska" },
-      "photo": "",
+      "id": "pool",
+      "icon": "team",
+      "label": { "en": "Tonight's Shift Pool", "pl": "Pula dzisiejszej zmiany" },
+      "sublabel": { "en": "Shared across everyone working tonight", "pl": "Podział na całą dzisiejszą zmianę" },
       "tipLink": "",
       "suggestedAmounts": [],
-      "example": true
+      "example": true,
+      "active": true
     }
   ]
 }

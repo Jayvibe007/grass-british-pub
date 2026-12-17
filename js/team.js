@@ -1,7 +1,9 @@
-/* Meet the team & leave a tip – independent, reusable module (vanilla JS, no dependencies).
- * Reads data/team.json (override with data-config on the script tag or #team[data-team-config]).
- * Renders staff cards into #team-root. Tip buttons open each person's OWN payment page in a new tab;
- * the site never holds or routes money. Placeholder/example links are rendered disabled.
+/* Tip the team on shift – independent, reusable module (vanilla JS, no dependencies).
+ * Anonymous "on shift tonight" tipping: shift-station slots (Main Bar, Floor & Tables, Shift Pool),
+ * no staff names or photos needed. Reads data/team.json (override with data-config on the script tag
+ * or #team[data-team-config]). Renders slot cards into #team-root.
+ * Tip buttons open the configured payment page in a new tab; the site never holds or routes money.
+ * Placeholder/example, empty and non-https links are rendered disabled.
  * Language: follows <html lang>, listens for the 'grass:lang' CustomEvent, and can be switched with
  * window.GrassTeam.setLang('pl'). Optional table-card QR uses window.GrassQR (js/qr.js) if present,
  * otherwise it lazy-loads js/qr.js from the same folder as this script. */
@@ -15,14 +17,22 @@
   var configUrl = section.getAttribute('data-team-config') || (script && script.getAttribute('data-config')) || 'data/team.json';
 
   var T = {
-    en: { tip: 'Tip', tipTeam: 'Tip the whole team', example: 'Example link, owner to configure',
+    en: { tip: 'Tip', example: 'Example link — owner to set',
       noLink: 'Tip link coming soon', suggested: 'Suggested', newTab: 'opens in a new tab',
-      note: 'Tips go directly to the staff member through their own payment provider (for example Revolut, Stripe, SumUp or PayPal). This website never holds or routes money.',
-      qrTitle: 'Table card QR', qrText: 'Scan to meet the team and leave a tip.', qrPrint: 'Print table card', photoOf: 'Photo of' },
-    pl: { tip: 'Napiwek dla', tipTeam: 'Napiwek dla całego zespołu', example: 'Przykładowy link, do ustawienia przez właściciela',
+      note: 'Tips go straight to the payment link configured for each station, through that payment provider (for example Revolut, Stripe, SumUp or PayPal). This website never holds or routes money.',
+      qrTitle: 'Table card QR', qrText: 'Scan to tip the team on shift.', qrPrint: 'Print table card' },
+    pl: { tip: 'Napiwek:', example: 'Link przykładowy — do ustawienia',
       noLink: 'Link do napiwku wkrótce', suggested: 'Sugerowane', newTab: 'otwiera się w nowej karcie',
-      note: 'Napiwki trafiają bezpośrednio do pracownika przez jego własnego dostawcę płatności (np. Revolut, Stripe, SumUp lub PayPal). Ta strona nigdy nie przechowuje ani nie przekazuje pieniędzy.',
-      qrTitle: 'Kod QR na stolik', qrText: 'Zeskanuj, aby poznać zespół i zostawić napiwek.', qrPrint: 'Drukuj kartę na stolik', photoOf: 'Zdjęcie:' }
+      note: 'Napiwki trafiają bezpośrednio na link płatności ustawiony dla danego stanowiska, przez tego dostawcę płatności (np. Revolut, Stripe, SumUp lub PayPal). Ta strona nigdy nie przechowuje ani nie przekazuje pieniędzy.',
+      qrTitle: 'Kod QR na stolik', qrText: 'Zeskanuj, aby zostawić napiwek dla zmiany.', qrPrint: 'Drukuj kartę na stolik' }
+  };
+
+  /* Minimal line icons (original, no external assets). */
+  var ICONS = {
+    pint: '<path d="M7 4h10l-1.2 16.2a1.5 1.5 0 0 1-1.5 1.3H9.7a1.5 1.5 0 0 1-1.5-1.3L7 4z"/><path d="M7.4 9.5h9.2"/><path d="M9.6 12.5v6M12 12.5v6M14.4 12.5v6"/>',
+    tray: '<path d="M3 16h18"/><path d="M5 16a7 7 0 0 1 14 0"/><path d="M12 9V7.5"/><path d="M4 19h16"/>',
+    team: '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M15 14.4a4.6 4.6 0 0 1 5.5 4.6"/>',
+    star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9L3.5 9.7l5.9-.8L12 3.5z"/>'
   };
 
   var cfg = null;
@@ -38,33 +48,20 @@
     if (flag === true) return true;
     return /(^|[\/.\-_])example([\/.\-_?#]|$)/i.test(url) || /example\.(com|org|net)/i.test(url) || /your-?(name|link|page)/i.test(url);
   }
-  function initials(name) {
-    var clean = String(name || '').replace(/\(.*?\)/g, '').trim();
-    var parts = clean.split(/\s+/).filter(Boolean);
-    var s = parts.slice(0, 2).map(function (p) { return p.charAt(0).toUpperCase(); }).join('');
-    return s || '★';
-  }
 
-  function avatar(person) {
-    var wrap = el('div', 'gt-photo');
-    if (person.photo) {
-      var img = document.createElement('img');
-      img.src = person.photo; img.alt = T[lang].photoOf + ' ' + person.name;
-      img.loading = 'lazy'; img.decoding = 'async'; img.width = 400; img.height = 400;
-      img.addEventListener('error', function () { wrap.textContent = ''; wrap.appendChild(initialsEl(person)); });
-      wrap.appendChild(img);
+  function iconBadge(slot, index) {
+    var wrap = el('div', 'gt-icon');
+    wrap.setAttribute('aria-hidden', 'true');
+    var name = slot.icon && ICONS[slot.icon] ? slot.icon : '';
+    if (name) {
+      wrap.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">' + ICONS[name] + '</svg>';
     } else {
-      wrap.appendChild(initialsEl(person));
+      wrap.appendChild(el('span', 'gt-num', String(index + 1)));
     }
     return wrap;
   }
-  function initialsEl(person) {
-    var s = el('span', 'gt-initials', initials(person.name));
-    s.setAttribute('aria-hidden', 'true');
-    return s;
-  }
 
-  function tipControl(name, link, exampleFlag, label) {
+  function tipControl(link, exampleFlag, label) {
     var t = T[lang];
     var href = safeHttps(link);
     var box = el('div', 'gt-tip');
@@ -82,17 +79,31 @@
     return box;
   }
 
-  function card(person) {
+  /* Slots (new format). Older configs with "staff" are mapped so nothing breaks. */
+  function slots() {
+    var list = Array.isArray(cfg.slots) ? cfg.slots : null;
+    if (!list && Array.isArray(cfg.staff)) {
+      list = cfg.staff.map(function (p, i) {
+        return { id: p.id || ('slot-' + (i + 1)), icon: p.icon || '', label: p.label || p.name, sublabel: p.sublabel || p.role,
+          tipLink: p.tipLink, suggestedAmounts: p.suggestedAmounts, example: p.example, active: p.active };
+      });
+    }
+    return (list || []).filter(function (s) { return s && s.active !== false && (loc(s.label) || s.name); });
+  }
+
+  function card(slot, index) {
     var t = T[lang];
+    var label = loc(slot.label) || slot.name || '';
     var c = el('article', 'gt-card');
-    c.appendChild(avatar(person));
+    if (slot.id) c.setAttribute('data-slot', String(slot.id));
+    c.appendChild(iconBadge(slot, index));
     var body = el('div', 'gt-body');
-    body.appendChild(el('h3', 'gt-name', person.name));
-    var role = loc(person.role);
-    if (role) body.appendChild(el('p', 'gt-role', role));
-    var amounts = Array.isArray(person.suggestedAmounts) ? person.suggestedAmounts.filter(Boolean) : [];
+    body.appendChild(el('h3', 'gt-name', label));
+    var sub = loc(slot.sublabel);
+    if (sub) body.appendChild(el('p', 'gt-sub', sub));
+    var amounts = Array.isArray(slot.suggestedAmounts) ? slot.suggestedAmounts.filter(Boolean) : [];
     if (amounts.length) body.appendChild(el('p', 'gt-amounts', t.suggested + ': ' + amounts.join(' · ')));
-    body.appendChild(tipControl(person.name, person.tipLink, person.example, t.tip + ' ' + person.name));
+    body.appendChild(tipControl(slot.tipLink, slot.example, t.tip + ' ' + label));
     c.appendChild(body);
     return c;
   }
@@ -105,19 +116,14 @@
     var eyebrow = section.querySelector('[data-team-eyebrow]');
     var title = section.querySelector('[data-team-title]');
     var intro = section.querySelector('[data-team-intro]');
-    if (eyebrow && cfg.eyebrow) { eyebrow.textContent = loc(cfg.eyebrow); }
+    if (eyebrow && cfg.eyebrow) eyebrow.textContent = loc(cfg.eyebrow);
     if (title && cfg.title) title.textContent = loc(cfg.title);
-    if (intro) intro.textContent = loc(cfg.intro);
+    if (intro && cfg.intro) intro.textContent = loc(cfg.intro);
     root.textContent = '';
     if (!document.getElementById('tip')) { var anchor = el('span', 'gt-anchor'); anchor.id = 'tip'; root.appendChild(anchor); }
     var grid = el('div', 'gt-grid');
-    (Array.isArray(cfg.staff) ? cfg.staff : []).forEach(function (p) { if (p && p.name) grid.appendChild(card(p)); });
+    slots().forEach(function (s, i) { grid.appendChild(card(s, i)); });
     root.appendChild(grid);
-    if (cfg.teamTipLink) {
-      var team = el('div', 'gt-team-tip');
-      team.appendChild(tipControl('', cfg.teamTipLink, cfg.teamTipExample, t.tipTeam));
-      root.appendChild(team);
-    }
     root.appendChild(el('p', 'gt-note', t.note));
     if (cfg.showTableCardQR) renderQR();
   }
@@ -133,9 +139,10 @@
     });
     return qrLoading;
   }
-  function teamUrl() {
+  function tipUrl() {
     var u = new URL(location.href);
-    u.hash = 'team'; u.search = '';
+    var target = typeof cfg.qrTarget === 'string' && /^#[\w-]+$/.test(cfg.qrTarget) ? cfg.qrTarget : '#tip';
+    u.hash = target; u.search = '';
     return u.href;
   }
   function renderQR() {
@@ -144,7 +151,7 @@
     var fig = old || el('div', 'gt-qr');
     fig.textContent = '';
     loadQR().then(function () {
-      var qr = window.GrassQR.encode(teamUrl(), 'M');
+      var qr = window.GrassQR.encode(tipUrl(), 'M');
       var quiet = 4, n = qr.size + quiet * 2;
       var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges" role="img" aria-label="' + t.qrTitle + '"><rect width="' + n + '" height="' + n + '" fill="#fff"/><path fill="#0b1f14" d="';
       for (var y = 0; y < qr.size; y++) for (var x = 0; x < qr.size; x++) if (qr.modules[y][x]) svg += 'M' + (x + quiet) + ' ' + (y + quiet) + 'h1v1h-1z';
@@ -155,7 +162,7 @@
       txt.appendChild(el('p', 'gt-qr-title', t.qrTitle));
       if (cfg.venueName) txt.appendChild(el('p', 'gt-qr-venue', cfg.venueName));
       txt.appendChild(el('p', 'gt-qr-desc', t.qrText));
-      txt.appendChild(el('p', 'gt-qr-url', teamUrl().replace(/^https?:\/\//, '')));
+      txt.appendChild(el('p', 'gt-qr-url', tipUrl().replace(/^https?:\/\//, '')));
       var btn = el('button', 'gt-print', t.qrPrint); btn.type = 'button';
       btn.addEventListener('click', function () {
         document.documentElement.classList.add('gt-printing');

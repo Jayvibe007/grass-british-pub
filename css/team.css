@@ -1,4 +1,4 @@
-/* Meet the team & leave a tip – scoped module styles (prefix .gt-, section #team).
+/* Tip the team on shift – scoped module styles (prefix .gt-, section #team).
  * Uses the host site's CSS variables when present and falls back to its own values,
  * so it can be dropped into other sites. Copy this file together with js/team.js and data/team.json. */
 #team.gt-section {
@@ -23,17 +23,17 @@
 
 #team .gt-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
 #team .gt-card {
-  display: grid; grid-template-columns: 96px 1fr; gap: 1.1rem; align-items: center;
+  display: grid; grid-template-columns: 64px 1fr; gap: 1.1rem; align-items: center;
   padding: 1.1rem; border: 1px solid var(--gt-line); border-radius: var(--radius-lg, 14px);
   background: linear-gradient(160deg, rgba(27, 67, 50, .55), var(--gt-card));
   box-shadow: 0 24px 50px -34px rgba(0, 0, 0, .8);
 }
-#team .gt-photo { width: 96px; height: 96px; border-radius: 50%; overflow: hidden; border: 2px solid var(--gt-accent); background: var(--green-950, #07150d); display: grid; place-items: center; }
-#team .gt-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-#team .gt-initials { font: 700 1.7rem/1 var(--gt-serif); color: var(--gt-accent-light); letter-spacing: .04em; }
+#team .gt-icon { width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--gt-accent); background: radial-gradient(circle at 50% 35%, rgba(201, 162, 77, .16), rgba(7, 21, 13, .6)); color: var(--gt-accent-light); display: grid; place-items: center; }
+#team .gt-icon svg { width: 32px; height: 32px; display: block; }
+#team .gt-num { font: 700 1.5rem/1 var(--gt-serif); color: var(--gt-accent-light); }
 #team .gt-body { min-width: 0; }
 #team .gt-name { margin: 0 0 .2rem; font: 700 1.25rem/1.25 var(--gt-serif); color: var(--gt-ink); overflow-wrap: anywhere; }
-#team .gt-role { margin: 0 0 .5rem; font: 600 .74rem/1.3 var(--gt-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gt-accent-light); }
+#team .gt-sub { margin: 0 0 .5rem; font: 600 .74rem/1.3 var(--gt-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gt-accent-light); }
 #team .gt-amounts { margin: 0 0 .6rem; font: 400 .84rem/1.4 var(--gt-sans); color: var(--gt-muted); }
 #team .gt-tip { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; }
 #team .gt-btn {
@@ -50,8 +50,6 @@
 #team .gt-btn-disabled:hover { filter: none; }
 #team .gt-example { display: inline-block; padding: .25rem .55rem; border: 1px dashed var(--gt-accent); border-radius: 3px; font: 600 .66rem/1.3 var(--gt-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--gt-accent-light); }
 
-#team .gt-team-tip { display: flex; justify-content: center; margin-top: 1.8rem; }
-#team .gt-team-tip .gt-tip { justify-content: center; }
 #team .gt-note { max-width: 680px; margin: 1.8rem auto 0; text-align: center; font: 400 .86rem/1.6 var(--gt-sans); color: var(--gt-muted); }
 
 #team .gt-qr:empty { display: none; }
@@ -70,7 +68,8 @@
 @media (min-width: 1000px) {
   #team .gt-grid { grid-template-columns: repeat(3, 1fr); }
   #team .gt-card { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 1.8rem 1.3rem; }
-  #team .gt-photo { width: 132px; height: 132px; }
+  #team .gt-icon { width: 76px; height: 76px; }
+  #team .gt-icon svg { width: 38px; height: 38px; }
   #team .gt-tip { justify-content: center; }
 }
 @media (max-width: 420px) {
