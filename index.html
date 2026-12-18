@@ -29,9 +29,10 @@
   <link rel="apple-touch-icon" href="assets/favicon.png">
   <link rel="preload" href="assets/fonts/playfair-display-normal-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/hero-exterior.webp" as="image" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261218a">
-  <link rel="stylesheet" href="css/styles.css?v=20261218a">
-  <link rel="stylesheet" href="css/team.css?v=20261218a">
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261218b">
+  <link rel="stylesheet" href="css/styles.css?v=20261218b">
+  <link rel="stylesheet" href="css/team.css?v=20261218b">
+  <link rel="stylesheet" href="css/rugby-boxing.css?v=20261218b">
   <script>
     /* Apply saved language before paint to avoid flicker */
     try { if (localStorage.getItem('grass-lang') === 'pl') document.documentElement.lang = 'pl'; } catch (e) {}
@@ -84,6 +85,7 @@
           <li><a href="#drinks" data-en="Drinks &amp; Food" data-pl="Napoje i jedzenie">Drinks &amp; Food</a></li>
           <li><a href="#sports" data-en="Live Sports" data-pl="Sport na żywo">Live Sports</a></li>
           <li><a href="#matchday" data-en="Match Day" data-pl="Dzień meczowy">Match Day</a></li>
+          <li class="nav-mobile-only"><a href="#rugby" data-en="Rugby &amp; Boxing" data-pl="Rugby i boks">Rugby &amp; Boxing</a></li>
           <li class="nav-mobile-only"><a href="#lechia" data-en="Lechia Gdańsk" data-pl="Lechia Gdańsk">Lechia Gdańsk</a></li>
           <li class="nav-mobile-only"><a href="#wifi" data-en="Guest Wi-Fi" data-pl="Wi-Fi dla gości">Guest Wi-Fi</a></li>
           <li class="nav-mobile-only"><a href="#tip" data-en="Tip the Shift" data-pl="Napiwek dla zmiany">Tip the Shift</a></li>
@@ -354,6 +356,33 @@
           </div>
         </div>
       </div>
+      <!-- Rugby & boxing nights: data/rugby-boxing.json (js/rugby-boxing.js) -->
+      <div class="container rb-wrap reveal" id="rugby">
+        <div class="rb" aria-labelledby="rb-title">
+          <div class="rb-top">
+            <div>
+              <p class="eyebrow" data-en="Rugby &amp; boxing" data-pl="Rugby i boks">Rugby &amp; boxing</p>
+              <h3 id="rb-title" data-en="Rugby &amp; boxing nights" data-pl="Rugby i gale boksu">Rugby &amp; boxing nights</h3>
+            </div>
+            <p class="rb-sub" data-en="Club rugby (Champions Cup, Premiership, URC), international rugby including the Six Nations 2027, and major boxing fight nights. Times are Gdańsk time (CET)." data-pl="Rugby klubowe (Puchar Europy, Premiership, URC), rugby międzynarodowe, w tym Six Nations 2027, oraz najważniejsze gale boksu. Godziny w czasie gdańskim (CET).">Club rugby (Champions Cup, Premiership, URC), international rugby including the Six Nations 2027, and major boxing fight nights. Times are Gdańsk time (CET).</p>
+          </div>
+          <p class="rb-screen-note"><span class="rb-note-mark" aria-hidden="true">✦</span><span><span data-en="Big fixtures &amp; fight nights — check with the bar or call " data-pl="Wielkie mecze i gale boksu — zapytaj przy barze lub zadzwoń pod numer ">Big fixtures &amp; fight nights — check with the bar or call </span><a href="tel:+48583221014">+48 58 322 10 14</a><span data-en=" to confirm screen &amp; sound." data-pl=", aby potwierdzić transmisję na ekranie i dźwięk."> to confirm screen &amp; sound.</span></span></p>
+
+          <div class="rb-tabs" role="tablist" aria-label="Rugby and boxing">
+            <button type="button" role="tab" id="rb-tab-fixtures" aria-selected="true" aria-controls="rb-panel" data-rb-tab="fixtures">Rugby Fixtures</button>
+            <button type="button" role="tab" id="rb-tab-results" aria-selected="false" aria-controls="rb-panel" tabindex="-1" data-rb-tab="results">Rugby Results</button>
+            <button type="button" role="tab" id="rb-tab-boxing" aria-selected="false" aria-controls="rb-panel" tabindex="-1" data-rb-tab="boxing">Boxing Nights</button>
+          </div>
+
+          <div class="rb-panel" id="rb-panel" role="tabpanel" aria-labelledby="rb-tab-fixtures" aria-live="polite">
+            <div id="rb-root" aria-busy="true"><p class="rb-state" data-en="Loading…" data-pl="Ładowanie…">Loading…</p></div>
+            <noscript><p class="rb-state">Enable JavaScript to see the rugby and boxing list.</p></noscript>
+          </div>
+
+          <div class="rb-foot" id="rb-foot"></div>
+        </div>
+      </div>
+
       <!-- Predict the score (localStorage only) -->
       <div class="container predict reveal" id="predict" hidden>
         <div class="predict-card">
@@ -743,6 +772,7 @@
           <li><a href="#owner" data-en="The Owner" data-pl="Właściciel">The Owner</a></li>
           <li><a href="#drinks" data-en="Drinks &amp; Food" data-pl="Napoje i jedzenie">Drinks &amp; Food</a></li>
           <li><a href="#sports" data-en="Live Sports" data-pl="Sport na żywo">Live Sports</a></li>
+          <li><a href="#rugby" data-en="Rugby &amp; Boxing" data-pl="Rugby i boks">Rugby &amp; Boxing</a></li>
           <li><a href="#matchday" data-en="Match Day" data-pl="Dzień meczowy">Match Day</a></li>
           <li><a href="#chill" data-en="Chill Zone" data-pl="Strefa relaksu">Chill Zone</a></li>
           <li><a href="#lechia" data-en="Lechia Gdańsk" data-pl="Lechia Gdańsk">Lechia Gdańsk</a></li>
@@ -785,13 +815,14 @@
     <p class="lb-counter" id="lb-counter" aria-live="polite"></p>
   </div>
 
-  <script src="js/main.js?v=20261218a"></script>
-  <script src="js/themes.js?v=20261218a" defer></script>
-  <script src="js/fixtures.js?v=20261218a" defer></script>
-  <script src="js/matchday.js?v=20261218a" defer></script>
-  <script src="js/chill.js?v=20261218a" defer></script>
-  <script src="js/extras.js?v=20261218a" defer></script>
-  <script src="js/team.js?v=20261218a" defer></script>
-  <script src="js/anchors.js?v=20261218a" defer></script>
+  <script src="js/main.js?v=20261218b"></script>
+  <script src="js/themes.js?v=20261218b" defer></script>
+  <script src="js/fixtures.js?v=20261218b" defer></script>
+  <script src="js/matchday.js?v=20261218b" defer></script>
+  <script src="js/chill.js?v=20261218b" defer></script>
+  <script src="js/extras.js?v=20261218b" defer></script>
+  <script src="js/team.js?v=20261218b" defer></script>
+  <script src="js/rugby-boxing.js?v=20261218b" defer></script>
+  <script src="js/anchors.js?v=20261218b" defer></script>
 </body>
 </html>

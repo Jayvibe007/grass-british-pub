@@ -1,0 +1,103 @@
+/* Grass British Pub – Rugby & boxing nights block (scoped under #rugby) */
+#rugby.rb-wrap { margin-top: 3.2rem; }
+#rugby .rb {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
+  padding: 2.6rem 2.8rem 2rem;
+  box-shadow: 0 40px 80px -50px rgba(0, 0, 0, .8);
+}
+#rugby .rb-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-bottom: 1.4rem; }
+#rugby .rb-top .eyebrow { margin-bottom: .6rem; }
+#rugby .rb-top h3 { margin: 0; color: var(--cream); font-size: clamp(1.7rem, 3vw, 2.3rem); }
+#rugby .rb-sub { margin: 0; max-width: 34rem; font-size: .95rem; color: rgba(246, 240, 225, .72) !important; text-align: right; }
+#rugby .rb-screen-note {
+  display: flex; gap: .7rem; align-items: flex-start; margin: 0 0 1.5rem; padding: .8rem 1rem;
+  border: 1px solid var(--line-soft); border-left: 3px solid var(--brass); border-radius: var(--radius);
+  background: rgba(201, 162, 77, .07); font-size: .9rem; color: rgba(246, 240, 225, .88) !important;
+}
+#rugby .rb-screen-note a { color: var(--brass-light); text-decoration: none; border-bottom: 1px solid rgba(228, 199, 127, .45); white-space: nowrap; }
+
+#rugby .rb-tabs { display: flex; flex-wrap: wrap; gap: .5rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--line-soft); }
+#rugby .rb-tabs button,
+#rugby .rb-pill {
+  appearance: none; cursor: pointer; font: 600 .82rem/1 var(--sans); letter-spacing: .06em; text-transform: uppercase;
+  padding: .72rem 1.15rem; border-radius: 999px; border: 1px solid var(--line); color: var(--cream);
+  background: rgba(255, 255, 255, .03); transition: background .2s, transform .2s, color .2s;
+}
+#rugby .rb-tabs button:hover { background: rgba(201, 162, 77, .14); transform: translateY(-1px); }
+#rugby .rb-tabs button[aria-selected="true"] { background: linear-gradient(135deg, var(--brass-light), var(--brass)); color: var(--green-950); border-color: var(--brass); }
+#rugby .rb-tabs button:focus-visible, #rugby .rb-pill:focus-visible, #rugby .rb-more .btn:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 3px; }
+
+#rugby .rb-panel { min-height: 9rem; }
+#rugby .rb-pills { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 .2rem; }
+#rugby .rb-pill { font-size: .72rem; padding: .5rem .85rem; border-color: var(--line-soft); color: rgba(246, 240, 225, .82); }
+#rugby .rb-pill:hover { background: rgba(201, 162, 77, .12); }
+#rugby .rb-pill[aria-pressed="true"] { background: rgba(201, 162, 77, .22); border-color: var(--brass); color: var(--brass-light); }
+
+#rugby .rb-date { display: flex; align-items: center; gap: .9rem; margin: 1.5rem 0 .3rem; font: 600 .74rem/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--brass); }
+#rugby .rb-date::after { content: ""; flex: 1; height: 1px; background: var(--line-soft); }
+#rugby .rb-list { list-style: none; margin: 0; padding: 0; }
+#rugby .rb-row {
+  display: grid; grid-template-columns: 4.4rem 1fr minmax(11rem, auto); align-items: center; gap: 1.2rem;
+  padding: .8rem .7rem; border-bottom: 1px solid rgba(201, 162, 77, .12); border-radius: 4px;
+}
+#rugby .rb-row:last-child { border-bottom: 0; }
+#rugby .rb-row:hover { background: rgba(201, 162, 77, .08); }
+#rugby .rb-time { font: 700 1.15rem/1 var(--serif); color: var(--brass-light); font-variant-numeric: tabular-nums; }
+#rugby .rb-ft { font: 600 .72rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(246, 240, 225, .55); }
+#rugby .rb-teams { display: grid; grid-template-columns: 1fr 3.6rem 1fr; align-items: center; gap: .6rem; min-width: 0; }
+#rugby .rb-team { display: flex; align-items: center; gap: .6rem; min-width: 0; font-weight: 600; color: var(--cream); }
+#rugby .rb-team.is-home { flex-direction: row-reverse; text-align: right; }
+#rugby .rb-name { overflow-wrap: anywhere; line-height: 1.25; }
+#rugby .rb-mid { text-align: center; font: 500 .8rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(246, 240, 225, .5); }
+#rugby .rb-mid.rb-score { font: 800 1.2rem/1 var(--serif); letter-spacing: .04em; color: var(--brass-light); white-space: nowrap; }
+#rugby .rb-s { display: none; }
+#rugby .rb-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .3rem .6rem; text-align: right; }
+#rugby .rb-comp { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--brass-light); border: 1px solid var(--line-soft); border-radius: 999px; padding: .28rem .6rem; }
+#rugby .rb-round, #rugby .rb-venue { font-size: .74rem; color: rgba(246, 240, 225, .6); }
+#rugby .rb-panel[data-tab] .rb-comp { }
+
+#rugby .rb-fights { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+#rugby .rb-fight { padding: 1.15rem 1.25rem; border: 1px solid var(--line-soft); border-radius: var(--radius-lg); background: rgba(7, 21, 13, .45); min-width: 0; }
+#rugby .rb-fight-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem .6rem; }
+#rugby .rb-fight-date { font: 600 .74rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+#rugby .rb-tag { font-size: .66rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--brass-light); border: 1px solid var(--line-soft); border-radius: 999px; padding: .25rem .55rem; }
+#rugby .rb-bout { margin: .6rem 0 .25rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; font: 700 1.3rem/1.2 var(--serif); color: var(--cream); }
+#rugby .rb-vs { font: 500 .75rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(246, 240, 225, .5); }
+#rugby .rb-fight-title { margin: 0 0 .35rem; font-size: .9rem; color: var(--brass-light) !important; }
+#rugby .rb-fight-venue { margin: 0; font-size: .85rem; color: rgba(246, 240, 225, .78) !important; }
+#rugby .rb-fight-time { margin: .35rem 0 0; font-size: .82rem; color: rgba(246, 240, 225, .7) !important; }
+#rugby .rb-fight-note { margin: .2rem 0 0; font-size: .78rem; font-style: italic; color: rgba(246, 240, 225, .6) !important; }
+
+#rugby .rb-state { padding: 2.2rem 0 1.2rem; text-align: center; color: rgba(246, 240, 225, .8) !important; }
+#rugby .rb-more { display: flex; justify-content: center; margin-top: 1.3rem; }
+#rugby .rb-more .btn { background: transparent; cursor: pointer; font-family: var(--sans); }
+#rugby .rb-more .btn:hover { background: var(--brass); color: var(--green-950); }
+#rugby .rb-foot { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid var(--line-soft); display: grid; gap: .45rem; font-size: .8rem; }
+#rugby .rb-foot p { margin: 0; color: rgba(246, 240, 225, .64) !important; }
+#rugby .rb-sources { display: flex; flex-wrap: wrap; gap: .2rem .5rem; }
+#rugby .rb-sources a { color: var(--brass-light); text-decoration: none; border-bottom: 1px solid rgba(228, 199, 127, .4); }
+
+@media (max-width: 960px) {
+  #rugby .rb-top { flex-direction: column; align-items: flex-start; gap: .8rem; }
+  #rugby .rb-sub { text-align: left; }
+  #rugby .rb-row { grid-template-columns: 4rem 1fr; }
+  #rugby .rb-meta { grid-column: 2; justify-content: flex-start; text-align: left; }
+}
+@media (max-width: 700px) {
+  #rugby.rb-wrap { margin-top: 2.4rem; }
+  #rugby .rb { padding: 1.6rem 1.1rem 1.3rem; border-radius: 10px; }
+  #rugby .rb-tabs { gap: .4rem; padding-bottom: .9rem; }
+  #rugby .rb-tabs button { padding: .66rem .9rem; font-size: .74rem; }
+  #rugby .rb-pills { flex-wrap: nowrap; overflow-x: auto; margin: .9rem -.2rem 0; padding: 0 .2rem .3rem; scrollbar-width: none; }
+  #rugby .rb-pills::-webkit-scrollbar { display: none; }
+  #rugby .rb-pill { flex: none; white-space: nowrap; }
+  #rugby .rb-row { grid-template-columns: 3.4rem 1fr; gap: .8rem; padding: .8rem .3rem; }
+  #rugby .rb-time { font-size: 1.02rem; }
+  #rugby .rb-teams { display: flex; flex-direction: column; align-items: stretch; gap: .4rem; }
+  #rugby .rb-mid { display: none; }
+  #rugby .rb-team.is-home { flex-direction: row; text-align: left; }
+  #rugby .rb-team .rb-s { display: block; margin-left: auto; font: 800 1.1rem/1 var(--serif); color: var(--brass-light); padding-left: .6rem; }
+  #rugby .rb-fights { grid-template-columns: 1fr; }
+}

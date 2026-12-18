@@ -1,0 +1,1473 @@
+{
+ "_comment": "Rugby fixtures, rugby results and major boxing nights for the 'Rugby & boxing nights' block in the Live Sports section. Edit this file only; the page (js/rugby-boxing.js) renders it. Rugby kick-offs are stored as UTC (kickoff) and shown in Gdańsk time. Boxing times are optional and shown in Gdańsk time. Past rugby fixtures and past boxing nights hide automatically. Never add a fixture, score or time that has not been checked against an official or reputable source.",
+ "lastUpdated": "2026-12-18",
+ "competitions": {
+  "sixnations": {
+   "en": "Six Nations",
+   "pl": "Six Nations",
+   "full": {
+    "en": "Guinness Six Nations 2027",
+    "pl": "Guinness Six Nations 2027"
+   }
+  },
+  "champions": {
+   "en": "Champions Cup",
+   "pl": "Puchar Europy",
+   "full": {
+    "en": "Investec Champions Cup",
+    "pl": "Investec Champions Cup"
+   }
+  },
+  "prem": {
+   "en": "Premiership",
+   "pl": "Premiership",
+   "full": {
+    "en": "Gallagher PREM",
+    "pl": "Gallagher PREM"
+   }
+  },
+  "urc": {
+   "en": "URC",
+   "pl": "URC",
+   "full": {
+    "en": "United Rugby Championship",
+    "pl": "United Rugby Championship"
+   }
+  },
+  "nations": {
+   "en": "Nations Championship",
+   "pl": "Nations Championship",
+   "full": {
+    "en": "Nations Championship 2026 (autumn internationals)",
+    "pl": "Nations Championship 2026 (jesienne testmecze)"
+   }
+  }
+ },
+ "sources": {
+  "rugbyFixtures": [
+   {
+    "name": "Premiership Rugby fixtures (WherestheMatch)",
+    "url": "https://www.wheresthematch.com/gallagher-premiership-rugby-on-tv/"
+   },
+   {
+    "name": "URC Round 7 (unitedrugby.com)",
+    "url": "https://www.unitedrugby.com/latest/news/urc-match-official-announcement-round-7/"
+   },
+   {
+    "name": "URC fixtures (Sky Sports)",
+    "url": "https://www.skysports.com/rugby-union/competitions/united-rugby-championship/fixtures"
+   },
+   {
+    "name": "Champions Cup (EPCR)",
+    "url": "https://www.epcrugby.com/"
+   },
+   {
+    "name": "Six Nations",
+    "url": "https://www.sixnationsrugby.com/"
+   }
+  ],
+  "rugbyResults": [
+   {
+    "name": "Premiership results (Sky Sports)",
+    "url": "https://www.skysports.com/rugby-union/competitions/gallagher-prem/results"
+   },
+   {
+    "name": "URC results (Sky Sports)",
+    "url": "https://www.skysports.com/rugby-union/competitions/united-rugby-championship/results"
+   },
+   {
+    "name": "Nations Championship (BBC Sport)",
+    "url": "https://www.bbc.co.uk/sport/rugby-union/nations-championship/scores-fixtures"
+   }
+  ],
+  "boxing": [
+   {
+    "name": "Boxing schedule (Fight Scores)",
+    "url": "https://fightscores.co/boxing-schedule"
+   },
+   {
+    "name": "Sky Sports Boxing",
+    "url": "https://www.skysports.com/boxing"
+   },
+   {
+    "name": "BoxingScene",
+    "url": "https://www.boxingscene.com/"
+   }
+  ]
+ },
+ "rugbyFixtures": [
+  {
+   "id": "prem-2026-12-18-newcastle",
+   "comp": "prem",
+   "kickoff": "2026-12-18T19:45:00Z",
+   "home": "Newcastle Red Bulls",
+   "away": "Bath Rugby",
+   "round": {
+    "en": "Round 7",
+    "pl": "Kolejka 7"
+   }
+  },
+  {
+   "id": "prem-2026-12-19-gloucester",
+   "comp": "prem",
+   "kickoff": "2026-12-19T15:00:00Z",
+   "home": "Gloucester Rugby",
+   "away": "Saracens",
+   "round": {
+    "en": "Round 7",
+    "pl": "Kolejka 7"
+   }
+  },
+  {
+   "id": "prem-2026-12-19-leicester",
+   "comp": "prem",
+   "kickoff": "2026-12-19T15:05:00Z",
+   "home": "Leicester Tigers",
+   "away": "Sale Sharks",
+   "round": {
+    "en": "Round 7",
+    "pl": "Kolejka 7"
+   }
+  },
+  {
+   "id": "prem-2026-12-19-northampton",
+   "comp": "prem",
+   "kickoff": "2026-12-19T17:30:00Z",
+   "home": "Northampton Saints",
+   "away": "Exeter Chiefs",
+   "round": {
+    "en": "Round 7",
+    "pl": "Kolejka 7"
+   }
+  },
+  {
+   "id": "prem-2026-12-20-bristol",
+   "comp": "prem",
+   "kickoff": "2026-12-20T15:00:00Z",
+   "home": "Bristol Bears",
+   "away": "Harlequins",
+   "round": {
+    "en": "Round 7",
+    "pl": "Kolejka 7"
+   }
+  },
+  {
+   "id": "prem-2026-12-26-bristol",
+   "comp": "prem",
+   "kickoff": "2026-12-26T15:05:00Z",
+   "home": "Bristol Bears",
+   "away": "Newcastle Red Bulls",
+   "round": {
+    "en": "Round 8 · Christmas",
+    "pl": "Kolejka 8 · święta"
+   }
+  },
+  {
+   "id": "prem-2026-12-26-sale",
+   "comp": "prem",
+   "kickoff": "2026-12-26T17:30:00Z",
+   "home": "Sale Sharks",
+   "away": "Gloucester Rugby",
+   "round": {
+    "en": "Round 8 · Christmas",
+    "pl": "Kolejka 8 · święta"
+   }
+  },
+  {
+   "id": "prem-2026-12-27-exeter",
+   "comp": "prem",
+   "kickoff": "2026-12-27T15:05:00Z",
+   "home": "Exeter Chiefs",
+   "away": "Saracens",
+   "round": {
+    "en": "Round 8 · Christmas",
+    "pl": "Kolejka 8 · święta"
+   }
+  },
+  {
+   "id": "prem-2026-12-27-bath",
+   "comp": "prem",
+   "kickoff": "2026-12-27T17:30:00Z",
+   "home": "Bath Rugby",
+   "away": "Leicester Tigers",
+   "round": {
+    "en": "Round 8 · Christmas",
+    "pl": "Kolejka 8 · święta"
+   }
+  },
+  {
+   "id": "prem-2026-12-28-harlequins",
+   "comp": "prem",
+   "kickoff": "2026-12-28T17:00:00Z",
+   "home": "Harlequins",
+   "away": "Northampton Saints",
+   "round": {
+    "en": "Round 8 · Christmas",
+    "pl": "Kolejka 8 · święta"
+   },
+   "venue": "Allianz Stadium, Twickenham"
+  },
+  {
+   "id": "prem-2027-01-01-gloucester",
+   "comp": "prem",
+   "kickoff": "2027-01-01T19:45:00Z",
+   "home": "Gloucester Rugby",
+   "away": "Bristol Bears",
+   "round": {
+    "en": "Round 9",
+    "pl": "Kolejka 9"
+   }
+  },
+  {
+   "id": "prem-2027-01-02-saracens",
+   "comp": "prem",
+   "kickoff": "2027-01-02T15:05:00Z",
+   "home": "Saracens",
+   "away": "Bath Rugby",
+   "round": {
+    "en": "Round 9",
+    "pl": "Kolejka 9"
+   }
+  },
+  {
+   "id": "prem-2027-01-02-leicester",
+   "comp": "prem",
+   "kickoff": "2027-01-02T17:30:00Z",
+   "home": "Leicester Tigers",
+   "away": "Exeter Chiefs",
+   "round": {
+    "en": "Round 9",
+    "pl": "Kolejka 9"
+   }
+  },
+  {
+   "id": "prem-2027-01-02-newcastle",
+   "comp": "prem",
+   "kickoff": "2027-01-02T17:30:00Z",
+   "home": "Newcastle Red Bulls",
+   "away": "Harlequins",
+   "round": {
+    "en": "Round 9",
+    "pl": "Kolejka 9"
+   }
+  },
+  {
+   "id": "prem-2027-01-03-northampton",
+   "comp": "prem",
+   "kickoff": "2027-01-03T15:00:00Z",
+   "home": "Northampton Saints",
+   "away": "Sale Sharks",
+   "round": {
+    "en": "Round 9",
+    "pl": "Kolejka 9"
+   }
+  },
+  {
+   "id": "urc-2026-12-18-ulster",
+   "comp": "urc",
+   "kickoff": "2026-12-18T19:45:00Z",
+   "home": "Ulster Rugby",
+   "away": "Ospreys",
+   "round": {
+    "en": "Round 7",
+    "pl": "Kolejka 7"
+   },
+   "venue": "Affidea Stadium, Belfast"
+  },
+  {
+   "id": "urc-2026-12-18-munster",
+   "comp": "urc",
+   "kickoff": "2026-12-18T19:45:00Z",
+   "home": "Munster Rugby",
+   "away": "Scarlets",
+   "round": {
+    "en": "Round 7",
+    "pl": "Kolejka 7"
+   },
+   "venue": "Virgin Media Park, Cork"
+  },
+  {
+   "id": "urc-2026-12-19-zebre",
+   "comp": "urc",
+   "kickoff": "2026-12-19T13:30:00Z",
+   "home": "Zebre Parma",
+   "away": "Benetton Rugby",
+   "round": {
+    "en": "Round 7",
+    "pl": "Kolejka 7"
+   },
+   "venue": "Stadio Lanfranchi, Parma"
+  },
+  {
+   "id": "urc-2026-12-19-dhl",
+   "comp": "urc",
+   "kickoff": "2026-12-19T14:00:00Z",
+   "home": "DHL Stormers",
+   "away": "Lions",
+   "round": {
+    "en": "Round 7",
+    "pl": "Kolejka 7"
+   },
+   "venue": "DHL Stadium, Cape Town"
+  },
+  {
+   "id": "urc-2026-12-19-cardiff",
+   "comp": "urc",
+   "kickoff": "2026-12-19T15:00:00Z",
+   "home": "Cardiff Rugby",
+   "away": "Dragons RFC",
+   "round": {
+    "en": "Round 7",
+    "pl": "Kolejka 7"
+   },
+   "venue": "Cardiff Arms Park"
+  },
+  {
+   "id": "urc-2026-12-19-hollywoodbets",
+   "comp": "urc",
+   "kickoff": "2026-12-19T16:30:00Z",
+   "home": "Hollywoodbets Sharks",
+   "away": "Vodacom Bulls",
+   "round": {
+    "en": "Round 7",
+    "pl": "Kolejka 7"
+   },
+   "venue": "Hollywoodbets Kings Park, Durban"
+  },
+  {
+   "id": "urc-2026-12-19-leinster",
+   "comp": "urc",
+   "kickoff": "2026-12-19T17:30:00Z",
+   "home": "Leinster Rugby",
+   "away": "Glasgow Warriors",
+   "round": {
+    "en": "Round 7",
+    "pl": "Kolejka 7"
+   },
+   "venue": "Laya Arena, Dublin"
+  },
+  {
+   "id": "urc-2026-12-19-connacht",
+   "comp": "urc",
+   "kickoff": "2026-12-19T19:45:00Z",
+   "home": "Connacht Rugby",
+   "away": "Edinburgh Rugby",
+   "round": {
+    "en": "Round 7",
+    "pl": "Kolejka 7"
+   },
+   "venue": "Dexcom Stadium, Galway"
+  },
+  {
+   "id": "urc-2026-12-26-dragons",
+   "comp": "urc",
+   "kickoff": "2026-12-26T15:00:00Z",
+   "home": "Dragons RFC",
+   "away": "Cardiff Rugby",
+   "round": {
+    "en": "Round 8",
+    "pl": "Kolejka 8"
+   }
+  },
+  {
+   "id": "urc-2026-12-26-ospreys",
+   "comp": "urc",
+   "kickoff": "2026-12-26T17:30:00Z",
+   "home": "Ospreys",
+   "away": "Scarlets",
+   "round": {
+    "en": "Round 8",
+    "pl": "Kolejka 8"
+   }
+  },
+  {
+   "id": "urc-2026-12-27-benetton",
+   "comp": "urc",
+   "kickoff": "2026-12-27T13:30:00Z",
+   "home": "Benetton Rugby",
+   "away": "Zebre Parma",
+   "round": {
+    "en": "Round 8",
+    "pl": "Kolejka 8"
+   }
+  },
+  {
+   "id": "urc-2026-12-27-edinburgh",
+   "comp": "urc",
+   "kickoff": "2026-12-27T15:00:00Z",
+   "home": "Edinburgh Rugby",
+   "away": "Glasgow Warriors",
+   "round": {
+    "en": "Round 8",
+    "pl": "Kolejka 8"
+   }
+  },
+  {
+   "id": "urc-2026-12-27-ulster",
+   "comp": "urc",
+   "kickoff": "2026-12-27T17:30:00Z",
+   "home": "Ulster Rugby",
+   "away": "Connacht Rugby",
+   "round": {
+    "en": "Round 8",
+    "pl": "Kolejka 8"
+   }
+  },
+  {
+   "id": "urc-2026-12-27-munster",
+   "comp": "urc",
+   "kickoff": "2026-12-27T19:45:00Z",
+   "home": "Munster Rugby",
+   "away": "Leinster Rugby",
+   "round": {
+    "en": "Round 8",
+    "pl": "Kolejka 8"
+   }
+  },
+  {
+   "id": "urc-2027-01-02-scarlets",
+   "comp": "urc",
+   "kickoff": "2027-01-02T15:00:00Z",
+   "home": "Scarlets",
+   "away": "Dragons RFC",
+   "round": {
+    "en": "Round 9",
+    "pl": "Kolejka 9"
+   }
+  },
+  {
+   "id": "urc-2027-01-02-hollywoodbets",
+   "comp": "urc",
+   "kickoff": "2027-01-02T15:00:00Z",
+   "home": "Hollywoodbets Sharks",
+   "away": "Lions",
+   "round": {
+    "en": "Round 9",
+    "pl": "Kolejka 9"
+   }
+  },
+  {
+   "id": "urc-2027-01-02-zebre",
+   "comp": "urc",
+   "kickoff": "2027-01-02T15:00:00Z",
+   "home": "Zebre Parma",
+   "away": "Glasgow Warriors",
+   "round": {
+    "en": "Round 9",
+    "pl": "Kolejka 9"
+   }
+  },
+  {
+   "id": "urc-2027-01-02-connacht",
+   "comp": "urc",
+   "kickoff": "2027-01-02T17:15:00Z",
+   "home": "Connacht Rugby",
+   "away": "Munster Rugby",
+   "round": {
+    "en": "Round 9",
+    "pl": "Kolejka 9"
+   }
+  },
+  {
+   "id": "urc-2027-01-02-cardiff",
+   "comp": "urc",
+   "kickoff": "2027-01-02T17:30:00Z",
+   "home": "Cardiff Rugby",
+   "away": "Ospreys",
+   "round": {
+    "en": "Round 9",
+    "pl": "Kolejka 9"
+   }
+  },
+  {
+   "id": "urc-2027-01-02-edinburgh",
+   "comp": "urc",
+   "kickoff": "2027-01-02T17:30:00Z",
+   "home": "Edinburgh Rugby",
+   "away": "Benetton Rugby",
+   "round": {
+    "en": "Round 9",
+    "pl": "Kolejka 9"
+   }
+  },
+  {
+   "id": "urc-2027-01-02-leinster",
+   "comp": "urc",
+   "kickoff": "2027-01-02T19:45:00Z",
+   "home": "Leinster Rugby",
+   "away": "Ulster Rugby",
+   "round": {
+    "en": "Round 9",
+    "pl": "Kolejka 9"
+   }
+  },
+  {
+   "id": "urc-2027-01-03-dhl",
+   "comp": "urc",
+   "kickoff": "2027-01-03T14:00:00Z",
+   "home": "DHL Stormers",
+   "away": "Vodacom Bulls",
+   "round": {
+    "en": "Round 9",
+    "pl": "Kolejka 9"
+   }
+  },
+  {
+   "id": "champions-2027-01-08-glasgow",
+   "comp": "champions",
+   "kickoff": "2027-01-08T20:00:00Z",
+   "home": "Glasgow Warriors",
+   "away": "Leicester Tigers",
+   "round": {
+    "en": "Round 3",
+    "pl": "Kolejka 3"
+   },
+   "venue": "Scotstoun Stadium"
+  },
+  {
+   "id": "champions-2027-01-09-gloucester",
+   "comp": "champions",
+   "kickoff": "2027-01-09T13:00:00Z",
+   "home": "Gloucester Rugby",
+   "away": "DHL Stormers",
+   "round": {
+    "en": "Round 3",
+    "pl": "Kolejka 3"
+   },
+   "venue": "Kingsholm Stadium"
+  },
+  {
+   "id": "champions-2027-01-09-exeter",
+   "comp": "champions",
+   "kickoff": "2027-01-09T15:15:00Z",
+   "home": "Exeter Chiefs",
+   "away": "Stade Rochelais",
+   "round": {
+    "en": "Round 3",
+    "pl": "Kolejka 3"
+   },
+   "venue": "Sandy Park"
+  },
+  {
+   "id": "champions-2027-01-09-vodacom",
+   "comp": "champions",
+   "kickoff": "2027-01-09T15:15:00Z",
+   "home": "Vodacom Bulls",
+   "away": "Bath Rugby",
+   "round": {
+    "en": "Round 3",
+    "pl": "Kolejka 3"
+   },
+   "venue": "Loftus Versfeld, Pretoria"
+  },
+  {
+   "id": "champions-2027-01-09-leinster",
+   "comp": "champions",
+   "kickoff": "2027-01-09T17:30:00Z",
+   "home": "Leinster Rugby",
+   "away": "Section Paloise",
+   "round": {
+    "en": "Round 3",
+    "pl": "Kolejka 3"
+   },
+   "venue": "Laya Arena, Dublin"
+  },
+  {
+   "id": "champions-2027-01-09-montpellier",
+   "comp": "champions",
+   "kickoff": "2027-01-09T17:30:00Z",
+   "home": "Montpellier Hérault",
+   "away": "Northampton Saints",
+   "round": {
+    "en": "Round 3",
+    "pl": "Kolejka 3"
+   },
+   "venue": "Septeo Stadium"
+  },
+  {
+   "id": "champions-2027-01-09-connacht",
+   "comp": "champions",
+   "kickoff": "2027-01-09T20:00:00Z",
+   "home": "Connacht Rugby",
+   "away": "Stade Toulousain",
+   "round": {
+    "en": "Round 3",
+    "pl": "Kolejka 3"
+   },
+   "venue": "Dexcom Stadium, Galway"
+  },
+  {
+   "id": "champions-2027-01-09-stade",
+   "comp": "champions",
+   "kickoff": "2027-01-09T20:00:00Z",
+   "home": "Stade Français Paris",
+   "away": "Cardiff Rugby",
+   "round": {
+    "en": "Round 3",
+    "pl": "Kolejka 3"
+   },
+   "venue": "Stade Jean Bouin"
+  },
+  {
+   "id": "champions-2027-01-10-racing",
+   "comp": "champions",
+   "kickoff": "2027-01-10T13:00:00Z",
+   "home": "Racing 92",
+   "away": "Bristol Bears",
+   "round": {
+    "en": "Round 3",
+    "pl": "Kolejka 3"
+   },
+   "venue": "Stade Dominique Duvauchelle"
+  },
+  {
+   "id": "champions-2027-01-10-saracens",
+   "comp": "champions",
+   "kickoff": "2027-01-10T15:15:00Z",
+   "home": "Saracens",
+   "away": "Lions",
+   "round": {
+    "en": "Round 3",
+    "pl": "Kolejka 3"
+   },
+   "venue": "StoneX Stadium"
+  },
+  {
+   "id": "champions-2027-01-10-union",
+   "comp": "champions",
+   "kickoff": "2027-01-10T15:15:00Z",
+   "home": "Union Bordeaux Bègles",
+   "away": "Munster Rugby",
+   "round": {
+    "en": "Round 3",
+    "pl": "Kolejka 3"
+   },
+   "venue": "Stade Chaban-Delmas"
+  },
+  {
+   "id": "champions-2027-01-10-sale",
+   "comp": "champions",
+   "kickoff": "2027-01-10T17:30:00Z",
+   "home": "Sale Sharks",
+   "away": "Clermont Auvergne",
+   "round": {
+    "en": "Round 3",
+    "pl": "Kolejka 3"
+   },
+   "venue": "CorpAcq Stadium"
+  },
+  {
+   "id": "sixnations-2027-02-05-ireland",
+   "comp": "sixnations",
+   "kickoff": "2027-02-05T20:10:00Z",
+   "home": "Ireland",
+   "away": "England",
+   "round": {
+    "en": "Round 1",
+    "pl": "Kolejka 1"
+   },
+   "venue": "Aviva Stadium, Dublin"
+  },
+  {
+   "id": "sixnations-2027-02-06-scotland",
+   "comp": "sixnations",
+   "kickoff": "2027-02-06T14:10:00Z",
+   "home": "Scotland",
+   "away": "Italy",
+   "round": {
+    "en": "Round 1",
+    "pl": "Kolejka 1"
+   },
+   "venue": "Scottish Gas Murrayfield, Edinburgh"
+  },
+  {
+   "id": "sixnations-2027-02-06-france",
+   "comp": "sixnations",
+   "kickoff": "2027-02-06T16:40:00Z",
+   "home": "France",
+   "away": "Wales",
+   "round": {
+    "en": "Round 1",
+    "pl": "Kolejka 1"
+   },
+   "venue": "Stade de France, Saint-Denis"
+  },
+  {
+   "id": "sixnations-2027-02-13-italy",
+   "comp": "sixnations",
+   "kickoff": "2027-02-13T14:10:00Z",
+   "home": "Italy",
+   "away": "Ireland",
+   "round": {
+    "en": "Round 2",
+    "pl": "Kolejka 2"
+   },
+   "venue": "Stadio Olimpico, Rome"
+  },
+  {
+   "id": "sixnations-2027-02-13-scotland",
+   "comp": "sixnations",
+   "kickoff": "2027-02-13T16:40:00Z",
+   "home": "Scotland",
+   "away": "Wales",
+   "round": {
+    "en": "Round 2",
+    "pl": "Kolejka 2"
+   },
+   "venue": "Scottish Gas Murrayfield, Edinburgh"
+  },
+  {
+   "id": "sixnations-2027-02-14-england",
+   "comp": "sixnations",
+   "kickoff": "2027-02-14T15:10:00Z",
+   "home": "England",
+   "away": "France",
+   "round": {
+    "en": "Round 2",
+    "pl": "Kolejka 2"
+   },
+   "venue": "Allianz Stadium, Twickenham"
+  },
+  {
+   "id": "sixnations-2027-02-20-wales",
+   "comp": "sixnations",
+   "kickoff": "2027-02-20T14:10:00Z",
+   "home": "Wales",
+   "away": "Ireland",
+   "round": {
+    "en": "Round 3",
+    "pl": "Kolejka 3"
+   },
+   "venue": "Principality Stadium, Cardiff"
+  },
+  {
+   "id": "sixnations-2027-02-20-england",
+   "comp": "sixnations",
+   "kickoff": "2027-02-20T16:40:00Z",
+   "home": "England",
+   "away": "Italy",
+   "round": {
+    "en": "Round 3",
+    "pl": "Kolejka 3"
+   },
+   "venue": "Allianz Stadium, Twickenham"
+  },
+  {
+   "id": "sixnations-2027-02-21-france",
+   "comp": "sixnations",
+   "kickoff": "2027-02-21T15:10:00Z",
+   "home": "France",
+   "away": "Scotland",
+   "round": {
+    "en": "Round 3",
+    "pl": "Kolejka 3"
+   },
+   "venue": "Stade de France, Saint-Denis"
+  },
+  {
+   "id": "sixnations-2027-03-05-scotland",
+   "comp": "sixnations",
+   "kickoff": "2027-03-05T20:10:00Z",
+   "home": "Scotland",
+   "away": "Ireland",
+   "round": {
+    "en": "Round 4",
+    "pl": "Kolejka 4"
+   },
+   "venue": "Scottish Gas Murrayfield, Edinburgh"
+  },
+  {
+   "id": "sixnations-2027-03-06-italy",
+   "comp": "sixnations",
+   "kickoff": "2027-03-06T14:10:00Z",
+   "home": "Italy",
+   "away": "France",
+   "round": {
+    "en": "Round 4",
+    "pl": "Kolejka 4"
+   },
+   "venue": "Stadio Olimpico, Rome"
+  },
+  {
+   "id": "sixnations-2027-03-06-wales",
+   "comp": "sixnations",
+   "kickoff": "2027-03-06T16:40:00Z",
+   "home": "Wales",
+   "away": "England",
+   "round": {
+    "en": "Round 4",
+    "pl": "Kolejka 4"
+   },
+   "venue": "Principality Stadium, Cardiff"
+  },
+  {
+   "id": "sixnations-2027-03-13-italy",
+   "comp": "sixnations",
+   "kickoff": "2027-03-13T14:10:00Z",
+   "home": "Italy",
+   "away": "Wales",
+   "round": {
+    "en": "Round 5 · Super Saturday",
+    "pl": "Kolejka 5 · Super Saturday"
+   },
+   "venue": "Stadio Olimpico, Rome"
+  },
+  {
+   "id": "sixnations-2027-03-13-england",
+   "comp": "sixnations",
+   "kickoff": "2027-03-13T16:40:00Z",
+   "home": "England",
+   "away": "Scotland",
+   "round": {
+    "en": "Round 5 · Super Saturday",
+    "pl": "Kolejka 5 · Super Saturday"
+   },
+   "venue": "Allianz Stadium, Twickenham"
+  },
+  {
+   "id": "sixnations-2027-03-13-ireland",
+   "comp": "sixnations",
+   "kickoff": "2027-03-13T20:10:00Z",
+   "home": "Ireland",
+   "away": "France",
+   "round": {
+    "en": "Round 5 · Super Saturday",
+    "pl": "Kolejka 5 · Super Saturday"
+   },
+   "venue": "Aviva Stadium, Dublin"
+  }
+ ],
+ "rugbyResults": [
+  {
+   "comp": "champions",
+   "date": "2026-12-11",
+   "home": "Stade Français Paris",
+   "hs": 31,
+   "away": "Northampton Saints",
+   "as": 38,
+   "round": {
+    "en": "Round 2",
+    "pl": "Kolejka 2"
+   },
+   "venue": "Stade Jean-Bouin"
+  },
+  {
+   "comp": "champions",
+   "date": "2026-12-11",
+   "home": "Glasgow Warriors",
+   "hs": 43,
+   "away": "Section Paloise",
+   "as": 12,
+   "round": {
+    "en": "Round 2",
+    "pl": "Kolejka 2"
+   },
+   "venue": "Scotstoun Stadium"
+  },
+  {
+   "comp": "champions",
+   "date": "2026-12-12",
+   "home": "Lions",
+   "hs": 7,
+   "away": "Stade Toulousain",
+   "as": 28,
+   "round": {
+    "en": "Round 2",
+    "pl": "Kolejka 2"
+   },
+   "venue": "10bet Ellis Park"
+  },
+  {
+   "comp": "champions",
+   "date": "2026-12-12",
+   "home": "Leicester Tigers",
+   "hs": 28,
+   "away": "Clermont Auvergne",
+   "as": 14,
+   "round": {
+    "en": "Round 2",
+    "pl": "Kolejka 2"
+   },
+   "venue": "Mattioli Woods Welford Road"
+  },
+  {
+   "comp": "champions",
+   "date": "2026-12-12",
+   "home": "Montpellier Hérault",
+   "hs": 26,
+   "away": "Vodacom Bulls",
+   "as": 29,
+   "round": {
+    "en": "Round 2",
+    "pl": "Kolejka 2"
+   },
+   "venue": "Septeo Stadium"
+  },
+  {
+   "comp": "champions",
+   "date": "2026-12-12",
+   "home": "Leinster Rugby",
+   "hs": 31,
+   "away": "Sale Sharks",
+   "as": 34,
+   "round": {
+    "en": "Round 2",
+    "pl": "Kolejka 2"
+   },
+   "venue": "Laya Arena, Dublin"
+  },
+  {
+   "comp": "champions",
+   "date": "2026-12-12",
+   "home": "Saracens",
+   "hs": 26,
+   "away": "Stade Rochelais",
+   "as": 29,
+   "round": {
+    "en": "Round 2",
+    "pl": "Kolejka 2"
+   },
+   "venue": "StoneX Stadium"
+  },
+  {
+   "comp": "champions",
+   "date": "2026-12-12",
+   "home": "Bristol Bears",
+   "hs": 14,
+   "away": "Munster Rugby",
+   "as": 15,
+   "round": {
+    "en": "Round 2",
+    "pl": "Kolejka 2"
+   },
+   "venue": "Ashton Gate"
+  },
+  {
+   "comp": "champions",
+   "date": "2026-12-12",
+   "home": "Cardiff Rugby",
+   "hs": 35,
+   "away": "Bath Rugby",
+   "as": 40,
+   "round": {
+    "en": "Round 2",
+    "pl": "Kolejka 2"
+   },
+   "venue": "Cardiff Arms Park"
+  },
+  {
+   "comp": "champions",
+   "date": "2026-12-13",
+   "home": "Exeter Chiefs",
+   "hs": 19,
+   "away": "Connacht Rugby",
+   "as": 28,
+   "round": {
+    "en": "Round 2",
+    "pl": "Kolejka 2"
+   },
+   "venue": "Sandy Park"
+  },
+  {
+   "comp": "champions",
+   "date": "2026-12-13",
+   "home": "Union Bordeaux Bègles",
+   "hs": 31,
+   "away": "DHL Stormers",
+   "as": 17,
+   "round": {
+    "en": "Round 2",
+    "pl": "Kolejka 2"
+   },
+   "venue": "Stade Chaban-Delmas"
+  },
+  {
+   "comp": "champions",
+   "date": "2026-12-13",
+   "home": "Racing 92",
+   "hs": 52,
+   "away": "Gloucester Rugby",
+   "as": 24,
+   "round": {
+    "en": "Round 2",
+    "pl": "Kolejka 2"
+   }
+  },
+  {
+   "comp": "prem",
+   "date": "2026-12-04",
+   "home": "Bath Rugby",
+   "hs": 26,
+   "away": "Bristol Bears",
+   "as": 38,
+   "round": {
+    "en": "Round 6",
+    "pl": "Kolejka 6"
+   }
+  },
+  {
+   "comp": "prem",
+   "date": "2026-12-05",
+   "home": "Gloucester Rugby",
+   "hs": 53,
+   "away": "Newcastle Red Bulls",
+   "as": 21,
+   "round": {
+    "en": "Round 6",
+    "pl": "Kolejka 6"
+   }
+  },
+  {
+   "comp": "prem",
+   "date": "2026-12-05",
+   "home": "Harlequins",
+   "hs": 28,
+   "away": "Leicester Tigers",
+   "as": 32,
+   "round": {
+    "en": "Round 6",
+    "pl": "Kolejka 6"
+   }
+  },
+  {
+   "comp": "prem",
+   "date": "2026-12-05",
+   "home": "Saracens",
+   "hs": 31,
+   "away": "Northampton Saints",
+   "as": 28,
+   "round": {
+    "en": "Round 6",
+    "pl": "Kolejka 6"
+   }
+  },
+  {
+   "comp": "prem",
+   "date": "2026-12-06",
+   "home": "Sale Sharks",
+   "hs": 31,
+   "away": "Exeter Chiefs",
+   "as": 31,
+   "round": {
+    "en": "Round 6",
+    "pl": "Kolejka 6"
+   }
+  },
+  {
+   "comp": "urc",
+   "date": "2026-12-04",
+   "home": "Edinburgh Rugby",
+   "hs": 26,
+   "away": "Dragons RFC",
+   "as": 21,
+   "round": {
+    "en": "Round 6",
+    "pl": "Kolejka 6"
+   }
+  },
+  {
+   "comp": "urc",
+   "date": "2026-12-04",
+   "home": "Ospreys",
+   "hs": 7,
+   "away": "Leinster Rugby",
+   "as": 45,
+   "round": {
+    "en": "Round 6",
+    "pl": "Kolejka 6"
+   }
+  },
+  {
+   "comp": "urc",
+   "date": "2026-12-05",
+   "home": "Lions",
+   "hs": 39,
+   "away": "Vodacom Bulls",
+   "as": 30,
+   "round": {
+    "en": "Round 6",
+    "pl": "Kolejka 6"
+   }
+  },
+  {
+   "comp": "urc",
+   "date": "2026-12-05",
+   "home": "Cardiff Rugby",
+   "hs": 21,
+   "away": "Ulster Rugby",
+   "as": 31,
+   "round": {
+    "en": "Round 6",
+    "pl": "Kolejka 6"
+   }
+  },
+  {
+   "comp": "urc",
+   "date": "2026-12-05",
+   "home": "Hollywoodbets Sharks",
+   "hs": 38,
+   "away": "DHL Stormers",
+   "as": 24,
+   "round": {
+    "en": "Round 6",
+    "pl": "Kolejka 6"
+   }
+  },
+  {
+   "comp": "urc",
+   "date": "2026-12-05",
+   "home": "Scarlets",
+   "hs": 24,
+   "away": "Connacht Rugby",
+   "as": 34,
+   "round": {
+    "en": "Round 6",
+    "pl": "Kolejka 6"
+   }
+  },
+  {
+   "comp": "urc",
+   "date": "2026-12-05",
+   "home": "Glasgow Warriors",
+   "hs": 10,
+   "away": "Benetton Rugby",
+   "as": 10,
+   "round": {
+    "en": "Round 6",
+    "pl": "Kolejka 6"
+   }
+  },
+  {
+   "comp": "urc",
+   "date": "2026-12-05",
+   "home": "Zebre Parma",
+   "hs": 5,
+   "away": "Munster Rugby",
+   "as": 26,
+   "round": {
+    "en": "Round 6",
+    "pl": "Kolejka 6"
+   }
+  },
+  {
+   "comp": "nations",
+   "date": "2026-11-27",
+   "home": "Italy",
+   "hs": 23,
+   "away": "Fiji",
+   "as": 21,
+   "round": {
+    "en": "11th/12th place play-off",
+    "pl": "Mecz o 11. miejsce"
+   }
+  },
+  {
+   "comp": "nations",
+   "date": "2026-11-27",
+   "home": "Ireland",
+   "hs": 38,
+   "away": "Australia",
+   "as": 14,
+   "round": {
+    "en": "5th/6th place play-off",
+    "pl": "Mecz o 5. miejsce"
+   }
+  },
+  {
+   "comp": "nations",
+   "date": "2026-11-28",
+   "home": "Wales",
+   "hs": 40,
+   "away": "Japan",
+   "as": 10,
+   "round": {
+    "en": "9th/10th place play-off",
+    "pl": "Mecz o 9. miejsce"
+   }
+  },
+  {
+   "comp": "nations",
+   "date": "2026-11-28",
+   "home": "England",
+   "hs": 8,
+   "away": "New Zealand",
+   "as": 26,
+   "round": {
+    "en": "Third-place play-off",
+    "pl": "Mecz o 3. miejsce"
+   }
+  },
+  {
+   "comp": "nations",
+   "date": "2026-11-29",
+   "home": "Scotland",
+   "hs": 26,
+   "away": "Argentina",
+   "as": 34,
+   "round": {
+    "en": "7th/8th place play-off",
+    "pl": "Mecz o 7. miejsce"
+   }
+  },
+  {
+   "comp": "nations",
+   "date": "2026-11-29",
+   "home": "France",
+   "hs": 40,
+   "away": "South Africa",
+   "as": 34,
+   "round": {
+    "en": "Final",
+    "pl": "Finał"
+   }
+  },
+  {
+   "comp": "nations",
+   "date": "2026-11-21",
+   "home": "England",
+   "hs": 37,
+   "away": "New Zealand",
+   "as": 12,
+   "round": {
+    "en": "Round 6",
+    "pl": "Kolejka 6"
+   }
+  },
+  {
+   "comp": "nations",
+   "date": "2026-11-21",
+   "home": "Scotland",
+   "hs": 67,
+   "away": "Japan",
+   "as": 5,
+   "round": {
+    "en": "Round 6",
+    "pl": "Kolejka 6"
+   }
+  },
+  {
+   "comp": "nations",
+   "date": "2026-11-21",
+   "home": "Ireland",
+   "hs": 20,
+   "away": "South Africa",
+   "as": 17,
+   "round": {
+    "en": "Round 6",
+    "pl": "Kolejka 6"
+   }
+  },
+  {
+   "comp": "nations",
+   "date": "2026-11-21",
+   "home": "Italy",
+   "hs": 16,
+   "away": "Fiji",
+   "as": 21,
+   "round": {
+    "en": "Round 6",
+    "pl": "Kolejka 6"
+   }
+  },
+  {
+   "comp": "nations",
+   "date": "2026-11-21",
+   "home": "France",
+   "hs": 45,
+   "away": "Argentina",
+   "as": 17,
+   "round": {
+    "en": "Round 6",
+    "pl": "Kolejka 6"
+   }
+  },
+  {
+   "comp": "nations",
+   "date": "2026-11-21",
+   "home": "Wales",
+   "hs": 26,
+   "away": "Australia",
+   "as": 29,
+   "round": {
+    "en": "Round 6",
+    "pl": "Kolejka 6"
+   }
+  }
+ ],
+ "boxingNights": [
+  {
+   "date": "2026-12-19",
+   "a": "Anthony Cacace",
+   "b": "Nick Ball",
+   "title": {
+    "en": "WBA super featherweight title",
+    "pl": "Pas WBA super w wadze junior lekkiej"
+   },
+   "venue": "The O2",
+   "city": {
+    "en": "Belfast, Northern Ireland",
+    "pl": "Belfast, Irlandia Północna"
+   },
+   "tag": {
+    "en": "Super featherweight",
+    "pl": "Junior lekka"
+   },
+   "mainEvent": {
+    "ts": "2026-12-19T22:00:00Z",
+    "approx": true
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "a": "Devin Haney",
+   "b": "Liam Paro",
+   "title": {
+    "en": "WBO & IBF welterweight titles",
+    "pl": "Pasy WBO i IBF w wadze półśredniej"
+   },
+   "venue": "Chase Center",
+   "city": {
+    "en": "San Francisco, USA",
+    "pl": "San Francisco, USA"
+   },
+   "tag": {
+    "en": "Welterweight",
+    "pl": "Półśrednia"
+   },
+   "start": {
+    "ts": "2026-12-20T01:00:00Z",
+    "label": {
+     "en": "Pay-per-view starts",
+     "pl": "Początek transmisji PPV"
+    }
+   },
+   "mainEvent": {
+    "ts": "2026-12-20T04:00:00Z",
+    "approx": true
+   },
+   "note": {
+    "en": "Overnight into Sunday, UK & Polish time",
+    "pl": "W nocy z soboty na niedzielę czasu polskiego"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "a": "Jarrell Miller",
+   "b": "Tony Yoka",
+   "title": {
+    "en": "Heavyweight · The Showdown II",
+    "pl": "Waga ciężka · The Showdown II"
+   },
+   "venue": "The Grand Arena",
+   "city": {
+    "en": "Accra, Ghana",
+    "pl": "Akra, Ghana"
+   },
+   "tag": {
+    "en": "Heavyweight",
+    "pl": "Waga ciężka"
+   },
+   "mainEvent": {
+    "ts": "2026-12-20T22:00:00Z",
+    "approx": true
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "a": "Jake Paul",
+   "b": "Cédric Doumbé",
+   "title": {
+    "en": "Cruiserweight · plus Cameron vs Mayer 2",
+    "pl": "Waga junior ciężka · oraz Cameron vs Mayer 2"
+   },
+   "venue": "Coca-Cola Arena",
+   "city": {
+    "en": "Dubai, UAE",
+    "pl": "Dubaj, ZEA"
+   },
+   "tag": {
+    "en": "Christmas Eve",
+    "pl": "Wigilia"
+   },
+   "start": {
+    "ts": "2026-12-24T19:00:00Z",
+    "label": {
+     "en": "Main card starts",
+     "pl": "Początek gali głównej"
+    }
+   }
+  },
+  {
+   "date": "2027-01-30",
+   "a": "Daniel Dubois",
+   "b": "Joseph Parker",
+   "title": {
+    "en": "WBO heavyweight title",
+    "pl": "Pas WBO w wadze ciężkiej"
+   },
+   "venue": "Co-op Live",
+   "city": {
+    "en": "Manchester, England",
+    "pl": "Manchester, Anglia"
+   },
+   "tag": {
+    "en": "Heavyweight",
+    "pl": "Waga ciężka"
+   }
+  },
+  {
+   "date": "2027-02-06",
+   "a": "Moses Itauma",
+   "b": "Arslanbek Makhmudov",
+   "title": {
+    "en": "Heavyweight",
+    "pl": "Waga ciężka"
+   },
+   "venue": "The O2",
+   "city": {
+    "en": "London, England",
+    "pl": "Londyn, Anglia"
+   },
+   "tag": {
+    "en": "Heavyweight",
+    "pl": "Waga ciężka"
+   }
+  },
+  {
+   "date": "2027-02-06",
+   "a": "Ryan Garcia",
+   "b": "Teofimo Lopez",
+   "title": {
+    "en": "WBC welterweight title",
+    "pl": "Pas WBC w wadze półśredniej"
+   },
+   "venue": "MGM Grand Garden Arena",
+   "city": {
+    "en": "Las Vegas, USA",
+    "pl": "Las Vegas, USA"
+   },
+   "tag": {
+    "en": "Welterweight",
+    "pl": "Półśrednia"
+   }
+  },
+  {
+   "date": "2027-02-27",
+   "a": "Jaron Ennis",
+   "b": "Josh Kelly",
+   "title": {
+    "en": "WBA, WBO & IBF super welterweight titles",
+    "pl": "Pasy WBA, WBO i IBF w wadze junior średniej"
+   },
+   "venue": "State Farm Arena",
+   "city": {
+    "en": "Atlanta, USA",
+    "pl": "Atlanta, USA"
+   },
+   "tag": {
+    "en": "Super welterweight",
+    "pl": "Junior średnia"
+   }
+  }
+ ]
+}
