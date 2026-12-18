@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Grass British Pub · Digital Stamp Card (Demo)</title>
+  <meta name="description" content="Interactive digital wallet stamp card with bar receipt scanning for Grass British Pub, ul. Szeroka 121/122, Gdańsk. Demo preview.">
+  <meta name="theme-color" content="#0b1f14">
+  <link rel="icon" href="../assets/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="loyalty.css?v=20261218a">
+  <script>
+    try {
+      const p = new URLSearchParams(location.search).get('lang');
+      if (p === 'pl' || p === 'en') {
+        localStorage.setItem('grass-lang', p);
+        document.documentElement.lang = p;
+      } else if (localStorage.getItem('grass-lang') === 'pl') {
+        document.documentElement.lang = 'pl';
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <!-- iOS-style Lock Screen Push Preview -->
+  <div class="push-toast" id="push-toast" role="status" aria-live="polite" hidden>
+    <div class="push-toast-inner">
+      <img class="push-icon" src="../assets/favicon-64.png" width="38" height="38" alt="">
+      <div class="push-copy">
+        <div class="push-meta">
+          <strong>Grass British Pub</strong>
+          <span data-i18n="push_now">now</span>
+        </div>
+        <p id="push-body"></p>
+      </div>
+      <button type="button" class="push-close" id="push-close" aria-label="Dismiss notification">&times;</button>
+    </div>
+  </div>
+
+  <!-- Top App Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="../" aria-label="Back to Grass British Pub website">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5.4a1 1 0 0 1 0 1.4L10.2 12l5.2 5.2a1 1 0 1 1-1.4 1.4l-5.9-5.9a1 1 0 0 1 0-1.4l5.9-5.9a1 1 0 0 1 1.4 0z"/></svg>
+        <span data-i18n="back_site">Grass Site</span>
+      </a>
+
+      <div class="topbar-right">
+        <span class="demo-pill" data-i18n="demo_badge">DEMO PREVIEW</span>
+        <div class="lang-switch" role="group" aria-label="Language / Język">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="pl" aria-pressed="false">PL</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="layout">
+
+      <!-- LEFT COLUMN: WALLET PASS & PRIMARY SCAN CTA -->
+      <section class="pass-column" aria-labelledby="pass-heading">
+        <div class="pass-intro">
+          <p class="eyebrow" data-i18n="eyebrow">WALLET LOYALTY · RECEIPT SCAN</p>
+          <h1 id="pass-heading" data-i18n="hero_title">Grass Regulars' Pass</h1>
+          <p class="pass-sub" data-i18n="hero_sub">Scan your bar receipt at the table. Stamps add up automatically — no app download, no till slowdown.</p>
+        </div>
+
+        <!-- APPLE / GOOGLE WALLET CARD -->
+        <article class="wallet-card" id="wallet-card" aria-label="Grass British Pub Digital Stamp Pass">
+          <div class="wallet-notch wallet-notch-left" aria-hidden="true"></div>
+          <div class="wallet-notch wallet-notch-right" aria-hidden="true"></div>
+
+          <!-- Card Header -->
+          <div class="card-head">
+            <div class="card-brand">
+              <img class="card-logo" src="../assets/img/grass-logo.png" width="652" height="310" alt="Grass British Pub – always happy hour">
+              <div class="card-venue">
+                <span class="card-venue-name">British Sports Pub</span>
+                <span class="card-venue-addr">ul. Szeroka 121/122 · Gdańsk</span>
+              </div>
+            </div>
+            <span class="card-demo-tag">DEMO</span>
+          </div>
+
+          <!-- Hero Photo Strip -->
+          <div class="card-hero">
+            <img src="../assets/img/pints-brass-table.webp" width="1000" height="667" alt="Two freshly poured pints on a brass table at Grass British Pub">
+            <div class="card-hero-overlay">
+              <span class="card-hero-label" data-i18n="card_strip_label">Regulars' Stamp Card</span>
+              <span class="card-hero-count" id="card-count-badge">3 / 10</span>
+            </div>
+          </div>
+
+          <!-- Reward Unlocked Banner (shown at 10/10) -->
+          <div class="reward-banner" id="reward-banner" hidden>
+            <div class="reward-banner-top">
+              <span class="reward-spark" aria-hidden="true">★</span>
+              <div>
+                <h2 class="reward-title" data-i18n="reward_unlocked_title">Sample Reward Unlocked!</h2>
+                <p class="reward-desc" data-i18n="reward_unlocked_desc">Show this one-time code to the bartender to redeem your sample free house pint.</p>
+              </div>
+            </div>
+            <div class="reward-code-box">
+              <span class="reward-code-label" data-i18n="one_time_code">ONE-TIME BAR CODE</span>
+              <strong class="reward-code" id="reward-code">GRS-4K8P</strong>
+            </div>
+            <button type="button" class="btn-redeem" id="btn-redeem" data-i18n="btn_redeemed">
+              Bartender Redeemed · Start New Card
+            </button>
+          </div>
+
+          <!-- 10-Stamp Pint Grid -->
+          <div class="stamp-section">
+            <div class="stamp-grid" id="stamp-grid" role="list" aria-label="10 stamp slots"></div>
+
+            <div class="progress-block">
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="progress-fill" style="width: 30%"></div>
+              </div>
+              <div class="progress-copy">
+                <strong id="progress-headline">7 stamps to your sample reward</strong>
+                <span class="sample-note" data-i18n="sample_reward_note">Sample reward: Free house pint on stamp 10 — reward set by pub</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Footer Metadata -->
+          <div class="card-meta">
+            <div class="meta-cell">
+              <span class="meta-label" data-i18n="meta_member">MEMBER PASS</span>
+              <strong class="meta-val">GRS-2841</strong>
+            </div>
+            <div class="meta-cell meta-cell-right">
+              <span class="meta-label" data-i18n="meta_nip">VENUE CHECK</span>
+              <strong class="meta-val">DEMO NIP 000-000-00-00</strong>
+            </div>
+          </div>
+
+          <div class="card-wallet-bar">
+            <span class="wallet-badges">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6zm3-1a1 1 0 0 0-1 1v2h12V6a1 1 0 0 0-1-1H7zm11 5H6v8a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-8z"/></svg>
+              <span data-i18n="wallet_ready">Apple Wallet &amp; Google Wallet ready</span>
+            </span>
+            <button type="button" class="btn-reset-link" id="btn-reset-demo" data-i18n="reset_demo">Reset Demo</button>
+          </div>
+        </article>
+
+        <!-- Primary Action Buttons -->
+        <div class="primary-actions">
+          <button type="button" class="btn-scan-primary" id="btn-open-scanner">
+            <svg class="ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2a1 1 0 1 0 0-2H5a3 3 0 0 0-3 3v2a1 1 0 1 0 2 0zm15-5h-2a1 1 0 1 0 0 2h2a1 1 0 0 1 1 1v2a1 1 0 1 0 2 0V5a3 3 0 0 0-3-3zM5 20a1 1 0 0 1-1-1v-2a1 1 0 1 0-2 0v2a3 3 0 0 0 3 3h2a1 1 0 1 0 0-2H5zm16-3a1 1 0 1 0-2 0v2a1 1 0 0 1-1 1h-2a1 1 0 1 0 0 2h2a3 3 0 0 0 3-3v-2zM7 11h10a1 1 0 1 0 0-2H7a1 1 0 1 0 0 2zm0 4h6a1 1 0 1 0 0-2H7a1 1 0 1 0 0 2z"/></svg>
+            <span data-i18n="cta_scan">Scan Bar Receipt</span>
+          </button>
+
+          <button type="button" class="btn-secondary-bar" id="btn-preview-push">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm6-6v-5a6 6 0 1 0-12 0v5l-2 2v1h16v-1l-2-2z"/></svg>
+            <span data-i18n="cta_push">Preview Matchday / Walk-By Alert</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: HISTORY, GROWTH HOOKS, EXPLAINER -->
+      <section class="details-column" aria-label="Receipt history and pub growth tools">
+
+        <!-- RECEIPT HISTORY LOG -->
+        <div class="panel" id="history-panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" data-i18n="history_title">Scanned Receipts</h2>
+              <p class="panel-sub" data-i18n="history_sub">Each fiscal receipt number can only be claimed once.</p>
+            </div>
+            <span class="panel-count" id="history-count">3</span>
+          </div>
+          <ul class="history-list" id="history-list"></ul>
+        </div>
+
+        <!-- GROWTH HOOKS GRID -->
+        <div class="hooks-grid">
+          <!-- Invite a Mate -->
+          <div class="panel hook-card">
+            <div class="hook-head">
+              <span class="hook-ico" aria-hidden="true">🍻</span>
+              <div>
+                <h2 class="panel-title" data-i18n="invite_title">Invite a Mate</h2>
+                <p class="panel-sub" data-i18n="invite_sub">Share your pass code. When a mate scans their first Grass receipt, you both earn +1 bonus stamp (demo).</p>
+              </div>
+            </div>
+            <div class="referral-row">
+              <code class="referral-code" id="referral-code">GRASS-MATE</code>
+              <button type="button" class="btn-chip" id="btn-copy-code" data-i18n="btn_copy">Copy</button>
+            </div>
+            <button type="button" class="btn-outline-dark" id="btn-sim-referral" data-i18n="btn_sim_ref">
+              Simulate Mate's First Scan (+1 Stamp)
+            </button>
+          </div>
+
+          <!-- Compliant Google Review Link -->
+          <div class="panel hook-card">
+            <div class="hook-head">
+              <span class="hook-ico" aria-hidden="true">★</span>
+              <div>
+                <h2 class="panel-title" data-i18n="review_title">Enjoyed Your Pint?</h2>
+                <p class="panel-sub" data-i18n="review_sub">Leave an honest review for Grass British Pub on Google Maps. Direct link — never gated or incentivised.</p>
+              </div>
+            </div>
+            <a class="btn-outline-dark btn-link-block" href="https://www.google.com/maps/search/?api=1&amp;query=Grass+British+Pub+ul.+Szeroka+121%2F122+Gda%C5%84sk" target="_blank" rel="noopener">
+              <span data-i18n="btn_google_review">Rate us on Google</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- HOW IT WORKS AT A BUSY BAR -->
+        <div class="panel explainer-panel">
+          <p class="eyebrow eyebrow-sm" data-i18n="how_eyebrow">BUILT FOR MATCHDAYS</p>
+          <h2 class="panel-title" data-i18n="how_title">How It Works at a Busy Bar</h2>
+          <ol class="steps-list">
+            <li>
+              <span class="step-num">1</span>
+              <div>
+                <strong data-i18n="step1_title">Zero till slowdown</strong>
+                <p data-i18n="step1_body">Staff hand out the normal fiscal receipt (paragon) as usual. No POS integration and no scanning queues at the taps.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>
+                <strong data-i18n="step2_title">Guest scans at the table</strong>
+                <p data-i18n="step2_body">Guests open their Grass Wallet pass and snap the receipt photo in 3 seconds. Stamps pop onto the card automatically.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>
+                <strong data-i18n="step3_title">Anti-fraud by default</strong>
+                <p data-i18n="step3_body">Production OCR checks Venue NIP, unique receipt number, date/time window, and minimum spend — duplicate receipts and other bars are auto-blocked.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Footer Info -->
+        <footer class="mini-footer">
+          <p><strong>Grass British Pub</strong> · ul. Szeroka 121/122, 80-835 Gdańsk · <a href="tel:+48583221014">+48 58 322 10 14</a></p>
+          <p class="disclaimer" data-i18n="footer_disclaimer">Interactive loyalty demo. Sample receipts, DEMO NIP 000-000-00-00, and sample reward terms are placeholders for preview purposes.</p>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <!-- RECEIPT SCANNER SHEET / MODAL -->
+  <div class="modal-backdrop" id="scanner-modal" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="scanner-title">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow eyebrow-sm" data-i18n="scanner_eyebrow">PARAGON FISKALNY CHECK</p>
+          <h2 id="scanner-title" data-i18n="scanner_title">Scan Bar Receipt</h2>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-scanner" aria-label="Close scanner">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Live Scan Preview / Result Stage -->
+        <div class="scan-stage" id="scan-stage" hidden>
+          <div class="scan-viewfinder" id="scan-viewfinder">
+            <img id="scan-preview-img" alt="Receipt preview" hidden>
+            <div class="thermal-preview" id="thermal-preview" hidden>
+              <div class="thermal-head" id="thermal-venue">GRASS BRITISH PUB</div>
+              <div class="thermal-nip" id="thermal-nip">DEMO NIP 000-000-00-00</div>
+              <div class="thermal-sep">------------------------</div>
+              <div class="thermal-line"><span id="thermal-items">2x Draught (Sample)</span></div>
+              <div class="thermal-line"><span id="thermal-id">PARAGON #04821</span><span id="thermal-time">Today 20:14</span></div>
+              <div class="thermal-sep">------------------------</div>
+              <div class="thermal-foot">PARAGON FISKALNY · DEMO</div>
+            </div>
+            <div class="scan-corners" aria-hidden="true"></div>
+            <div class="scan-laser" id="scan-laser" aria-hidden="true"></div>
+          </div>
+
+          <div class="scan-status" id="scan-status">
+            <span class="status-dot"></span>
+            <span id="scan-status-text">Reading receipt...</span>
+          </div>
+        </div>
+
+        <!-- Result Banner (Success or Anti-Fraud Block) -->
+        <div class="scan-result" id="scan-result" hidden>
+          <div class="result-icon" id="result-icon" aria-hidden="true"></div>
+          <div class="result-copy">
+            <strong id="result-title"></strong>
+            <p id="result-desc"></p>
+          </div>
+        </div>
+
+        <!-- Section 1: Real Phone Camera / Photo Upload -->
+        <div class="scanner-block">
+          <div class="block-label-row">
+            <span class="block-label" data-i18n="camera_label">1. Snap a Real Receipt Photo</span>
+            <span class="block-hint" data-i18n="camera_hint">Uses phone camera</span>
+          </div>
+
+          <label class="camera-dropzone" for="receipt-file-input">
+            <input type="file" id="receipt-file-input" accept="image/*" capture="environment">
+            <svg class="ico-cam" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+            <strong data-i18n="camera_cta">Take Receipt Photo or Upload</strong>
+            <span data-i18n="camera_sub">Snap any bar receipt to preview the scan animation</span>
+          </label>
+
+          <div class="manual-row">
+            <label class="manual-field">
+              <span data-i18n="manual_id_label">Optional Receipt No.</span>
+              <input type="text" id="manual-receipt-id" placeholder="#05120" maxlength="16" autocomplete="off">
+            </label>
+            <label class="manual-field manual-field-sm">
+              <span data-i18n="manual_stamps_label">Stamps</span>
+              <select id="manual-stamps">
+                <option value="1">+1</option>
+                <option value="2">+2</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Section 2: 1-Tap Demo Receipt Simulator -->
+        <div class="scanner-block">
+          <div class="block-label-row">
+            <span class="block-label" data-i18n="sim_label">2. 1-Tap Demo Receipt Simulator</span>
+            <span class="block-hint" data-i18n="sim_hint">Test valid &amp; fraud cases</span>
+          </div>
+
+          <div class="sim-grid">
+            <button type="button" class="sim-btn sim-valid" data-sim="valid1" id="sim-btn-valid1">
+              <div class="sim-top">
+                <strong>PARAGON #04821</strong>
+                <span class="sim-badge sim-badge-green" id="sim-badge-valid1">+1 stamp</span>
+              </div>
+              <span class="sim-meta" data-i18n="sim_valid1_meta">2x Draught · Today 20:14 · Grass Demo NIP</span>
+            </button>
+
+            <button type="button" class="sim-btn sim-valid" data-sim="valid2" id="sim-btn-valid2">
+              <div class="sim-top">
+                <strong>PARAGON #04903</strong>
+                <span class="sim-badge sim-badge-green" id="sim-badge-valid2">+2 stamps</span>
+              </div>
+              <span class="sim-meta" data-i18n="sim_valid2_meta">Matchday Round · Today 21:05 · Grass Demo NIP</span>
+            </button>
+
+            <button type="button" class="sim-btn sim-fraud" data-sim="duplicate" id="sim-btn-dup">
+              <div class="sim-top">
+                <strong id="sim-dup-title">Try Duplicate Scan (#04821)</strong>
+                <span class="sim-badge sim-badge-red" data-i18n="sim_badge_block">Anti-Fraud</span>
+              </div>
+              <span class="sim-meta" data-i18n="sim_dup_meta">Re-scans an already claimed receipt number</span>
+            </button>
+
+            <button type="button" class="sim-btn sim-fraud" data-sim="wrongVenue">
+              <div class="sim-top">
+                <strong>PARAGON #99104 · Other Bar</strong>
+                <span class="sim-badge sim-badge-red" data-i18n="sim_badge_nip">Wrong NIP</span>
+              </div>
+              <span class="sim-meta" data-i18n="sim_wrong_meta">NIP 999-999-99-99 does not match Grass</span>
+            </button>
+          </div>
+
+          <div class="sim-extra-row">
+            <button type="button" class="btn-fill-reward" id="btn-fill-reward" data-i18n="sim_fill_10">
+              Fast-forward to 10/10 (Test Reward Code)
+            </button>
+          </div>
+        </div>
+
+        <!-- Production Verification Explainer -->
+        <div class="ocr-note">
+          <strong data-i18n="ocr_title">How production paragon fiskalny check works:</strong>
+          <span data-i18n="ocr_body">Verifies Venue NIP + Unique Receipt No. + Date/Time + Minimum Spend (set by pub). Every claimed receipt ID is locked in the ledger.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="loyalty.js?v=20261218a" defer></script>
+</body>
+</html>
