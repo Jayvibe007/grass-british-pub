@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Seasons at Grass – live Gdańsk weather, seasonal welcome, countdown & UK calendar
+   (js/seasonal.js, data/holidays.json)
+   ========================================================================== */
+.seasons { position: relative; background: var(--green-900); color: var(--cream); padding: clamp(3rem, 6vw, 5rem) 0; border-bottom: 1px solid var(--line-soft); }
+.seasons[hidden] { display: none; }
+.sz-head { margin-bottom: clamp(1.6rem, 3.5vw, 2.6rem); }
+.sz-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+.sz-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+.sz-card {
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(7, 21, 13, .62), rgba(7, 21, 13, .48));
+  padding: clamp(1.2rem, 2.6vw, 1.8rem);
+  min-width: 0;
+}
+.sz-ico { width: 1em; height: 1em; flex: none; }
+
+/* weather */
+.sz-wx { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; color: var(--brass-light); }
+.sz-wx .sz-ico { width: 2.6rem; height: 2.6rem; }
+.sz-temp { font: 700 clamp(2.2rem, 4.5vw, 3rem)/1 var(--serif); color: var(--cream); }
+.sz-temp-season { font-size: clamp(1.8rem, 3.6vw, 2.4rem); }
+.sz-cond { font-size: .95rem; color: rgba(246, 240, 225, .85); }
+.sz-wx-label { margin: .55rem 0 0; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--brass); display: flex; align-items: center; gap: .45rem; }
+.sz-live { width: 7px; height: 7px; border-radius: 50%; background: #6fbf8a; box-shadow: 0 0 0 3px rgba(111, 191, 138, .18); }
+.sz-season-tag { display: inline-flex; align-items: center; gap: .45rem; margin: 1.1rem 0 .5rem; padding: .3rem .75rem; border-radius: 999px; border: 1px solid var(--line); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brass-light); }
+.sz-season-tag .sz-ico { width: 1rem; height: 1rem; }
+.sz-welcome { margin: 0; font-family: var(--serif); font-size: clamp(1.05rem, 1.8vw, 1.25rem); line-height: 1.5; color: var(--cream); }
+
+/* countdown */
+.sz-count { display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.sz-count-label { margin: 0 0 1rem; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--brass); }
+.sz-count-label strong { display: block; margin-top: .35rem; font: 700 clamp(1.4rem, 2.6vw, 1.9rem)/1.2 var(--serif); letter-spacing: 0; text-transform: none; color: var(--brass-light); }
+.sz-clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; }
+.sz-unit { padding: .7rem .3rem .55rem; border-radius: var(--radius); border: 1px solid var(--line-soft); background: rgba(7, 21, 13, .45); }
+.sz-num { display: block; font: 700 clamp(1.6rem, 3.4vw, 2.4rem)/1 var(--serif); color: var(--cream); font-variant-numeric: tabular-nums; }
+.sz-unit-label { display: block; margin-top: .35rem; font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(246, 240, 225, .7); }
+.sz-count-date { margin: .9rem 0 0; font-size: .82rem; color: rgba(246, 240, 225, .72); }
+
+/* calendar */
+.sz-cal-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .6rem; }
+.sz-cal h3 { margin: 0; font-size: 1.35rem; color: var(--cream); }
+.sz-more { border: 1px solid var(--line); background: transparent; color: var(--brass-light); border-radius: 999px; padding: .4rem .9rem; font: 600 .74rem/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.sz-more:hover { background: rgba(201, 162, 77, .14); }
+.sz-list { list-style: none; margin: 0; padding: 0; }
+.sz-row { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr) auto 6.5rem; align-items: center; gap: .5rem 1rem; padding: .7rem 0; border-top: 1px solid var(--line-soft); }
+.sz-row.is-today { background: rgba(201, 162, 77, .08); }
+.sz-date { font-size: .86rem; color: rgba(246, 240, 225, .78); font-variant-numeric: tabular-nums; }
+.sz-name { font-weight: 600; color: var(--cream); min-width: 0; }
+.sz-tag { justify-self: start; font-size: .64rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: .22rem .6rem; border-radius: 999px; white-space: nowrap; }
+.sz-tag-bank { color: var(--green-950); background: linear-gradient(135deg, var(--brass-light), var(--brass)); }
+.sz-tag-pub { color: var(--brass-light); border: 1px solid var(--line); }
+.sz-until { justify-self: end; font-size: .78rem; color: var(--brass-light); white-space: nowrap; }
+.sz-note { margin: 1rem 0 0; font-size: .88rem; color: rgba(246, 240, 225, .8); }
+.sz-src { margin: .35rem 0 0; font-size: .72rem; color: rgba(246, 240, 225, .55); }
+.sz-src a { color: rgba(228, 199, 127, .8); }
+
+@media (max-width: 860px) {
+  .sz-grid { grid-template-columns: 1fr; }
+  .sz-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "date until" "name name" "tag tag"; row-gap: .25rem; }
+  .sz-date { grid-area: date; }
+  .sz-until { grid-area: until; }
+  .sz-name { grid-area: name; }
+  .sz-tag { grid-area: tag; }
+}
+@media (max-width: 420px) {
+  .sz-clock { gap: .4rem; }
+  .sz-unit { padding: .6rem .15rem .5rem; }
+  .sz-unit-label { letter-spacing: .08em; }
+}
+
+/* subtle seasonal mood accents (class set automatically on <body>) */
+body.season-winter .seasons { --sz-accent: #bcd7ea; }
+body.season-spring .seasons { --sz-accent: #b9d7b0; }
+body.season-summer .seasons { --sz-accent: #e4c77f; }
+body.season-autumn .seasons { --sz-accent: #d9a066; }
+body[data-season] .seasons .sz-season-tag { color: var(--sz-accent, var(--brass-light)); border-color: color-mix(in srgb, var(--sz-accent, #c9a24d) 55%, transparent); }
+body.season-winter .strip { border-bottom-color: rgba(188, 215, 234, .28); }
+body.season-spring .strip { border-bottom-color: rgba(185, 215, 176, .3); }
+body.season-autumn .strip { border-bottom-color: rgba(217, 160, 102, .3); }

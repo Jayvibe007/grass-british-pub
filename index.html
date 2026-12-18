@@ -29,10 +29,12 @@
   <link rel="apple-touch-icon" href="assets/favicon.png">
   <link rel="preload" href="assets/fonts/playfair-display-normal-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/hero-exterior.webp" as="image" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261218b">
-  <link rel="stylesheet" href="css/styles.css?v=20261218b">
-  <link rel="stylesheet" href="css/team.css?v=20261218b">
-  <link rel="stylesheet" href="css/rugby-boxing.css?v=20261218b">
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261218c">
+  <link rel="stylesheet" href="css/styles.css?v=20261218c">
+  <link rel="stylesheet" href="css/team.css?v=20261218c">
+  <link rel="stylesheet" href="css/rugby-boxing.css?v=20261218c">
+  <link rel="stylesheet" href="css/history-backdrop.css?v=20261218c">
+  <link rel="stylesheet" href="css/seasonal.css?v=20261218c">
   <script>
     /* Apply saved language before paint to avoid flicker */
     try { if (localStorage.getItem('grass-lang') === 'pl') document.documentElement.lang = 'pl'; } catch (e) {}
@@ -168,6 +170,9 @@
         </ul>
       </div>
     </div>
+
+    <!-- ======= SEASONS AT GRASS: weather, countdown & UK calendar ======= -->
+    <section class="seasons" id="seasons" aria-labelledby="seasons-title" hidden></section>
 
     <!-- ======= ABOUT ======= -->
     <section class="section about" id="about" aria-labelledby="about-title">
@@ -815,14 +820,16 @@
     <p class="lb-counter" id="lb-counter" aria-live="polite"></p>
   </div>
 
-  <script src="js/main.js?v=20261218b"></script>
-  <script src="js/themes.js?v=20261218b" defer></script>
-  <script src="js/fixtures.js?v=20261218b" defer></script>
-  <script src="js/matchday.js?v=20261218b" defer></script>
-  <script src="js/chill.js?v=20261218b" defer></script>
-  <script src="js/extras.js?v=20261218b" defer></script>
-  <script src="js/team.js?v=20261218b" defer></script>
-  <script src="js/rugby-boxing.js?v=20261218b" defer></script>
-  <script src="js/anchors.js?v=20261218b" defer></script>
+  <script src="js/main.js?v=20261218c"></script>
+  <script src="js/history-backdrop.js?v=20261218c" defer></script>
+  <script src="js/seasonal.js?v=20261218c" defer></script>
+  <script src="js/themes.js?v=20261218c" defer></script>
+  <script src="js/fixtures.js?v=20261218c" defer></script>
+  <script src="js/matchday.js?v=20261218c" defer></script>
+  <script src="js/chill.js?v=20261218c" defer></script>
+  <script src="js/extras.js?v=20261218c" defer></script>
+  <script src="js/team.js?v=20261218c" defer></script>
+  <script src="js/rugby-boxing.js?v=20261218c" defer></script>
+  <script src="js/anchors.js?v=20261218c" defer></script>
 </body>
 </html>

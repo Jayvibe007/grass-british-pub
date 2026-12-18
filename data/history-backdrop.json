@@ -1,0 +1,129 @@
+{
+  "_comment": "Public-domain historical football photographs used as the moving page backdrop (js/history-backdrop.js). Every file's licence was verified on the Wikimedia Commons API (imageinfo extmetadata + licence template) on 2026-12-18. Images are stored locally in assets/img/history/ (WebP, max 1600px) — the site never hotlinks Wikimedia.",
+  "verifiedOn": "2026-12-18",
+  "source": "Wikimedia Commons",
+  "intervalMs": 14000,
+  "crossfadeMs": 2600,
+  "images": [
+    {
+      "src": "assets/img/history/white-horse-final-1923.webp",
+      "commonsTitle": "File:White Horse Final1923.jpg",
+      "commonsUrl": "https://commons.wikimedia.org/wiki/File%3AWhite_Horse_Final1923.jpg",
+      "year": 1923,
+      "moment": {
+        "en": "The \"White Horse Final\" — crowds around a goal at Wembley, 1923 FA Cup Final",
+        "pl": "Finał „White Horse” — tłumy przy bramce na Wembley, finał Pucharu Anglii 1923"
+      },
+      "license": "Public domain (PD-UK-unknown, PD-1996)",
+      "credit": "Unknown author",
+      "width": 1320,
+      "height": 901,
+      "bytes": 179114
+    },
+    {
+      "src": "assets/img/history/wembley-1923-crowd-on-pitch.webp",
+      "commonsTitle": "File:\"Supportersrellen\" in Wembley stadion 1923 Supporter \"riots\".jpg",
+      "commonsUrl": "https://commons.wikimedia.org/wiki/File%3A%22Supportersrellen%22_in_Wembley_stadion_1923_Supporter_%22riots%22.jpg",
+      "year": 1923,
+      "moment": {
+        "en": "Spectators on the Wembley pitch, 1923 FA Cup Final",
+        "pl": "Kibice na murawie Wembley, finał Pucharu Anglii 1923"
+      },
+      "license": "Public domain (PD-UK-unknown, PD-1996)",
+      "credit": "Unknown author",
+      "width": 1013,
+      "height": 573,
+      "bytes": 62700
+    },
+    {
+      "src": "assets/img/history/france-england-colombes-1925-a.webp",
+      "commonsTitle": "File:Colombes, 21-5-25, match (de football) France-Angleterre - btv1b53147731g.jpg",
+      "commonsUrl": "https://commons.wikimedia.org/wiki/File%3AColombes%2C_21-5-25%2C_match_%28de_football%29_France-Angleterre_-_btv1b53147731g.jpg",
+      "year": 1925,
+      "moment": {
+        "en": "France v England at Colombes, 21 May 1925",
+        "pl": "Francja – Anglia w Colombes, 21 maja 1925"
+      },
+      "license": "Public domain (PD-France, PD-1996, PD-US-expired)",
+      "credit": "Agence Rol (Bibliothèque nationale de France)",
+      "width": 1600,
+      "height": 1083,
+      "bytes": 173746
+    },
+    {
+      "src": "assets/img/history/france-england-colombes-1925-b.webp",
+      "commonsTitle": "File:Colombes, 21-5-25 (football) association (match) France-Angleterre - btv1b53147723z.jpg",
+      "commonsUrl": "https://commons.wikimedia.org/wiki/File%3AColombes%2C_21-5-25_%28football%29_association_%28match%29_France-Angleterre_-_btv1b53147723z.jpg",
+      "year": 1925,
+      "moment": {
+        "en": "France v England at Colombes, 21 May 1925 — in front of the stand",
+        "pl": "Francja – Anglia w Colombes, 21 maja 1925 — przed trybuną"
+      },
+      "license": "Public domain (PD-France, PD-1996, PD-US-expired)",
+      "credit": "Agence Rol (Bibliothèque nationale de France)",
+      "width": 1600,
+      "height": 1092,
+      "bytes": 174926
+    },
+    {
+      "src": "assets/img/history/france-england-colombes-1925-c.webp",
+      "commonsTitle": "File:Colombes, 21-5-25 (match de football) France-Angleterre - btv1b53147733c.jpg",
+      "commonsUrl": "https://commons.wikimedia.org/wiki/File%3AColombes%2C_21-5-25_%28match_de_football%29_France-Angleterre_-_btv1b53147733c.jpg",
+      "year": 1925,
+      "moment": {
+        "en": "France v England at Colombes, 21 May 1925 — play along the touchline",
+        "pl": "Francja – Anglia w Colombes, 21 maja 1925 — akcja przy linii bocznej"
+      },
+      "license": "Public domain (PD-France, PD-1996, PD-US-expired)",
+      "credit": "Agence Rol (Bibliothèque nationale de France)",
+      "width": 1600,
+      "height": 1100,
+      "bytes": 163118
+    },
+    {
+      "src": "assets/img/history/france-ireland-stade-buffalo-1928.webp",
+      "commonsTitle": "File:Buffalo, 21-2-28 (football), match France (contre) Irlande - btv1b531960150.jpg",
+      "commonsUrl": "https://commons.wikimedia.org/wiki/File%3ABuffalo%2C_21-2-28_%28football%29%2C_match_France_%28contre%29_Irlande_-_btv1b531960150.jpg",
+      "year": 1928,
+      "moment": {
+        "en": "France v Ireland at the Stade Buffalo, 21 February 1928",
+        "pl": "Francja – Irlandia na Stade Buffalo, 21 lutego 1928"
+      },
+      "license": "Public domain (PD-scan-two: PD-France / PD-anon-expired)",
+      "credit": "Agence Rol (Bibliothèque nationale de France)",
+      "width": 1600,
+      "height": 1014,
+      "bytes": 160530
+    },
+    {
+      "src": "assets/img/history/france-belgium-colombes-1933.webp",
+      "commonsTitle": "File:Colombes, 26-3-33 (football) association (match) France - Belgique - btv1b532697458.jpg",
+      "commonsUrl": "https://commons.wikimedia.org/wiki/File%3AColombes%2C_26-3-33_%28football%29_association_%28match%29_France_-_Belgique_-_btv1b532697458.jpg",
+      "year": 1933,
+      "moment": {
+        "en": "France v Belgium at Colombes, 26 March 1933",
+        "pl": "Francja – Belgia w Colombes, 26 marca 1933"
+      },
+      "license": "Public domain (PD-France, PD-1996)",
+      "credit": "Agence Rol (Bibliothèque nationale de France)",
+      "width": 1500,
+      "height": 1003,
+      "bytes": 171456
+    },
+    {
+      "src": "assets/img/history/brazil-poland-world-cup-1938.webp",
+      "commonsTitle": "File:Brazil v Poland WC 1938 (5).jpg",
+      "commonsUrl": "https://commons.wikimedia.org/wiki/File%3ABrazil_v_Poland_WC_1938_%285%29.jpg",
+      "year": 1938,
+      "moment": {
+        "en": "Brazil v Poland, 1938 FIFA World Cup (5 June 1938)",
+        "pl": "Brazylia – Polska, Mistrzostwa Świata 1938 (5 czerwca 1938)"
+      },
+      "license": "Public domain (PD-Poland)",
+      "credit": "Unknown author, \"Raz Dwa Trzy\" (National Digital Archives of Poland)",
+      "width": 1600,
+      "height": 1220,
+      "bytes": 152460
+    }
+  ]
+}

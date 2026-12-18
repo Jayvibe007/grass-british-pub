@@ -27,7 +27,7 @@
   function loadQR() {
     if (window.GrassQR) return Promise.resolve();
     if (!qrLoaded) qrLoaded = new Promise(function (res, rej) {
-      var s = document.createElement('script'); s.src = 'js/qr.js?v=20261218b'; s.onload = res; s.onerror = rej; document.head.appendChild(s);
+      var s = document.createElement('script'); s.src = 'js/qr.js?v=20261218c'; s.onload = res; s.onerror = rej; document.head.appendChild(s);
     });
     return qrLoaded;
   }
@@ -340,7 +340,7 @@
   function loadKeepy() {
     if (keepyLoaded) return;
     keepyLoaded = true;
-    var s = document.createElement('script'); s.src = 'js/keepy.js?v=20261218b'; s.defer = true; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = 'js/keepy.js?v=20261218c'; s.defer = true; document.head.appendChild(s);
   }
   (function () {
     var sec = document.getElementById('chill');

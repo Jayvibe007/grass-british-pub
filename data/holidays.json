@@ -1,0 +1,204 @@
+{
+  "_comment": "UK (England & Wales) bank holidays and classic British pub calendar dates for the 'Seasons at Grass' block (js/seasonal.js). Bank holidays verified against https://www.gov.uk/bank-holidays.json on 2026-12-18. Fixed dates use MM-DD and repeat every year; movable dates use 'easter' (offset in days from Easter Sunday). Past dates hide automatically. No opening hours or prices are stated — notes stay general. Bank holidays marked 'substitute' move to the next free weekday when they fall on a weekend (the weekend date itself stays listed as a British pub date for Christmas/Boxing Day).",
+  "lastUpdated": "2026-12-18",
+  "source": {
+    "name": "GOV.UK bank holidays",
+    "url": "https://www.gov.uk/bank-holidays"
+  },
+  "dates": [
+    {
+      "id": "christmas-2026",
+      "date": "2026-12-25",
+      "type": "bank",
+      "name": {
+        "en": "Christmas Day",
+        "pl": "Boże Narodzenie (pierwszy dzień)"
+      }
+    },
+    {
+      "id": "boxing-2026",
+      "date": "2026-12-26",
+      "type": "pub",
+      "name": {
+        "en": "Boxing Day",
+        "pl": "Drugi dzień Świąt (Boxing Day)"
+      }
+    },
+    {
+      "id": "boxing-sub-2026",
+      "date": "2026-12-28",
+      "type": "bank",
+      "name": {
+        "en": "Boxing Day (substitute day)",
+        "pl": "Boxing Day (dzień zastępczy)"
+      }
+    },
+    {
+      "id": "nye",
+      "rule": "12-31",
+      "type": "pub",
+      "name": {
+        "en": "New Year's Eve · Sylwester",
+        "pl": "Sylwester"
+      }
+    },
+    {
+      "id": "newyear",
+      "rule": "01-01",
+      "type": "bank",
+      "name": {
+        "en": "New Year's Day",
+        "pl": "Nowy Rok"
+      },
+      "substitute": true
+    },
+    {
+      "id": "burns",
+      "rule": "01-25",
+      "type": "pub",
+      "name": {
+        "en": "Burns Night",
+        "pl": "Burns Night (noc Burnsa)"
+      }
+    },
+    {
+      "id": "valentine",
+      "rule": "02-14",
+      "type": "pub",
+      "name": {
+        "en": "Valentine's Day",
+        "pl": "Walentynki"
+      }
+    },
+    {
+      "id": "stpatricks",
+      "rule": "03-17",
+      "type": "pub",
+      "name": {
+        "en": "St Patrick's Day",
+        "pl": "Dzień Świętego Patryka"
+      }
+    },
+    {
+      "id": "goodfriday",
+      "easter": -2,
+      "type": "bank",
+      "name": {
+        "en": "Good Friday",
+        "pl": "Wielki Piątek"
+      }
+    },
+    {
+      "id": "eastermonday",
+      "easter": 1,
+      "type": "bank",
+      "name": {
+        "en": "Easter Monday",
+        "pl": "Poniedziałek Wielkanocny"
+      }
+    },
+    {
+      "id": "stgeorge",
+      "rule": "04-23",
+      "type": "pub",
+      "name": {
+        "en": "St George's Day",
+        "pl": "Dzień Świętego Jerzego"
+      }
+    },
+    {
+      "id": "earlymay",
+      "bankRule": "firstMondayMay",
+      "type": "bank",
+      "name": {
+        "en": "Early May bank holiday",
+        "pl": "Majowy dzień wolny (Early May bank holiday)"
+      }
+    },
+    {
+      "id": "spring",
+      "bankRule": "lastMondayMay",
+      "type": "bank",
+      "name": {
+        "en": "Spring bank holiday",
+        "pl": "Wiosenny dzień wolny (Spring bank holiday)"
+      }
+    },
+    {
+      "id": "summer",
+      "bankRule": "lastMondayAugust",
+      "type": "bank",
+      "name": {
+        "en": "Summer bank holiday",
+        "pl": "Letni dzień wolny (Summer bank holiday)"
+      }
+    },
+    {
+      "id": "halloween",
+      "rule": "10-31",
+      "type": "pub",
+      "name": {
+        "en": "Halloween",
+        "pl": "Halloween"
+      }
+    },
+    {
+      "id": "bonfire",
+      "rule": "11-05",
+      "type": "pub",
+      "name": {
+        "en": "Bonfire Night",
+        "pl": "Bonfire Night (Noc Guya Fawkesa)"
+      }
+    },
+    {
+      "id": "christmas",
+      "rule": "12-25",
+      "type": "bank",
+      "name": {
+        "en": "Christmas Day",
+        "pl": "Boże Narodzenie (pierwszy dzień)"
+      },
+      "substitute": true
+    },
+    {
+      "id": "boxing",
+      "rule": "12-26",
+      "type": "bank",
+      "name": {
+        "en": "Boxing Day",
+        "pl": "Drugi dzień Świąt (Boxing Day)"
+      },
+      "substitute": true,
+      "weekendType": "pubIfWeekend"
+    },
+    {
+      "id": "christmas-sub-2027",
+      "date": "2027-12-27",
+      "type": "bank",
+      "name": {
+        "en": "Christmas Day (substitute day)",
+        "pl": "Boże Narodzenie (dzień zastępczy)"
+      }
+    },
+    {
+      "id": "boxing-sub-2027",
+      "date": "2027-12-28",
+      "type": "bank",
+      "name": {
+        "en": "Boxing Day (substitute day)",
+        "pl": "Boxing Day (dzień zastępczy)"
+      }
+    }
+  ],
+  "countdown": {
+    "_comment": "Countdown targets. Until 'until' (exclusive, Europe/Warsaw) the fixed New Year target is shown; afterwards the countdown rolls forward automatically to the next upcoming date in the list above.",
+    "newYear": {
+      "target": "2027-01-01T00:00:00+01:00",
+      "name": {
+        "en": "New Year 2027",
+        "pl": "Nowy Rok 2027"
+      }
+    }
+  }
+}
