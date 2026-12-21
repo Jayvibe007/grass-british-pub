@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T00:43:12.487Z",
+ "generatedAt": "2026-12-21T13:31:09.131Z",
  "source": "TheSportsDB (https://www.thesportsdb.com)",
  "timezoneNote": "ts values are UTC ISO timestamps; the website converts them to Europe/Warsaw",
  "matches": [
@@ -392,7 +392,7 @@
    "status": "FT",
    "postponed": false,
    "venue": "American Express Stadium",
-   "video": null
+   "video": "https://www.youtube.com/watch?v=egZvZl2DN3A"
   },
   {
    "id": "2494158",
@@ -409,7 +409,7 @@
    "status": "FT",
    "postponed": false,
    "venue": "City Ground",
-   "video": null
+   "video": "https://www.youtube.com/watch?v=43uuCk_vPQg"
   },
   {
    "id": "2494159",
@@ -426,7 +426,7 @@
    "status": "FT",
    "postponed": false,
    "venue": "Stadium of Light",
-   "video": null
+   "video": "https://www.youtube.com/watch?v=xXnedSH0xzE"
   },
   {
    "id": "2494152",
@@ -443,7 +443,7 @@
    "status": "FT",
    "postponed": false,
    "venue": "Emirates Stadium",
-   "video": null
+   "video": "https://www.youtube.com/watch?v=Fj83CVU-wnY"
   },
   {
    "id": "2494153",
