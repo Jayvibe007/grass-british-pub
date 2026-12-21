@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T11:04:08.571Z",
+ "generatedAt": "2026-12-21T00:43:12.487Z",
  "source": "TheSportsDB (https://www.thesportsdb.com)",
  "timezoneNote": "ts values are UTC ISO timestamps; the website converts them to Europe/Warsaw",
  "matches": [
@@ -387,9 +387,9 @@
    "away": "Ipswich Town",
    "homeBadge": "https://r2.thesportsdb.com/images/media/team/badge/ywypts1448810904.png/tiny",
    "awayBadge": "https://r2.thesportsdb.com/images/media/team/badge/mdj1ey1634670785.png/tiny",
-   "hs": null,
-   "as": null,
-   "status": "NS",
+   "hs": 4,
+   "as": 0,
+   "status": "FT",
    "postponed": false,
    "venue": "American Express Stadium",
    "video": null
@@ -404,9 +404,9 @@
    "away": "Everton",
    "homeBadge": "https://r2.thesportsdb.com/images/media/team/badge/sar2y41781740886.png/tiny",
    "awayBadge": "https://r2.thesportsdb.com/images/media/team/badge/eqayrf1523184794.png/tiny",
-   "hs": null,
-   "as": null,
-   "status": "NS",
+   "hs": 2,
+   "as": 1,
+   "status": "FT",
    "postponed": false,
    "venue": "City Ground",
    "video": null
@@ -421,9 +421,9 @@
    "away": "Crystal Palace",
    "homeBadge": "https://r2.thesportsdb.com/images/media/team/badge/tprtus1448813498.png/tiny",
    "awayBadge": "https://r2.thesportsdb.com/images/media/team/badge/ia6i3m1656014992.png/tiny",
-   "hs": null,
-   "as": null,
-   "status": "NS",
+   "hs": 2,
+   "as": 2,
+   "status": "FT",
    "postponed": false,
    "venue": "Stadium of Light",
    "video": null
@@ -438,9 +438,9 @@
    "away": "Manchester United",
    "homeBadge": "https://r2.thesportsdb.com/images/media/team/badge/uyhbfe1612467038.png/tiny",
    "awayBadge": "https://r2.thesportsdb.com/images/media/team/badge/xzqdr11517660252.png/tiny",
-   "hs": null,
-   "as": null,
-   "status": "NS",
+   "hs": 3,
+   "as": 2,
+   "status": "FT",
    "postponed": false,
    "venue": "Emirates Stadium",
    "video": null
