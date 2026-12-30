@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T13:56:20.940Z",
+ "generatedAt": "2026-12-30T02:10:51.292Z",
  "source": "TheSportsDB (https://www.thesportsdb.com)",
  "timezoneNote": "ts values are UTC ISO timestamps; the website converts them to Europe/Warsaw",
  "matches": [
@@ -302,9 +302,9 @@
    "away": "Brighton and Hove Albion",
    "homeBadge": "https://r2.thesportsdb.com/images/media/team/badge/dfyfhl1604094109.png/tiny",
    "awayBadge": "https://r2.thesportsdb.com/images/media/team/badge/ywypts1448810904.png/tiny",
-   "hs": null,
-   "as": null,
-   "status": "NS",
+   "hs": 1,
+   "as": 1,
+   "status": "FT",
    "postponed": false,
    "venue": "Tottenham Hotspur Stadium",
    "video": null
@@ -319,9 +319,9 @@
    "away": "Leeds United",
    "homeBadge": "https://r2.thesportsdb.com/images/media/team/badge/fbqqda1601726113.png/tiny",
    "awayBadge": "https://r2.thesportsdb.com/images/media/team/badge/jcgrml1756649030.png/tiny",
-   "hs": null,
-   "as": null,
-   "status": "NS",
+   "hs": 0,
+   "as": 5,
+   "status": "FT",
    "postponed": false,
    "venue": "The MKM Stadium",
    "video": null
@@ -336,9 +336,9 @@
    "away": "Manchester City",
    "homeBadge": "https://r2.thesportsdb.com/images/media/team/badge/eqayrf1523184794.png/tiny",
    "awayBadge": "https://r2.thesportsdb.com/images/media/team/badge/vwpvry1467462651.png/tiny",
-   "hs": null,
-   "as": null,
-   "status": "NS",
+   "hs": 0,
+   "as": 0,
+   "status": "FT",
    "postponed": false,
    "venue": "Hill Dickinson Stadium",
    "video": null
